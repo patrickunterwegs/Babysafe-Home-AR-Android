@@ -1,0 +1,97 @@
+package at.techbee.babysafe
+
+import android.content.Intent
+import android.os.Bundle
+import com.google.android.material.snackbar.Snackbar
+import androidx.appcompat.app.AppCompatActivity
+import androidx.navigation.findNavController
+import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.ui.navigateUp
+import android.view.Menu
+import android.view.MenuItem
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.viewpager2.adapter.FragmentStateAdapter
+import at.techbee.babysafe.databinding.ActivityMainBinding
+import com.google.android.material.tabs.TabLayoutMediator
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var appBarConfiguration: AppBarConfiguration
+    private lateinit var binding: ActivityMainBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        //setSupportActionBar(binding.mainToolbar)
+
+        //val navController = findNavController(R.id.nav_host_fragment_content_main)
+        //appBarConfiguration = AppBarConfiguration(navController.graph)
+        //setupActionBarWithNavController(navController, appBarConfiguration)
+        
+        binding.mainPager.adapter = object : FragmentStateAdapter(this) {
+            override fun getItemCount(): Int = 3
+
+            override fun createFragment(position: Int): Fragment {
+                return when(position) {
+                    0 -> FirstFragment()
+                    1 -> SecondFragment()
+                    2 -> ThirdFragment()
+                    else -> FirstFragment()
+                }
+            }
+
+        }
+
+        TabLayoutMediator(binding.mainToolbarTabs, binding.mainPager) { tab, position ->
+            when(position) {
+                0 -> {
+                    tab.text = "Info"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby1)
+                }
+                1 -> {
+                    tab.text = "Cutie"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby2)
+                }
+                2 -> {
+                    tab.text = "Checklist"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby3)
+                }
+
+            }
+        }.attach()
+
+        binding.mainFabAr.setOnClickListener { view ->
+            val intent = Intent(this, ARActivity::class.java)
+            startActivity(intent)
+
+            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
+                .setAction("Action", null).show()
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        // Handle action bar item clicks here. The action bar will
+        // automatically handle clicks on the Home/Up button, so long
+        // as you specify a parent activity in AndroidManifest.xml.
+        return when (item.itemId) {
+            R.id.action_settings -> true
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        val navController = findNavController(R.id.nav_host_fragment_content_main)
+        return navController.navigateUp(appBarConfiguration)
+                || super.onSupportNavigateUp()
+    }
+}

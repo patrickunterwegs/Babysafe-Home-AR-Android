@@ -1,0 +1,121 @@
+package at.techbee.babysafe
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.util.Log
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import at.techbee.babysafe.databinding.ActivityArBinding
+import com.google.mlkit.common.model.LocalModel
+import com.google.mlkit.vision.camera.CameraSourceConfig
+import com.google.mlkit.vision.camera.CameraXSource
+import com.google.mlkit.vision.camera.DetectionTaskCallback
+import com.google.mlkit.vision.objects.DetectedObject
+import com.google.mlkit.vision.objects.ObjectDetection
+import com.google.mlkit.vision.objects.ObjectDetector
+import com.google.mlkit.vision.objects.custom.CustomObjectDetectorOptions
+
+
+/** Live preview demo app for ML Kit APIs using CameraXSource API.  */
+class ARActivity :
+    AppCompatActivity(),
+    ActivityCompat.OnRequestPermissionsResultCallback {
+    private var cameraXSource: CameraXSource? = null
+    private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
+    private lateinit var binding: ActivityArBinding
+
+    //private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
+    //private var targetResolution: Size? = null
+
+    companion object {
+        private const val TAG = "CameraXSourcePreview"
+        private const val PERMISSION_REQUESTS = 1
+        private val localModel: LocalModel = LocalModel.Builder().setAssetFilePath("custom_models/object_labeler.tflite").build()
+        //LocalModel.Builder().setAssetFilePath("custom_models/efficientnet_lite4_fp32_2.tflite").build()
+        //LocalModel.Builder().setAssetFilePath("custom_models/lite-model_imagenet_mobilenet_v3_large_100_224_classification_5_metadata_1.tflite").build()
+
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Log.d(TAG, "onCreate")
+        binding = ActivityArBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+    }
+
+
+    public override fun onResume() {
+        super.onResume()
+
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
+        } else {
+
+            customObjectDetectorOptions = CustomObjectDetectorOptions.Builder(localModel)
+                .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
+                .enableClassification()
+                .enableMultipleObjects()
+                .setClassificationConfidenceThreshold(0.5f)
+                .setMaxPerObjectLabelCount(3)
+                .build()
+
+
+            val objectDetector: ObjectDetector = ObjectDetection.getClient(customObjectDetectorOptions!!)
+            val detectionTaskCallback: DetectionTaskCallback<List<DetectedObject>> =
+                DetectionTaskCallback<List<DetectedObject>> { detectionTask ->
+                    detectionTask
+                        .addOnSuccessListener { results -> onDetectionTaskSuccess(results) }
+                        .addOnFailureListener { e -> onDetectionTaskFailure(e) }
+                }
+
+
+            val builder: CameraSourceConfig.Builder = CameraSourceConfig.Builder(applicationContext, objectDetector, detectionTaskCallback)
+                .setFacing(CameraSourceConfig.CAMERA_FACING_BACK)
+
+            cameraXSource = CameraXSource(builder.build(), binding.previewView)
+            //needUpdateGraphicOverlayImageSourceInfo = true
+            cameraXSource!!.start()
+        }
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (cameraXSource != null) {
+            cameraXSource?.stop()
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (cameraXSource != null) {
+            cameraXSource?.stop()
+        }
+    }
+
+
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        Log.i(TAG, "Permission granted!")
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
+            return
+        } else {
+            cameraXSource?.start()
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
+    private fun onDetectionTaskSuccess(results: List<DetectedObject>) {
+        return
+    }
+
+    private fun onDetectionTaskFailure(e: Exception) {
+        return
+    }
+}
