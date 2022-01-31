@@ -49,16 +49,16 @@ class MainActivity : AppCompatActivity() {
         TabLayoutMediator(binding.mainToolbarTabs, binding.mainPager) { tab, position ->
             when(position) {
                 0 -> {
-                    tab.text = "Info"
+                    tab.text = "Howto"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby1)
                 }
                 1 -> {
-                    tab.text = "Cutie"
+                    tab.text = "Badges"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby2)
                 }
                 2 -> {
                     tab.text = "Checklist"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby3)
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_list)
                 }
 
             }

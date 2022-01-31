@@ -24,27 +24,31 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <ImageView
-                android:layout_width="100dp"
-                android:layout_height="100dp"
-                android:layout_marginStart="32dp"
-                android:layout_marginTop="32dp"
-                android:layout_marginEnd="32dp"
-                android:src="@drawable/ic_baby2"
-                tools:ignore="ContentDescription" />
-
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/textView"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/baloo_da"
-                android:text="Little sunshine"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:layout_margin="8dp"
+                android:text="Unlock further baby security checks by finding potential security risk for your baby in your place!"
+                android:textAlignment="center" />
 
-            <NumberPicker
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+            <include
+                layout="@layout/card_risk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp" />
+
+            <include
+                layout="@layout/card_risk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp" />
+
+            <include
+                layout="@layout/card_risk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp" />
 
         </LinearLayout>
 
