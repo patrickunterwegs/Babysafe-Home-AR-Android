@@ -5,7 +5,6 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.navigation.fragment.findNavController
 import at.techbee.babysafe.databinding.FragmentBabyBinding
 
 /**
@@ -25,6 +24,9 @@ class SecondFragment : Fragment() {
     ): View {
 
         _binding = FragmentBabyBinding.inflate(inflater, container, false)
+
+        binding.progressBar.setProgressCompat(59, true)
+
         return binding.root
 
     }

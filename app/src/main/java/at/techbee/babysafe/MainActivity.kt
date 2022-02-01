@@ -2,7 +2,6 @@ package at.techbee.babysafe
 
 import android.content.Intent
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
@@ -49,11 +48,11 @@ class MainActivity : AppCompatActivity() {
         TabLayoutMediator(binding.mainToolbarTabs, binding.mainPager) { tab, position ->
             when(position) {
                 0 -> {
-                    tab.text = "Howto"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby1)
+                    tab.text = "Intro"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_ar)
                 }
                 1 -> {
-                    tab.text = "Badges"
+                    tab.text = "Achievements"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby2)
                 }
                 2 -> {
@@ -67,9 +66,6 @@ class MainActivity : AppCompatActivity() {
         binding.mainFabAr.setOnClickListener { view ->
             val intent = Intent(this, ARActivity::class.java)
             startActivity(intent)
-
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null).show()
         }
     }
 
