@@ -5,8 +5,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Paint.Style
 import android.graphics.PointF
-import android.view.View
-import android.widget.ImageView
 import com.google.mlkit.vision.objects.DetectedObject
 
 
@@ -34,7 +32,7 @@ internal class ObjectDotGraphic(
             color = Color.WHITE
         }
 
-        dotRadius = 10
+        dotRadius = 20
         dotAlpha = paint.alpha
     }
 

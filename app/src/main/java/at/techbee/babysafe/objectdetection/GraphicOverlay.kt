@@ -6,6 +6,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
+import com.google.mlkit.vision.camera.CameraXSource
 import java.util.ArrayList
 
 /**
@@ -28,7 +29,7 @@ class GraphicOverlay(context: Context, attrs: AttributeSet) : View(context, attr
     private var widthScaleFactor = 1.0f
     private var previewHeight: Int = 0
     private var heightScaleFactor = 1.0f
-    private val graphics = ArrayList<Graphic>()
+    val graphics = ArrayList<Graphic>()
 
     /**
      * Base class for a custom graphics object to be rendered within the graphic overlay. Subclass
@@ -55,6 +56,15 @@ class GraphicOverlay(context: Context, attrs: AttributeSet) : View(context, attr
         synchronized(lock) {
             graphics.add(graphic)
         }
+    }
+
+    /**
+     * Sets the camera attributes for size and facing direction, which informs how to transform image
+     * coordinates later.
+     */
+    fun setCameraInfo(cameraXSource: CameraXSource) {
+        previewWidth = cameraXSource.previewSize?.width ?: 0
+        previewHeight = cameraXSource.previewSize?.height ?: 0
     }
 
 

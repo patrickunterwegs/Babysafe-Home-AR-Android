@@ -1,14 +1,21 @@
 package at.techbee.babysafe.ui
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.pm.PackageManager
+import android.graphics.Point
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
+import androidx.core.graphics.contains
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import at.techbee.babysafe.databinding.ActivityArBinding
 import at.techbee.babysafe.objectdetection.ObjectDotAnimator
 import at.techbee.babysafe.objectdetection.ObjectDotGraphic
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.mlkit.common.model.LocalModel
 import com.google.mlkit.vision.camera.CameraSourceConfig
 import com.google.mlkit.vision.camera.CameraXSource
@@ -45,6 +52,7 @@ class ARActivity :
         Log.d(TAG, "onCreate")
         binding = ActivityArBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
 
         binding.arClose.setOnClickListener {
             onBackPressed()
@@ -55,53 +63,54 @@ class ARActivity :
     public override fun onResume() {
         super.onResume()
 
+        customObjectDetectorOptions = CustomObjectDetectorOptions.Builder(localModel)
+            .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
+            .enableClassification()
+            .enableMultipleObjects()
+            .setClassificationConfidenceThreshold(0.5f)
+            .setMaxPerObjectLabelCount(3)
+            .build()
+
+
+        val objectDetector: ObjectDetector = ObjectDetection.getClient(customObjectDetectorOptions!!)
+        val detectionTaskCallback: DetectionTaskCallback<List<DetectedObject>> =
+            DetectionTaskCallback<List<DetectedObject>> { detectionTask ->
+                detectionTask
+                    .addOnSuccessListener { results -> onDetectionTaskSuccess(results) }
+                    .addOnFailureListener { e -> onDetectionTaskFailure(e) }
+            }
+
+        val builder: CameraSourceConfig.Builder = CameraSourceConfig.Builder(applicationContext, objectDetector, detectionTaskCallback)
+            .setFacing(CameraSourceConfig.CAMERA_FACING_BACK)
+
+        cameraXSource = CameraXSource(builder.build(), binding.arPreviewView)            //needUpdateGraphicOverlayImageSourceInfo = true
+
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
         } else {
-
-            customObjectDetectorOptions = CustomObjectDetectorOptions.Builder(localModel)
-                .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
-                .enableClassification()
-                .enableMultipleObjects()
-                .setClassificationConfidenceThreshold(0.5f)
-                .setMaxPerObjectLabelCount(3)
-                .build()
-
-
-            val objectDetector: ObjectDetector = ObjectDetection.getClient(customObjectDetectorOptions!!)
-            val detectionTaskCallback: DetectionTaskCallback<List<DetectedObject>> =
-                DetectionTaskCallback<List<DetectedObject>> { detectionTask ->
-                    detectionTask
-                        .addOnSuccessListener { results -> onDetectionTaskSuccess(results) }
-                        .addOnFailureListener { e -> onDetectionTaskFailure(e) }
-                }
-
-
-            val builder: CameraSourceConfig.Builder = CameraSourceConfig.Builder(applicationContext, objectDetector, detectionTaskCallback)
-                .setFacing(CameraSourceConfig.CAMERA_FACING_BACK)
-
-            cameraXSource = CameraXSource(builder.build(), binding.arPreviewView)
-            //needUpdateGraphicOverlayImageSourceInfo = true
-            cameraXSource!!.start()
+            cameraXSource?.let { camera ->
+                camera.start()
+                camera.lifecycle.addObserver(object: LifecycleEventObserver {
+                    override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
+                        binding.arGraphicOverlay.setCameraInfo(camera)
+                    }
+                })
+            }
         }
-
     }
+
+
 
     override fun onPause() {
         super.onPause()
-        if (cameraXSource != null) {
-            cameraXSource?.stop()
-        }
+        cameraXSource?.stop()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        if (cameraXSource != null) {
-            cameraXSource?.stop()
-        }
+        cameraXSource?.stop()
+
     }
-
-
 
     override fun onRequestPermissionsResult(
         requestCode: Int,
@@ -118,15 +127,16 @@ class ARActivity :
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun onDetectionTaskSuccess(results: List<DetectedObject>) {
         binding.arGraphicOverlay.clear()
         Log.v(TAG, "Number of object been detected: " + results.size)
-        results.forEach {
+        results.forEach { detectedObject ->
             val animator = ObjectDotAnimator(binding.arGraphicOverlay)
-            val graphic = ObjectDotGraphic(binding.arGraphicOverlay, it, animator)
+            val graphic = ObjectDotGraphic(binding.arGraphicOverlay, detectedObject, animator)
+
             binding.arGraphicOverlay.add(graphic)
             //animator.start()
-
         }
         /*
         graphicOverlay!!.add(
@@ -135,6 +145,20 @@ class ARActivity :
             )
         )
          */
+
+        binding.arGraphicOverlay.setOnTouchListener { view, motionEvent ->
+            results.forEach { detectedObject ->
+                if(detectedObject.boundingBox.contains(Point(motionEvent.rawX.toInt(), motionEvent.rawY.toInt()))) {
+                    Log.d("Touch", "Touch on boundingBox detected")
+                    binding.arBottomSheetText1.text = detectedObject.labels.firstOrNull()?.text
+                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
+                    return@setOnTouchListener true
+                }
+            }
+            return@setOnTouchListener false
+        }
+
+
         binding.arGraphicOverlay.postInvalidate()
     }
 
