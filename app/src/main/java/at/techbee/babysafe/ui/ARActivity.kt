@@ -3,15 +3,10 @@ package at.techbee.babysafe.ui
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
-import android.graphics.Point
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
-import androidx.core.graphics.contains
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.LifecycleOwner
 import at.techbee.babysafe.databinding.ActivityArBinding
 import at.techbee.babysafe.objectdetection.ObjectDotAnimator
 import at.techbee.babysafe.objectdetection.ObjectDotGraphic
@@ -88,14 +83,7 @@ class ARActivity :
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
         } else {
-            cameraXSource?.let { camera ->
-                camera.start()
-                camera.lifecycle.addObserver(object: LifecycleEventObserver {
-                    override fun onStateChanged(source: LifecycleOwner, event: Lifecycle.Event) {
-                        binding.arGraphicOverlay.setCameraInfo(camera)
-                    }
-                })
-            }
+            cameraXSource?.start()
         }
     }
 
@@ -129,9 +117,14 @@ class ARActivity :
 
     @SuppressLint("ClickableViewAccessibility")
     private fun onDetectionTaskSuccess(results: List<DetectedObject>) {
+        binding.arGraphicOverlay.setCameraInfo(cameraXSource!!)
         binding.arGraphicOverlay.clear()
         Log.v(TAG, "Number of object been detected: " + results.size)
         results.forEach { detectedObject ->
+            if(detectedObject.labels.isEmpty())
+                return@forEach
+            if(detectedObject.labels.firstOrNull()?.confidence?:0F < 0.5F)
+                return@forEach
             val animator = ObjectDotAnimator(binding.arGraphicOverlay)
             val graphic = ObjectDotGraphic(binding.arGraphicOverlay, detectedObject, animator)
 
@@ -147,10 +140,19 @@ class ARActivity :
          */
 
         binding.arGraphicOverlay.setOnTouchListener { view, motionEvent ->
+
+            cameraXSource?.let { binding.arGraphicOverlay.setCameraInfo(it) }
+
             results.forEach { detectedObject ->
-                if(detectedObject.boundingBox.contains(Point(motionEvent.rawX.toInt(), motionEvent.rawY.toInt()))) {
+                if(detectedObject.labels.isEmpty())
+                    return@forEach
+                if(detectedObject.labels.firstOrNull()?.confidence?:0F < 0.5F)
+                    return@forEach
+                val rectOnScreen = binding.arGraphicOverlay.translateRect(detectedObject.boundingBox)
+                if(rectOnScreen.contains(motionEvent.rawX, motionEvent.rawY)) {
                     Log.d("Touch", "Touch on boundingBox detected")
                     binding.arBottomSheetText1.text = detectedObject.labels.firstOrNull()?.text
+                    binding.arBottomSheetText2.text = (detectedObject.labels.firstOrNull()?.confidence?: 0F * 100).toString()
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
                     return@setOnTouchListener true
                 }
