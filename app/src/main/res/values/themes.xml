@@ -42,4 +42,16 @@
     <style name="Theme.Babysafe.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
     <style name="Theme.Babysafe.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+
+    <!-- rounded edges for the bottom sheet -->
+    <style name="ARBottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.BottomSheetRoundedEdges</item>
+    </style>
+
+    <style name="ShapeAppearance.App.BottomSheetRoundedEdges" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
 </resources>

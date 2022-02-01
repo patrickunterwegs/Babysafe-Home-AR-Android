@@ -1,4 +1,4 @@
-package at.techbee.babysafe
+package at.techbee.babysafe.ui
 
 import android.os.Bundle
 import android.os.CountDownTimer

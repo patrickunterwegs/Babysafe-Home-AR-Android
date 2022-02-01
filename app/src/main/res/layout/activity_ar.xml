@@ -20,6 +20,16 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+
+        <at.techbee.babysafe.objectdetection.GraphicOverlay
+            android:id="@+id/ar_graphic_overlay"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintLeft_toLeftOf="@id/ar_preview_view"
+            app:layout_constraintRight_toRightOf="@id/ar_preview_view"
+            app:layout_constraintTop_toTopOf="@id/ar_preview_view"
+            app:layout_constraintBottom_toBottomOf="@id/ar_preview_view"/>
+
         <ImageView
             android:id="@+id/ar_close"
             android:layout_width="30dp"
@@ -35,10 +45,9 @@
 
     <FrameLayout
         android:id="@+id/ar_bottom_sheet"
-        style="?attr/bottomSheetStyle"
+        style="@style/ARBottomSheet"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorSurface"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
         app:behavior_hideable="true"
         >
@@ -83,7 +92,6 @@
             app:layout_constraintBottom_toBottomOf="parent"
             />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </FrameLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".FirstFragment">
+    tools:context=".ui.FirstFragment">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="0dp"
@@ -62,7 +62,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/reward_babysafe_index"
                     app:showAnimationBehavior="inward"
-                    app:showDelay="1000"
                     app:trackCornerRadius="16dp"
                     app:trackThickness="16dp"
                     tools:progress="63" />

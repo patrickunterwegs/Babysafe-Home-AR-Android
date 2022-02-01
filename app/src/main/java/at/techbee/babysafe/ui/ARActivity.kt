@@ -1,4 +1,4 @@
-package at.techbee.babysafe
+package at.techbee.babysafe.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -7,6 +7,8 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import at.techbee.babysafe.databinding.ActivityArBinding
+import at.techbee.babysafe.objectdetection.ObjectDotAnimator
+import at.techbee.babysafe.objectdetection.ObjectDotGraphic
 import com.google.mlkit.common.model.LocalModel
 import com.google.mlkit.vision.camera.CameraSourceConfig
 import com.google.mlkit.vision.camera.CameraXSource
@@ -24,6 +26,7 @@ class ARActivity :
     private var cameraXSource: CameraXSource? = null
     private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
     private lateinit var binding: ActivityArBinding
+
 
     //private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
     //private var targetResolution: Size? = null
@@ -116,10 +119,28 @@ class ARActivity :
     }
 
     private fun onDetectionTaskSuccess(results: List<DetectedObject>) {
-        return
+        binding.arGraphicOverlay.clear()
+        Log.v(TAG, "Number of object been detected: " + results.size)
+        results.forEach {
+            val animator = ObjectDotAnimator(binding.arGraphicOverlay)
+            val graphic = ObjectDotGraphic(binding.arGraphicOverlay, it, animator)
+            binding.arGraphicOverlay.add(graphic)
+            //animator.start()
+
+        }
+        /*
+        graphicOverlay!!.add(
+            InferenceInfoGraphic(
+                graphicOverlay!!
+            )
+        )
+         */
+        binding.arGraphicOverlay.postInvalidate()
     }
 
     private fun onDetectionTaskFailure(e: Exception) {
-        return
+        binding.arGraphicOverlay.clear()
+        binding.arGraphicOverlay.postInvalidate()
+        Log.w("detectionTask", "Failed to process. Error: \n$e")
     }
 }
