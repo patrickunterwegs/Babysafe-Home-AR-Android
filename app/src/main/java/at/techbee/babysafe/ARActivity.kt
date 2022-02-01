@@ -42,6 +42,10 @@ class ARActivity :
         Log.d(TAG, "onCreate")
         binding = ActivityArBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.arClose.setOnClickListener {
+            onBackPressed()
+        }
     }
 
 
@@ -73,7 +77,7 @@ class ARActivity :
             val builder: CameraSourceConfig.Builder = CameraSourceConfig.Builder(applicationContext, objectDetector, detectionTaskCallback)
                 .setFacing(CameraSourceConfig.CAMERA_FACING_BACK)
 
-            cameraXSource = CameraXSource(builder.build(), binding.previewView)
+            cameraXSource = CameraXSource(builder.build(), binding.arPreviewView)
             //needUpdateGraphicOverlayImageSourceInfo = true
             cameraXSource!!.start()
         }

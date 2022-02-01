@@ -1,6 +1,7 @@
 package at.techbee.babysafe
 
 import android.os.Bundle
+import android.os.CountDownTimer
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +18,23 @@ class SecondFragment : Fragment() {
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+    val progress = 59
+
+    private val countdowntime = 2000L
+    private val countdowninterval = 10L
+    private val progressTimer = object: CountDownTimer(countdowntime, countdowninterval) {
+        override fun onTick(millisUntilFinished: Long) {
+            val millisPassed = (countdowntime - millisUntilFinished).toFloat()
+            val tickPercent = (millisPassed/countdowntime)
+            binding.progressBarNum.text = (progress*tickPercent).toInt().toString()
+            binding.progressBar.setProgressCompat((progress*tickPercent).toInt(), true)
+        }
+        override fun onFinish() {
+            binding.progressBarNum.text = progress.toString()
+            binding.progressBar.setProgressCompat(progress, true)
+        }
+    }
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -24,16 +42,19 @@ class SecondFragment : Fragment() {
     ): View {
 
         _binding = FragmentBabyBinding.inflate(inflater, container, false)
-
-        binding.progressBar.setProgressCompat(59, true)
-
         return binding.root
-
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun onResume() {
+        super.onResume()
+        progressTimer.start()
+    }
 
+    override fun onPause() {
+        super.onPause()
+        progressTimer.cancel()
+        binding.progressBarNum.text = "0"
+        binding.progressBar.setProgressCompat(0, false)
     }
 
     override fun onDestroyView() {
