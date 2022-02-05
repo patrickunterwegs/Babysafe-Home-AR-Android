@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
 import at.techbee.babysafe.wordpress.WPPost
+import com.google.android.material.card.MaterialCardView
 import com.squareup.picasso.Picasso
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -53,6 +54,14 @@ class NewsItemAdapter(var context: Context, var posts: List<WPPost>) :
             holder.featureImage.visibility = View.VISIBLE
         }
 
+        holder.card.setOnClickListener {
+            if(holder.content.maxLines <=3)
+                holder.content.maxLines = 1000
+            else
+                holder.content.maxLines = 3
+            //holder.title.text = posts[pos].title
+        }
+
         //scrolling is much smoother when isRecyclable is set to false
         holder.setIsRecyclable(true)
     }
@@ -63,5 +72,7 @@ class NewsItemAdapter(var context: Context, var posts: List<WPPost>) :
         var datetime: TextView = itemView.findViewById(R.id.news_item_datetime)
         var title: TextView = itemView.findViewById(R.id.news_item_title)
         var content: TextView = itemView.findViewById(R.id.news_item_content)
+
+        var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
     }
 }
