@@ -3,14 +3,14 @@ package at.techbee.babysafe.ui
 import android.content.Intent
 import android.content.res.Resources
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
-import android.view.Menu
-import android.view.MenuItem
-import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.ActivityMainBinding
@@ -21,7 +21,6 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
-
 
 
     override fun onApplyThemeResource(theme: Resources.Theme?, resid: Int, first: Boolean) {
@@ -43,13 +42,14 @@ class MainActivity : AppCompatActivity() {
         //setupActionBarWithNavController(navController, appBarConfiguration)
         
         binding.mainPager.adapter = object : FragmentStateAdapter(this) {
-            override fun getItemCount(): Int = 3
+            override fun getItemCount(): Int = 4
 
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
                     0 -> FirstFragment()
                     1 -> SecondFragment()
                     2 -> ThirdFragment()
+                    3 -> NewsFragment()
                     else -> FirstFragment()
                 }
             }
@@ -69,6 +69,10 @@ class MainActivity : AppCompatActivity() {
                 2 -> {
                     tab.text = "Checklist"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_list)
+                }
+                3 -> {
+                    tab.text = "News"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_news)
                 }
 
             }

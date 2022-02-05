@@ -5,7 +5,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
 import at.techbee.babysafe.databinding.FragmentThirdBinding
+import at.techbee.babysafe.model.BabysafeModel
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
@@ -13,6 +15,8 @@ import at.techbee.babysafe.databinding.FragmentThirdBinding
 class ThirdFragment : Fragment() {
 
     private var _binding: FragmentThirdBinding? = null
+    private val model: BabysafeModel by activityViewModels()
+
 
     // This property is only valid between onCreateView and
     // onDestroyView.
