@@ -36,7 +36,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         if(wpResponsecache.isNotEmpty())
             processResponse(JSONArray(wpResponsecache))
 
-        val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=30"
+        val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=30&_fields=title,content,date_gmt,_links.wp:featuredmedia,_embedded.wp:featuredmedia"
         val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
             Method.GET, urlWPPost, null,
             { response ->
@@ -112,6 +112,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     private fun getFeaturedImageFromJSON(currentJSONObject: JSONObject): Uri? {
         return try {
             val uriString = currentJSONObject.getJSONObject("_embedded").getJSONArray("wp:featuredmedia").getJSONObject(0).getString("source_url")
+            // todo: maybe do not use source url but a resized image instead, see json (media details -> sizes)
             Uri.parse(uriString)
         } catch (e: JSONException) {
             Log.w("jsonResponse", "Failed to parse title from JSON response\n$e")
