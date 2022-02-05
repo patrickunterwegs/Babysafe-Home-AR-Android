@@ -1,53 +1,56 @@
 package at.techbee.babysafe.ui
 
 import android.content.Context
-import android.os.Build
-import android.text.Html
-import android.text.Html.FROM_HTML_MODE_COMPACT
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.lifecycle.LiveData
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
 import at.techbee.babysafe.wordpress.WPPost
 import com.google.android.material.card.MaterialCardView
 import com.squareup.picasso.Picasso
+import io.noties.markwon.Markwon
+import io.noties.markwon.html.HtmlPlugin
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 
-class NewsItemAdapter(var context: Context, var posts: List<WPPost>) :
+class NewsItemAdapter(var context: Context, var posts: LiveData<List<WPPost>>) :
     RecyclerView.Adapter<NewsItemAdapter.WPPostItemHolder>() {
+
+    private var markwon: Markwon? = null
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WPPostItemHolder {
 
         val itemHolder = LayoutInflater.from(parent.context)
             .inflate(R.layout.card_news_item, parent, false)
+
+        markwon = Markwon.builder(context)
+            .usePlugin(HtmlPlugin.create())
+            .build()
+
         return WPPostItemHolder(itemHolder)
 
     }
 
-    override fun getItemCount() = posts.size
+    override fun getItemCount() = posts.value?.size ?: 0
 
     override fun onBindViewHolder(holder: WPPostItemHolder, pos: Int) {
 
         val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
-        holder.datetime.text = posts[pos].datetime?.format(formatter)
-        holder.title.text = posts[pos].title
+        holder.datetime.text = posts.value?.get(pos)?.datetime?.format(formatter)
+        holder.title.text = posts.value?.get(pos)?.title
+        markwon?.setMarkdown(holder.content, posts.value?.get(pos)?.content ?: "");
 
-        holder.content.text = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
-            Html.fromHtml(posts[pos].content, FROM_HTML_MODE_COMPACT)
-         else
-            Html.fromHtml(posts[pos].content)
-
-        if(posts[pos].image == null)
+        if(posts.value?.get(pos)?.image == null)
             holder.featureImage.visibility = View.GONE
         else {
             Picasso.get()
-                .load(posts[pos].image)
+                .load(posts.value?.get(pos)?.image)
                 .placeholder(R.drawable.ic_image)
                 .error(R.drawable.ic_image_broken)
                 .into(holder.featureImage)

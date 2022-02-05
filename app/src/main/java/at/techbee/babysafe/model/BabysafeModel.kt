@@ -10,6 +10,8 @@ import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONArray
 import org.json.JSONException
+import org.json.JSONObject
+import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -18,39 +20,28 @@ import java.time.format.DateTimeParseException
 class BabysafeModel(application: Application): AndroidViewModel(application) {
 
     val blogPosts = MutableLiveData<List<WPPost>>(emptyList())
+    val app = application
+    val wpPostsCacheFile: File
 
     init {
-        getBlogPosts()
+        wpPostsCacheFile = File(app.cacheDir, "wp_posts_response_cache.json")
+        if(!wpPostsCacheFile.exists())
+            wpPostsCacheFile.createNewFile()
+        loadBlogPosts()
     }
 
+    private fun loadBlogPosts() {
 
-    private fun getBlogPosts() {
+        val wpResponsecache = wpPostsCacheFile.inputStream().reader().readText()
+        if(wpResponsecache.isNotEmpty())
+            processResponse(JSONArray(wpResponsecache))
 
         val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=30"
         val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
             Method.GET, urlWPPost, null,
             { response ->
-                val wpPosts = mutableListOf<WPPost>()
-                //Log.d("jsonResponse", response.toString())
-
-                for(i in 0 until response.length()) {
-                    try {
-                        val datetime = getZonedDateTimeFromJSON(response, i)
-                        val title = getTitleFromJSON(response, i)
-                        val content = getContentFromJSON(response, i)
-                        val image = getFeaturedImageFromJSON(response, i)
-
-                        val post = WPPost(datetime, title, content, image)
-                        wpPosts.add(post)
-                        Log.d("PostDatetime", "${post.datetime?.year}-${post.datetime?.monthValue}-${post.datetime?.dayOfMonth}")
-                        Log.d("PostTitle", post.title?: "null")
-                        Log.d("PostContent", post.content?: "null")
-                        Log.d("PostImage", post.image.toString())
-                    } catch (e: JSONException) {
-                        Log.w("jsonResponse", "Failed to parse JSON response with wp post\n$e")
-                    }
-                    blogPosts.postValue(wpPosts)
-                }
+                processResponse(response)
+                wpPostsCacheFile.outputStream().write(response.toString().toByteArray())
             },
             { error ->
                 Log.d("jsonResponse", error.toString())
@@ -59,9 +50,37 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         Volley.newRequestQueue(getApplication()).add(wpPostRequest)
     }
 
-    private fun getZonedDateTimeFromJSON(response: JSONArray, i: Int): ZonedDateTime? {
+    private fun processResponse(response: JSONArray) {
+        val wpPosts = mutableListOf<WPPost>()
+        //Log.d("jsonResponse", response.toString())
+
+        for(i in 0 until response.length()) {
+            try {
+                val currentJSONObject = response.getJSONObject(i)
+                val datetime = getZonedDateTimeFromJSON(currentJSONObject)
+                val title = getTitleFromJSON(currentJSONObject)
+                val content = getContentFromJSON(currentJSONObject)
+                val image = getFeaturedImageFromJSON(currentJSONObject)
+
+                val post = WPPost(datetime, title, content, image)
+                wpPosts.add(post)
+                Log.d(
+                    "PostDatetime",
+                    "${post.datetime?.year}-${post.datetime?.monthValue}-${post.datetime?.dayOfMonth}"
+                )
+                Log.d("PostTitle", post.title ?: "null")
+                Log.d("PostContent", post.content ?: "null")
+                Log.d("PostImage", post.image.toString())
+            } catch (e: JSONException) {
+                Log.w("jsonResponse", "Failed to parse JSON response with wp post\n$e")
+            }
+            blogPosts.postValue(wpPosts)
+        }
+    }
+
+    private fun getZonedDateTimeFromJSON(currentJSONObject: JSONObject): ZonedDateTime? {
         try {
-            val datetimeWP = response.getJSONObject(i).getString("date_gmt")
+            val datetimeWP = currentJSONObject.getString("date_gmt")
             val datetime = ZonedDateTime.ofInstant(Instant.parse(datetimeWP + "Z"), ZoneId.of("GMT"))
             return datetime.withZoneSameInstant(ZoneId.systemDefault())
         } catch (e: JSONException) {
@@ -72,27 +91,27 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         return null
     }
 
-    private fun getTitleFromJSON(response: JSONArray, i: Int): String? {
+    private fun getTitleFromJSON(currentJSONObject: JSONObject): String? {
         return try {
-            response.getJSONObject(i).getJSONObject("title").getString("rendered")
+            currentJSONObject.getJSONObject("title").getString("rendered")
         } catch (e: JSONException) {
             Log.w("jsonResponse", "Failed to parse title from JSON response\n$e")
             null
         }
     }
 
-    private fun getContentFromJSON(response: JSONArray, i: Int): String? {
+    private fun getContentFromJSON(currentJSONObject: JSONObject): String? {
         return try {
-            response.getJSONObject(i).getJSONObject("content").getString("rendered")
+            currentJSONObject.getJSONObject("content").getString("rendered")
         } catch (e: JSONException) {
             Log.w("jsonResponse", "Failed to parse title from JSON response\n$e")
             null
         }
     }
 
-    private fun getFeaturedImageFromJSON(response: JSONArray, i: Int): Uri? {
+    private fun getFeaturedImageFromJSON(currentJSONObject: JSONObject): Uri? {
         return try {
-            val uriString = response.getJSONObject(i).getJSONObject("_embedded").getJSONArray("wp:featuredmedia").getJSONObject(0).getString("source_url")
+            val uriString = currentJSONObject.getJSONObject("_embedded").getJSONArray("wp:featuredmedia").getJSONObject(0).getString("source_url")
             Uri.parse(uriString)
         } catch (e: JSONException) {
             Log.w("jsonResponse", "Failed to parse title from JSON response\n$e")

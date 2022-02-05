@@ -22,7 +22,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
-
     override fun onApplyThemeResource(theme: Resources.Theme?, resid: Int, first: Boolean) {
         // use dynamic color chosen by user
         DynamicColors.applyToActivitiesIfAvailable(this.application)
@@ -47,8 +46,8 @@ class MainActivity : AppCompatActivity() {
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
                     0 -> FirstFragment()
-                    1 -> SecondFragment()
-                    2 -> ThirdFragment()
+                    1 -> ScoreFragment()
+                    2 -> ChecklistFragment()
                     3 -> NewsFragment()
                     else -> FirstFragment()
                 }
@@ -63,7 +62,7 @@ class MainActivity : AppCompatActivity() {
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_ar)
                 }
                 1 -> {
-                    tab.text = "Achievements"
+                    tab.text = "Score"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby2)
                 }
                 2 -> {
@@ -105,4 +104,6 @@ class MainActivity : AppCompatActivity() {
         return navController.navigateUp(appBarConfiguration)
                 || super.onSupportNavigateUp()
     }
+
+
 }

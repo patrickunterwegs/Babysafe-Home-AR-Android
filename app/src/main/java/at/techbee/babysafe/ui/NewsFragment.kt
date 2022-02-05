@@ -31,15 +31,14 @@ class NewsFragment : Fragment() {
 
         _binding = FragmentNewsBinding.inflate(inflater, container, false)
 
-
         binding.fragmentNewsRecycler.layoutManager = LinearLayoutManager(context)
         binding.fragmentNewsRecycler.setHasFixedSize(false)
-        binding.fragmentNewsRecycler.adapter = NewsItemAdapter(requireContext(), emptyList())
+        binding.fragmentNewsRecycler.adapter = NewsItemAdapter(requireContext(), model.blogPosts)
+        binding.fragmentNewsRecycler.scheduleLayoutAnimation()
 
         model.blogPosts.observe(viewLifecycleOwner) {
             if(it.isNotEmpty()) {
-                binding.fragmentNewsRecycler.adapter = NewsItemAdapter(requireContext(), it)
-                binding.fragmentNewsRecycler.scheduleLayoutAnimation()
+                binding.fragmentNewsRecycler.adapter?.notifyDataSetChanged()
                 binding.fragmentNewsBroken.visibility = View.GONE
             }
         }

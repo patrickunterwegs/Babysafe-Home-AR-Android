@@ -6,15 +6,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
-import at.techbee.babysafe.databinding.FragmentThirdBinding
+import at.techbee.babysafe.databinding.FragmentChecklistBinding
 import at.techbee.babysafe.model.BabysafeModel
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
  */
-class ThirdFragment : Fragment() {
+class ChecklistFragment : Fragment() {
 
-    private var _binding: FragmentThirdBinding? = null
+    private var _binding: FragmentChecklistBinding? = null
     private val model: BabysafeModel by activityViewModels()
 
 
@@ -27,7 +27,7 @@ class ThirdFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
 
-        _binding = FragmentThirdBinding.inflate(inflater, container, false)
+        _binding = FragmentChecklistBinding.inflate(inflater, container, false)
         return binding.root
 
     }

@@ -7,15 +7,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
-import at.techbee.babysafe.databinding.FragmentBabyBinding
+import at.techbee.babysafe.databinding.FragmentScoreBinding
 import at.techbee.babysafe.model.BabysafeModel
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
  */
-class SecondFragment : Fragment() {
+class ScoreFragment : Fragment() {
 
-    private var _binding: FragmentBabyBinding? = null
+    private var _binding: FragmentScoreBinding? = null
     private val model: BabysafeModel by activityViewModels()
 
 
@@ -45,7 +45,7 @@ class SecondFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
 
-        _binding = FragmentBabyBinding.inflate(inflater, container, false)
+        _binding = FragmentScoreBinding.inflate(inflater, container, false)
         return binding.root
     }
 

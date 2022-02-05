@@ -17,9 +17,9 @@
     </fragment>
     <fragment
         android:id="@+id/SecondFragment"
-        android:name="at.techbee.babysafe.ui.SecondFragment"
+        android:name="at.techbee.babysafe.ui.ScoreFragment"
         android:label="@string/second_fragment_label"
-        tools:layout="@layout/fragment_baby">
+        tools:layout="@layout/fragment_score">
 
         <action
             android:id="@+id/action_SecondFragment_to_FirstFragment"
