@@ -29,7 +29,7 @@
         <item name="colorPrimaryInverse">@color/md_theme_dark_primaryInverse</item>
 
         <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Elevated</item>
-        <item name="fontFamily">@font/baloo_da</item>
+        <item name="fontFamily">@font/handlee</item>
     </style>
 
 </resources>
