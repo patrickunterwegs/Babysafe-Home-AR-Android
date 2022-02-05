@@ -44,7 +44,8 @@ class NewsItemAdapter(var context: Context, var posts: LiveData<List<WPPost>>) :
         val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
         holder.datetime.text = posts.value?.get(pos)?.datetime?.format(formatter)
         holder.title.text = posts.value?.get(pos)?.title
-        markwon?.setMarkdown(holder.content, posts.value?.get(pos)?.content ?: "");
+        val markwonContent = posts.value?.get(pos)?.content ?: ""
+        markwon?.setMarkdown(holder.content, markwonContent)
 
         if(posts.value?.get(pos)?.image == null)
             holder.featureImage.visibility = View.GONE

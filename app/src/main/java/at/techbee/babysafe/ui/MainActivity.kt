@@ -73,7 +73,6 @@ class MainActivity : AppCompatActivity() {
                     tab.text = "News"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_news)
                 }
-
             }
         }.attach()
 
