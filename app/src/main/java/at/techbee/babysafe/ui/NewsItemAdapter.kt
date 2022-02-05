@@ -1,6 +1,8 @@
 package at.techbee.babysafe.ui
 
 import android.content.Context
+import android.os.Build
+import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,8 +14,6 @@ import at.techbee.babysafe.R
 import at.techbee.babysafe.wordpress.WPPost
 import com.google.android.material.card.MaterialCardView
 import com.squareup.picasso.Picasso
-import io.noties.markwon.Markwon
-import io.noties.markwon.html.HtmlPlugin
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
@@ -21,7 +21,7 @@ import java.time.format.FormatStyle
 class NewsItemAdapter(var context: Context, var posts: LiveData<List<WPPost>>) :
     RecyclerView.Adapter<NewsItemAdapter.WPPostItemHolder>() {
 
-    private var markwon: Markwon? = null
+    //private var markwon: Markwon? = null
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WPPostItemHolder {
@@ -29,9 +29,10 @@ class NewsItemAdapter(var context: Context, var posts: LiveData<List<WPPost>>) :
         val itemHolder = LayoutInflater.from(parent.context)
             .inflate(R.layout.card_news_item, parent, false)
 
-        markwon = Markwon.builder(context)
+        /* markwon = Markwon.builder(context)
             .usePlugin(HtmlPlugin.create())
             .build()
+         */
 
         return WPPostItemHolder(itemHolder)
 
@@ -44,8 +45,14 @@ class NewsItemAdapter(var context: Context, var posts: LiveData<List<WPPost>>) :
         val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
         holder.datetime.text = posts.value?.get(pos)?.datetime?.format(formatter)
         holder.title.text = posts.value?.get(pos)?.title
-        val markwonContent = posts.value?.get(pos)?.content ?: ""
+        /* val markwonContent = posts.value?.get(pos)?.content ?: ""
         markwon?.setMarkdown(holder.content, markwonContent)
+         */
+
+        holder.content.text = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+            Html.fromHtml(posts.value?.get(pos)?.content, Html.FROM_HTML_MODE_COMPACT)
+        else
+            Html.fromHtml(posts.value?.get(pos)?.content)
 
         if(posts.value?.get(pos)?.image == null)
             holder.featureImage.visibility = View.GONE
