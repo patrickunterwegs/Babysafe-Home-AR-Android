@@ -31,7 +31,6 @@ class NewsFragment : Fragment() {
 
         _binding = FragmentNewsBinding.inflate(inflater, container, false)
 
-        binding.fragmentNewsRecycler.layoutManager = LinearLayoutManager(context)
         binding.fragmentNewsRecycler.setHasFixedSize(false)
         binding.fragmentNewsRecycler.adapter = NewsItemAdapter(requireContext(), model.blogPosts)
         binding.fragmentNewsRecycler.scheduleLayoutAnimation()

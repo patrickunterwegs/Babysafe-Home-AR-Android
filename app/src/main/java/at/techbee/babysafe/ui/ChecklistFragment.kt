@@ -6,9 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.MutableLiveData
-import androidx.recyclerview.widget.LinearLayoutManager
-import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.databinding.FragmentChecklistBinding
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -32,15 +29,15 @@ class ChecklistFragment : Fragment() {
 
         _binding = FragmentChecklistBinding.inflate(inflater, container, false)
 
-        val babyDangers = MutableLiveData(BabyDanger.values().toList())
-
-        binding.fragmentChecklistRecycler.layoutManager = LinearLayoutManager(context)
         binding.fragmentChecklistRecycler.setHasFixedSize(false)
-        binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), babyDangers)
+        binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), model.babyDangers)
         binding.fragmentChecklistRecycler.scheduleLayoutAnimation()
 
-        return binding.root
+        model.babyDangers.observe(viewLifecycleOwner) {
+            binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
+        }
 
+        return binding.root
     }
 
     override fun onDestroyView() {

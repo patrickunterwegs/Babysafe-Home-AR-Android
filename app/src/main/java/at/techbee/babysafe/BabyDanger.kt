@@ -13,7 +13,21 @@ enum class BabyDanger(
         emptyList(),
         R.string.sample,
         R.string.sample,
-        R.drawable.ic_image,
+        R.drawable.ic_undraw_broken,
         Uri.parse("https://www.orf.at")
+    ),
+    POWERPLUG2(
+        emptyList(),
+        R.string.sample2,
+        R.string.sample2,
+        R.drawable.ic_undraw_broken,
+        Uri.parse("https://www.amazon.at")
+    ),
+    POWERPLUG3(
+    emptyList(),
+    R.string.sample3,
+    R.string.sample3,
+    R.drawable.ic_image,
+    null
     )
 }

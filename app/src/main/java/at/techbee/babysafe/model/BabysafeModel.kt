@@ -5,6 +5,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.wordpress.WPPost
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
@@ -21,6 +22,8 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
 
     val blogPosts = MutableLiveData<List<WPPost>>(emptyList())
     val isRefreshingPosts = MutableLiveData<Boolean>(false)
+    val babyDangers = MutableLiveData(BabyDanger.values().toList())
+
     val app = application
     val wpPostsCacheFile = File(app.cacheDir, "wp_posts_response_cache.json")
 
