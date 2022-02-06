@@ -25,30 +25,20 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/textView"
+                    android:id="@+id/fragment_checklist_toptext"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="8dp"
                     android:text="Unlock further baby security checks by finding potential security risk for your baby in your place!"
                     android:textAlignment="center" />
 
-                <include
-                    layout="@layout/card_risk"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/fragment_checklist_recycler"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp" />
-
-                <include
-                    layout="@layout/card_risk"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp" />
-
-                <include
-                    layout="@layout/card_risk"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp" />
+                    android:orientation="vertical"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/card_checklist_item" />
 
             </LinearLayout>
 
