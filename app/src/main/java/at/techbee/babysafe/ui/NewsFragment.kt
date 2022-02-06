@@ -36,6 +36,14 @@ class NewsFragment : Fragment() {
         binding.fragmentNewsRecycler.adapter = NewsItemAdapter(requireContext(), model.blogPosts)
         binding.fragmentNewsRecycler.scheduleLayoutAnimation()
 
+        binding.fragmentNewsSwiperefresh.setOnRefreshListener {
+            model.loadBlogPosts()
+        }
+
+        model.isRefreshingPosts.observe(viewLifecycleOwner) {
+            binding.fragmentNewsSwiperefresh.isRefreshing = it
+        }
+
         model.blogPosts.observe(viewLifecycleOwner) {
             if(it.isNotEmpty()) {
                 binding.fragmentNewsRecycler.adapter?.notifyDataSetChanged()

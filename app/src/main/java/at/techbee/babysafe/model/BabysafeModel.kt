@@ -20,17 +20,18 @@ import java.time.format.DateTimeParseException
 class BabysafeModel(application: Application): AndroidViewModel(application) {
 
     val blogPosts = MutableLiveData<List<WPPost>>(emptyList())
+    val isRefreshingPosts = MutableLiveData<Boolean>(false)
     val app = application
-    val wpPostsCacheFile: File
+    val wpPostsCacheFile = File(app.cacheDir, "wp_posts_response_cache.json")
 
     init {
-        wpPostsCacheFile = File(app.cacheDir, "wp_posts_response_cache.json")
         if(!wpPostsCacheFile.exists())
             wpPostsCacheFile.createNewFile()
         loadBlogPosts()
     }
 
-    private fun loadBlogPosts() {
+    fun loadBlogPosts() {
+        isRefreshingPosts.postValue(true)
 
         val wpResponsecache = wpPostsCacheFile.inputStream().reader().readText()
         if(wpResponsecache.isNotEmpty())
@@ -41,9 +42,11 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
             Method.GET, urlWPPost, null,
             { response ->
                 processResponse(response)
+                isRefreshingPosts.postValue(false)
                 wpPostsCacheFile.outputStream().write(response.toString().toByteArray())
             },
             { error ->
+                isRefreshingPosts.postValue(false)
                 Log.d("jsonResponse", error.toString())
             }) {
         }
