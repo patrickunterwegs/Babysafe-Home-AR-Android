@@ -52,7 +52,6 @@ class MainActivity : AppCompatActivity() {
                     else -> FirstFragment()
                 }
             }
-
         }
 
         TabLayoutMediator(binding.mainToolbarTabs, binding.mainPager) { tab, position ->
