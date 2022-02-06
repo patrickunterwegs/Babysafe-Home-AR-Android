@@ -9,15 +9,15 @@ import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.LiveData
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.R
+import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 
 
-class ChecklistItemAdapter(var context: Context, private var dangers: LiveData<List<BabyDanger>>) :
+class ChecklistItemAdapter(var context: Context, private var model: BabysafeModel) :
     RecyclerView.Adapter<ChecklistItemAdapter.ChecklistItemHolder>() {
 
     //private var markwon: Markwon? = null
@@ -32,25 +32,25 @@ class ChecklistItemAdapter(var context: Context, private var dangers: LiveData<L
 
     }
 
-    override fun getItemCount() = dangers.value?.size ?: 0
+    override fun getItemCount() = BabyDanger.values().size
 
     override fun onBindViewHolder(holder: ChecklistItemHolder, pos: Int) {
 
-        holder.title.text = context.getString(dangers.value?.get(pos)?.title ?: return)
-        holder.description.text = context.getString(dangers.value?.get(pos)?.description ?: return)
+        holder.title.text = context.getString(BabyDanger.values()[pos].title ?: return)
+        holder.description.text = context.getString(BabyDanger.values()[pos].description ?: return)
 
-        if(dangers.value?.get(pos)?.image == null)
+        if(BabyDanger.values()[pos].image == null)
             holder.image.visibility = View.GONE
         else {
-            holder.image.setImageDrawable(ContextCompat.getDrawable(context, dangers.value?.get(pos)?.image!!))
+            holder.image.setImageDrawable(ContextCompat.getDrawable(context, BabyDanger.values()[pos].image!!))
             holder.image.visibility = View.VISIBLE
         }
 
-        if(dangers.value?.get(pos)?.link != null) {
+        if(BabyDanger.values()[pos].link != null) {
             holder.shoplinkChip.visibility = View.VISIBLE
-            holder.shoplinkChip.text = dangers.value?.get(pos)?.link.toString()
+            holder.shoplinkChip.text = BabyDanger.values()[pos].link.toString()
             holder.shoplinkChip.setOnClickListener {
-                val intent = Intent(Intent.ACTION_VIEW, dangers.value?.get(pos)?.link)
+                val intent = Intent(Intent.ACTION_VIEW, BabyDanger.values()[pos].link)
                 context.startActivity(intent)
             }
             holder.shoplinkText.visibility = View.VISIBLE
@@ -58,6 +58,14 @@ class ChecklistItemAdapter(var context: Context, private var dangers: LiveData<L
         else {
             holder.shoplinkChip.visibility = View.GONE
             holder.shoplinkText.visibility = View.GONE
+        }
+
+        holder.checkbox.setOnCheckedChangeListener { button, isChecked ->
+            if(isChecked)
+                model.babyDangersBanned.value?.add(BabyDanger.values()[pos])
+            else
+                model.babyDangersBanned.value?.remove(BabyDanger.values()[pos])
+            model.babyDangersBanned.postValue(model.babyDangersBanned.value)
         }
 
         //scrolling is much smoother when isRecyclable is set to false

@@ -5,6 +5,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Transformations
 import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.wordpress.WPPost
 import com.android.volley.toolbox.JsonArrayRequest
@@ -21,8 +22,14 @@ import java.time.format.DateTimeParseException
 class BabysafeModel(application: Application): AndroidViewModel(application) {
 
     val blogPosts = MutableLiveData<List<WPPost>>(emptyList())
-    val isRefreshingPosts = MutableLiveData<Boolean>(false)
-    val babyDangers = MutableLiveData(BabyDanger.values().toList())
+    val isRefreshingPosts = MutableLiveData(false)
+
+    val babyDangersUnlocked = MutableLiveData(BabyDanger.values().toList())
+    val babyDangersBanned = MutableLiveData(mutableListOf<BabyDanger>())
+
+    val progress = Transformations.map(babyDangersBanned) {
+            (it.size.toFloat() / BabyDanger.values().size.toFloat() * 100).toInt()
+    }
 
     val app = application
     val wpPostsCacheFile = File(app.cacheDir, "wp_posts_response_cache.json")

@@ -22,7 +22,6 @@ class ScoreFragment : Fragment() {
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
-    val progress = 59
 
     private val countdowntime = 2000L
     private val countdowninterval = 10L
@@ -30,12 +29,12 @@ class ScoreFragment : Fragment() {
         override fun onTick(millisUntilFinished: Long) {
             val millisPassed = (countdowntime - millisUntilFinished).toFloat()
             val tickPercent = (millisPassed/countdowntime)
-            binding.progressBarNum.text = (progress*tickPercent).toInt().toString()
-            binding.progressBar.setProgressCompat((progress*tickPercent).toInt(), true)
+            binding.progressBarNum.text = (model.progress.value?.times(tickPercent))?.toInt().toString()
+            binding.progressBar.setProgressCompat((model.progress.value?.times(tickPercent))?.toInt()?:0, true)
         }
         override fun onFinish() {
-            binding.progressBarNum.text = progress.toString()
-            binding.progressBar.setProgressCompat(progress, true)
+            binding.progressBarNum.text = model.progress.value.toString()
+            binding.progressBar.setProgressCompat(model.progress.value ?: 0, true)
         }
     }
 
@@ -45,14 +44,14 @@ class ScoreFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
 
+        model.progress.observe(viewLifecycleOwner) {
+            progressTimer.start()
+        }
+
         _binding = FragmentScoreBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    override fun onResume() {
-        super.onResume()
-        progressTimer.start()
-    }
 
     override fun onPause() {
         super.onPause()

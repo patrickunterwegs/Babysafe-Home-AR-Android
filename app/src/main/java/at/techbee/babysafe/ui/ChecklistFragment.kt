@@ -30,12 +30,9 @@ class ChecklistFragment : Fragment() {
         _binding = FragmentChecklistBinding.inflate(inflater, container, false)
 
         binding.fragmentChecklistRecycler.setHasFixedSize(false)
-        binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), model.babyDangers)
+        binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), model)
         binding.fragmentChecklistRecycler.scheduleLayoutAnimation()
 
-        model.babyDangers.observe(viewLifecycleOwner) {
-            binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
-        }
 
         return binding.root
     }
