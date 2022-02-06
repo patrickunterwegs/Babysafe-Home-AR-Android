@@ -22,6 +22,7 @@ import java.time.format.DateTimeParseException
 class BabysafeModel(application: Application): AndroidViewModel(application) {
 
     val blogPosts = MutableLiveData<List<WPPost>>(emptyList())
+    val blogPostsRead = MutableLiveData<MutableList<String>>(mutableListOf())
     val isRefreshingPosts = MutableLiveData(false)
 
     val babyDangersUnlocked = MutableLiveData(BabyDanger.values().toList())
@@ -47,7 +48,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         if(wpResponsecache.isNotEmpty())
             processResponse(JSONArray(wpResponsecache))
 
-        val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=30&_fields=title,content,date_gmt,_links.wp:featuredmedia,_embedded.wp:featuredmedia"
+        val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=30&_fields=id,title,content,date_gmt,_links.wp:featuredmedia,_embedded.wp:featuredmedia"
         val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
             Method.GET, urlWPPost, null,
             { response ->
@@ -70,12 +71,13 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         for(i in 0 until response.length()) {
             try {
                 val currentJSONObject = response.getJSONObject(i)
+                val id = getIdFromJSON(currentJSONObject)
                 val datetime = getZonedDateTimeFromJSON(currentJSONObject)
                 val title = getTitleFromJSON(currentJSONObject)
                 val content = getContentFromJSON(currentJSONObject)
                 val image = getFeaturedImageFromJSON(currentJSONObject)
 
-                val post = WPPost(datetime, title, content, image)
+                val post = WPPost(id, datetime, title, content, image)
                 wpPosts.add(post)
                 Log.d(
                     "PostDatetime",
@@ -102,6 +104,15 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
             Log.w("jsonResponse", "Failed to parse date time from JSON response\n$e")
         }
         return null
+    }
+
+    private fun getIdFromJSON(currentJSONObject: JSONObject): Int {
+        return try {
+            currentJSONObject.getInt("id")
+        } catch (e: JSONException) {
+            Log.w("jsonResponse", "Failed to parse id from JSON response\n$e")
+            0
+        }
     }
 
     private fun getTitleFromJSON(currentJSONObject: JSONObject): String? {

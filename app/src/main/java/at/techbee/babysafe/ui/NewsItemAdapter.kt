@@ -8,21 +8,19 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.lifecycle.LiveData
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
-import at.techbee.babysafe.wordpress.WPPost
+import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.squareup.picasso.Picasso
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 
-class NewsItemAdapter(var context: Context, var posts: LiveData<List<WPPost>>) :
+class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
     RecyclerView.Adapter<NewsItemAdapter.WPPostItemHolder>() {
 
     //private var markwon: Markwon? = null
-
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WPPostItemHolder {
 
@@ -38,37 +36,45 @@ class NewsItemAdapter(var context: Context, var posts: LiveData<List<WPPost>>) :
 
     }
 
-    override fun getItemCount() = posts.value?.size ?: 0
+    override fun getItemCount() = model.blogPosts.value?.size ?: 0
 
     override fun onBindViewHolder(holder: WPPostItemHolder, pos: Int) {
 
-        val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
-        holder.datetime.text = posts.value?.get(pos)?.datetime?.format(formatter)
-        holder.title.text = posts.value?.get(pos)?.title
+        //val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
+        val formatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
+        holder.datetime.text = model.blogPosts.value?.get(pos)?.datetime?.format(formatter)
+        holder.title.text = model.blogPosts.value?.get(pos)?.title
         /* val markwonContent = posts.value?.get(pos)?.content ?: ""
         markwon?.setMarkdown(holder.content, markwonContent)
          */
 
         holder.content.text = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
-            Html.fromHtml(posts.value?.get(pos)?.content, Html.FROM_HTML_MODE_COMPACT)
+            Html.fromHtml(model.blogPosts.value?.get(pos)?.content, Html.FROM_HTML_MODE_COMPACT)
         else
-            Html.fromHtml(posts.value?.get(pos)?.content)
+            Html.fromHtml(model.blogPosts.value?.get(pos)?.content)
 
-        if(posts.value?.get(pos)?.image == null)
+        if(model.blogPosts.value?.get(pos)?.image == null)
             holder.featureImage.visibility = View.GONE
         else {
             Picasso.get()
-                .load(posts.value?.get(pos)?.image)
+                .load(model.blogPosts.value?.get(pos)?.image)
                 .placeholder(R.drawable.ic_image)
                 .error(R.drawable.ic_image_broken)
                 .into(holder.featureImage)
             holder.featureImage.visibility = View.VISIBLE
         }
 
+        holder.card.isChecked = model.blogPostsRead.value?.contains(model.blogPosts.value?.get(pos)?.id.toString()) == true
+
         holder.card.setOnClickListener {
-            if(holder.content.maxLines <=3)
+            if(holder.content.maxLines <=3) {
                 holder.content.maxLines = 1000
-            else
+                holder.card.isChecked = true
+                model.blogPosts.value?.get(pos)?.id?.let {
+                    model.blogPostsRead.value?.add(it.toString())
+                    model.blogPostsRead.postValue(model.blogPostsRead.value)
+                }
+            } else
                 holder.content.maxLines = 3
             //holder.title.text = posts[pos].title
         }
