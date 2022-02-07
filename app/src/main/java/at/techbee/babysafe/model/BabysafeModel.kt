@@ -21,10 +21,10 @@ import java.time.format.DateTimeParseException
 
 class BabysafeModel(application: Application): AndroidViewModel(application) {
 
+    val isRefreshingPosts = MutableLiveData(false)
     val blogPosts = MutableLiveData<List<WPPost>>(emptyList())
     val blogPostsCache: String?
     val blogPostsRead: MutableList<String>
-    val isRefreshingPosts = MutableLiveData(false)
 
     private val prefs: SharedPreferences = application.getSharedPreferences(PREFS_MODEL, Context.MODE_PRIVATE)
 
@@ -173,5 +173,4 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         blogPostsRead.add(postId.toString())
         prefs.edit().putStringSet(PREFS_MODEL_NEWS_POSTSREAD, blogPostsRead.toSet()).apply()
     }
-
 }
