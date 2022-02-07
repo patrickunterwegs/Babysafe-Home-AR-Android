@@ -17,6 +17,7 @@ class ScoreFragment : Fragment() {
 
     private var _binding: FragmentScoreBinding? = null
     private val model: BabysafeModel by activityViewModels()
+    private var lastProgress = 0
 
 
     // This property is only valid between onCreateView and
@@ -29,12 +30,16 @@ class ScoreFragment : Fragment() {
         override fun onTick(millisUntilFinished: Long) {
             val millisPassed = (countdowntime - millisUntilFinished).toFloat()
             val tickPercent = (millisPassed/countdowntime)
-            binding?.progressBarNum?.text = (model.progress.value?.times(tickPercent))?.toInt().toString()
-            binding?.progressBar?.setProgressCompat((model.progress.value?.times(tickPercent))?.toInt()?:0, true)
+            val progressDiff = if(model.getProgress()-lastProgress < 0) 1 else model.getProgress()-lastProgress
+            val progressBase = if(model.getProgress()-lastProgress < 0) 0 else lastProgress
+            val tickProgress = progressBase + progressDiff * tickPercent
+            binding?.progressBarNum?.text = tickProgress.toInt().toString()
+            binding?.progressBar?.setProgressCompat(tickProgress.toInt(), true)
         }
         override fun onFinish() {
-            binding?.progressBarNum?.text = model.progress.value.toString()
-            binding?.progressBar?.setProgressCompat(model.progress.value ?: 0, true)
+            binding?.progressBarNum?.text = model.getProgress().toString()
+            binding?.progressBar?.setProgressCompat(model.getProgress(), true)
+            lastProgress = model.getProgress()
         }
     }
 
@@ -44,20 +49,22 @@ class ScoreFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
 
-        model.progress.observe(viewLifecycleOwner) {
-            progressTimer.start()
-        }
-
         _binding = FragmentScoreBinding.inflate(inflater, container, false)
+        lastProgress = model.getProgress()
+        progressTimer.start()
         return binding!!.root
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if(lastProgress != model.getProgress())
+            progressTimer.start()
     }
 
 
     override fun onPause() {
         super.onPause()
         progressTimer.cancel()
-        binding?.progressBarNum?.text = "0"
-        binding?.progressBar?.setProgressCompat(0, false)
     }
 
     override fun onDestroyView() {

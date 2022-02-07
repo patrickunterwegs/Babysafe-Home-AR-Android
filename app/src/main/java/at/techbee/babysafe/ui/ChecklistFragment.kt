@@ -33,7 +33,6 @@ class ChecklistFragment : Fragment() {
         binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), model)
         binding.fragmentChecklistRecycler.scheduleLayoutAnimation()
 
-
         return binding.root
     }
 

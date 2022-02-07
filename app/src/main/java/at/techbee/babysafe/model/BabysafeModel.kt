@@ -1,11 +1,12 @@
 package at.techbee.babysafe.model
 
 import android.app.Application
+import android.content.Context
+import android.content.SharedPreferences
 import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
 import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.wordpress.WPPost
 import com.android.volley.toolbox.JsonArrayRequest
@@ -13,7 +14,6 @@ import com.android.volley.toolbox.Volley
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -22,31 +22,48 @@ import java.time.format.DateTimeParseException
 class BabysafeModel(application: Application): AndroidViewModel(application) {
 
     val blogPosts = MutableLiveData<List<WPPost>>(emptyList())
-    val blogPostsRead = MutableLiveData<MutableList<String>>(mutableListOf())
+    val blogPostsCache: String?
+    val blogPostsRead: MutableList<String>
     val isRefreshingPosts = MutableLiveData(false)
 
-    val babyDangersUnlocked = MutableLiveData(BabyDanger.values().toList())
-    val babyDangersBanned = MutableLiveData(mutableListOf<BabyDanger>())
+    private val prefs: SharedPreferences = application.getSharedPreferences(PREFS_MODEL, Context.MODE_PRIVATE)
 
-    val progress = Transformations.map(babyDangersBanned) {
-            (it.size.toFloat() / BabyDanger.values().size.toFloat() * 100).toInt()
+    val babyDangersUnlocked: MutableList<String>
+    val babyDangersBanned: MutableList<String>
+
+    companion object {
+        const val PREFS_MODEL = "prefsBabysafeModel"
+        const val PREFS_MODEL_CHECKLIST_DANGERS_BANNED = "prefsBabysafeModelChecklistDangersBanned"
+        const val PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED = "prefsBabysafeModelChecklistDangersUnlocked"
+        const val PREFS_MODEL_NEWS_POSTSREAD = "prefsBabysafeModelNewsPostsread"
+        const val PREFS_MODEL_NEWS_CACHE = "prefsBabysafeModelNewsCache"
     }
 
-    val app = application
-    val wpPostsCacheFile = File(app.cacheDir, "wp_posts_response_cache.json")
-
     init {
-        if(!wpPostsCacheFile.exists())
-            wpPostsCacheFile.createNewFile()
+        // load Danger status
+        babyDangersUnlocked = prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList() ?: mutableListOf()
+        babyDangersBanned = prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList() ?: mutableListOf()
+
+        // load Blog posts and status
+        blogPostsRead = prefs.getStringSet(PREFS_MODEL_NEWS_POSTSREAD, null)?.toMutableList() ?: mutableListOf()
+        blogPostsCache = prefs.getString(PREFS_MODEL_NEWS_CACHE, null)
         loadBlogPosts()
     }
 
+    /**
+     * @return The relation between banned dangers and all dangers, a progress of 33 % is returned as 33
+     */
+    fun getProgress() = (babyDangersBanned.size.toFloat() / BabyDanger.values().size.toFloat() * 100).toInt()
+
+    /**
+     * This method first checks if blog posts are present. If not, it loads them from the cache.
+     * Additionally the blog posts are refreshed from the server and the cache is updated.
+     */
     fun loadBlogPosts() {
         isRefreshingPosts.postValue(true)
 
-        val wpResponsecache = wpPostsCacheFile.inputStream().reader().readText()
-        if(wpResponsecache.isNotEmpty())
-            processResponse(JSONArray(wpResponsecache))
+        if(blogPostsCache?.isNotEmpty() == true && blogPosts.value?.isNotEmpty() == true)
+            processResponse(JSONArray(blogPostsCache))
 
         val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=30&_fields=id,title,content,date_gmt,_links.wp:featuredmedia,_embedded.wp:featuredmedia"
         val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
@@ -54,7 +71,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
             { response ->
                 processResponse(response)
                 isRefreshingPosts.postValue(false)
-                wpPostsCacheFile.outputStream().write(response.toString().toByteArray())
+                prefs.edit().putString(PREFS_MODEL_NEWS_CACHE, response.toString()).apply()
             },
             { error ->
                 isRefreshingPosts.postValue(false)
@@ -144,5 +161,17 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         }
     }
 
+    fun udpateDangerBanned(babyDanger: BabyDanger, isAdded: Boolean) {
+        if(isAdded)
+            babyDangersBanned.add(babyDanger.name)
+        else
+            babyDangersBanned.remove(babyDanger.name)
+        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, babyDangersBanned.toSet()).apply()
+    }
+
+    fun updateBlogPostRead(postId: Int) {
+        blogPostsRead.add(postId.toString())
+        prefs.edit().putStringSet(PREFS_MODEL_NEWS_POSTSREAD, blogPostsRead.toSet()).apply()
+    }
 
 }

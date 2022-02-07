@@ -25,18 +25,11 @@ class NewsFragment : Fragment() {
     // onDestroyView.
     private val binding get() = _binding!!
 
-    companion object {
-        const val PREFS_NEWS = "prefsNews"
-        const val PREFS_NEWS_POSTSREAD = "prefsNewsPostsread"
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
-        val prefs = requireActivity().getSharedPreferences(PREFS_NEWS, Context.MODE_PRIVATE)
-        model.blogPostsRead.postValue(prefs.getStringSet(PREFS_NEWS_POSTSREAD, emptySet())?.toMutableList() ?: mutableListOf())
 
         _binding = FragmentNewsBinding.inflate(inflater, container, false)
 
@@ -52,14 +45,6 @@ class NewsFragment : Fragment() {
 
         model.isRefreshingPosts.observe(viewLifecycleOwner) {
             binding.fragmentNewsSwiperefresh.isRefreshing = it
-        }
-
-        model.blogPostsRead.observe(viewLifecycleOwner) {
-            Log.d("BlogPostRead", "Registered read blog post")
-            if(it.isNotEmpty()) {
-                prefs.edit().putStringSet(PREFS_NEWS_POSTSREAD, model.blogPostsRead.value?.toSet() ?: emptySet<String>()).apply()
-                binding.fragmentNewsRecycler.adapter?.notifyDataSetChanged()           // recycler view did not set the checked status of the first items correctly, that's why we refresh here. TODO: Find a better solution!
-            }
         }
 
         model.blogPosts.observe(viewLifecycleOwner) {

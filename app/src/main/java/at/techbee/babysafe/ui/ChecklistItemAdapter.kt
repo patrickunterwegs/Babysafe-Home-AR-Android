@@ -36,21 +36,23 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
     override fun onBindViewHolder(holder: ChecklistItemHolder, pos: Int) {
 
-        holder.title.text = context.getString(BabyDanger.values()[pos].title ?: return)
-        holder.description.text = context.getString(BabyDanger.values()[pos].description ?: return)
+        val curBabyDanger = BabyDanger.values()[pos]
 
-        if(BabyDanger.values()[pos].image == null)
+        holder.title.text = context.getString(curBabyDanger.title ?: return)
+        holder.description.text = context.getString(curBabyDanger.description ?: return)
+
+        if(curBabyDanger.image == null)
             holder.image.visibility = View.GONE
         else {
-            holder.image.setImageDrawable(ContextCompat.getDrawable(context, BabyDanger.values()[pos].image!!))
+            holder.image.setImageDrawable(ContextCompat.getDrawable(context, curBabyDanger.image))
             holder.image.visibility = View.VISIBLE
         }
 
-        if(BabyDanger.values()[pos].link != null) {
+        if(curBabyDanger.link != null) {
             holder.shoplinkChip.visibility = View.VISIBLE
-            holder.shoplinkChip.text = BabyDanger.values()[pos].link.toString()
+            holder.shoplinkChip.text = curBabyDanger.link.toString()
             holder.shoplinkChip.setOnClickListener {
-                val intent = Intent(Intent.ACTION_VIEW, BabyDanger.values()[pos].link)
+                val intent = Intent(Intent.ACTION_VIEW, curBabyDanger.link)
                 context.startActivity(intent)
             }
             holder.shoplinkText.visibility = View.VISIBLE
@@ -60,12 +62,9 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.shoplinkText.visibility = View.GONE
         }
 
-        holder.checkbox.setOnCheckedChangeListener { button, isChecked ->
-            if(isChecked)
-                model.babyDangersBanned.value?.add(BabyDanger.values()[pos])
-            else
-                model.babyDangersBanned.value?.remove(BabyDanger.values()[pos])
-            model.babyDangersBanned.postValue(model.babyDangersBanned.value)
+        holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger.name) == true
+        holder.checkbox.setOnCheckedChangeListener { _, isChecked ->
+            model.udpateDangerBanned(curBabyDanger, isChecked)
         }
 
         //scrolling is much smoother when isRecyclable is set to false
@@ -80,7 +79,6 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         var checkbox: CheckBox = itemView.findViewById(R.id.checklist_item_checkbox)
         var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
         var shoplinkText: TextView = itemView.findViewById(R.id.checklist_item_shoplink_text)
-
 
         var card: MaterialCardView = itemView.findViewById(R.id.checklist_item_card)
     }

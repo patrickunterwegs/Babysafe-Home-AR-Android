@@ -33,47 +33,45 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
          */
 
         return WPPostItemHolder(itemHolder)
-
     }
 
     override fun getItemCount() = model.blogPosts.value?.size ?: 0
 
     override fun onBindViewHolder(holder: WPPostItemHolder, pos: Int) {
 
+        val curBlogPost = model.blogPosts.value?.get(pos) ?: return
+
         //val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
         val formatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
-        holder.datetime.text = model.blogPosts.value?.get(pos)?.datetime?.format(formatter)
-        holder.title.text = model.blogPosts.value?.get(pos)?.title
+        holder.datetime.text = curBlogPost.datetime?.format(formatter)
+        holder.title.text = curBlogPost.title
         /* val markwonContent = posts.value?.get(pos)?.content ?: ""
         markwon?.setMarkdown(holder.content, markwonContent)
          */
 
         holder.content.text = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
-            Html.fromHtml(model.blogPosts.value?.get(pos)?.content, Html.FROM_HTML_MODE_COMPACT)
+            Html.fromHtml(curBlogPost.content, Html.FROM_HTML_MODE_COMPACT)
         else
-            Html.fromHtml(model.blogPosts.value?.get(pos)?.content)
+            Html.fromHtml(curBlogPost.content)
 
-        if(model.blogPosts.value?.get(pos)?.image == null)
+        if(curBlogPost.image == null)
             holder.featureImage.visibility = View.GONE
         else {
             Picasso.get()
-                .load(model.blogPosts.value?.get(pos)?.image)
+                .load(curBlogPost.image)
                 .placeholder(R.drawable.ic_image)
                 .error(R.drawable.ic_image_broken)
                 .into(holder.featureImage)
             holder.featureImage.visibility = View.VISIBLE
         }
 
-        holder.card.isChecked = model.blogPostsRead.value?.contains(model.blogPosts.value?.get(pos)?.id.toString()) == true
+        holder.card.isChecked = model.blogPostsRead.contains(curBlogPost.id.toString()) == true
 
         holder.card.setOnClickListener {
             if(holder.content.maxLines <=3) {
                 holder.content.maxLines = 1000
                 holder.card.isChecked = true
-                model.blogPosts.value?.get(pos)?.id?.let {
-                    model.blogPostsRead.value?.add(it.toString())
-                    model.blogPostsRead.postValue(model.blogPostsRead.value)
-                }
+                model.updateBlogPostRead(curBlogPost.id)
             } else
                 holder.content.maxLines = 3
             //holder.title.text = posts[pos].title
