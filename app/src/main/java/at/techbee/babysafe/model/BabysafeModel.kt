@@ -62,7 +62,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     fun loadBlogPosts() {
         isRefreshingPosts.postValue(true)
 
-        if(blogPostsCache?.isNotEmpty() == true && blogPosts.value?.isNotEmpty() == true)
+        if(blogPostsCache?.isNotEmpty() == true && blogPosts.value.isNullOrEmpty())
             processResponse(JSONArray(blogPostsCache))
 
         val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=30&_fields=id,title,content,date_gmt,_links.wp:featuredmedia,_embedded.wp:featuredmedia"
