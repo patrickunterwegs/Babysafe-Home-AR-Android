@@ -27,28 +27,104 @@
                 android:layout_height="match_parent">
 
                 <ImageView
-                    android:id="@+id/reward_icon"
-                    android:layout_width="100dp"
-                    android:layout_height="100dp"
-                    android:layout_marginTop="16dp"
-                    android:src="@drawable/ic_reward"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    android:id="@+id/score_badge1"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_badge2"
+                    app:layout_constraintEnd_toStartOf="@+id/score_badge2"
+                    app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="ContentDescription" />
 
                 <TextView
+                    android:id="@+id/score_badge1_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Badge1"
+                    app:layout_constraintEnd_toEndOf="@+id/score_badge1"
+                    app:layout_constraintStart_toStartOf="@+id/score_badge1"
+                    app:layout_constraintTop_toBottomOf="@+id/score_badge1" />
+
+                <ImageView
+                    android:id="@+id/score_badge2"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_badge3"
+                    app:layout_constraintEnd_toStartOf="@+id/score_badge3"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/score_badge1"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/score_badge2_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Badge2"
+                    app:layout_constraintEnd_toEndOf="@+id/score_badge2"
+                    app:layout_constraintStart_toStartOf="@+id/score_badge2"
+                    app:layout_constraintTop_toBottomOf="@+id/score_badge2" />
+
+
+                <ImageView
+                    android:id="@+id/score_badge3"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_reward"
+                    app:layout_constraintEnd_toStartOf="@+id/score_badge4"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/score_badge2"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/score_badge3_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Badge3"
+                    app:layout_constraintEnd_toEndOf="@+id/score_badge3"
+                    app:layout_constraintStart_toStartOf="@+id/score_badge3"
+                    app:layout_constraintTop_toBottomOf="@+id/score_badge3" />
+
+
+                <ImageView
+                    android:id="@+id/score_badge4"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="24dp"
+                    android:src="@drawable/ic_badge4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/score_badge3"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/score_badge4_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Badge4"
+                    app:layout_constraintEnd_toEndOf="@+id/score_badge4"
+                    app:layout_constraintStart_toStartOf="@+id/score_badge4"
+                    app:layout_constraintTop_toBottomOf="@+id/score_badge4" />
+
+
+                <TextView
                     android:id="@+id/reward_babysafe_index"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="64dp"
                     android:fontFamily="@font/baloo_da"
                     android:text="Babysafe Score"
                     android:textSize="24sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/reward_icon" />
+                    app:layout_constraintTop_toBottomOf="@id/score_badge1" />
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/progressBar"
@@ -70,13 +146,13 @@
                     android:id="@+id/progressBar_num"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    tools:text="59"
                     android:textSize="80dp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="@+id/progressBar"
                     app:layout_constraintEnd_toEndOf="@+id/progressBar"
                     app:layout_constraintStart_toStartOf="@+id/progressBar"
-                    app:layout_constraintTop_toTopOf="@+id/progressBar" />
+                    app:layout_constraintTop_toTopOf="@+id/progressBar"
+                    tools:text="59" />
 
 
                 <TextView
@@ -110,12 +186,12 @@
                     android:layout_width="100dp"
                     android:layout_height="100dp"
                     android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"
                     android:src="@drawable/ic_baby_heart"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/reward_babysafe_text2"
-                    android:layout_marginBottom="16dp"
                     tools:ignore="ContentDescription" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
