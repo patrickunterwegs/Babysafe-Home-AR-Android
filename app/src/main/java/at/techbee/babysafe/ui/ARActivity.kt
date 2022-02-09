@@ -7,7 +7,9 @@ import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
+import androidx.lifecycle.ViewModelProvider
 import at.techbee.babysafe.databinding.ActivityArBinding
+import at.techbee.babysafe.model.BabysafeModel
 import at.techbee.babysafe.objectdetection.ObjectDotAnimator
 import at.techbee.babysafe.objectdetection.ObjectDotGraphic
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -48,6 +50,8 @@ class ARActivity :
         binding = ActivityArBinding.inflate(layoutInflater)
         setContentView(binding.root)
         BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
+
+        val model = ViewModelProvider(this).get(BabysafeModel::class.java)
 
         binding.arClose.setOnClickListener {
             onBackPressed()
