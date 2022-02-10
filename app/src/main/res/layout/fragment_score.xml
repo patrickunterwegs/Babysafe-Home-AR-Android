@@ -26,17 +26,20 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <ImageView
+                <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/score_badge1"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:layout_marginTop="24dp"
-                    android:src="@drawable/ic_badge2"
                     app:layout_constraintEnd_toStartOf="@+id/score_badge2"
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    app:lottie_rawRes="@raw/badge1"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="false"
+                    />
 
                 <TextView
                     android:id="@+id/score_badge1_text"
@@ -47,17 +50,19 @@
                     app:layout_constraintStart_toStartOf="@+id/score_badge1"
                     app:layout_constraintTop_toBottomOf="@+id/score_badge1" />
 
-                <ImageView
+                <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/score_badge2"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:layout_marginTop="24dp"
-                    android:src="@drawable/ic_badge3"
                     app:layout_constraintEnd_toStartOf="@+id/score_badge3"
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toEndOf="@+id/score_badge1"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    app:lottie_rawRes="@raw/badge2"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="false"/>
 
                 <TextView
                     android:id="@+id/score_badge2_text"
@@ -69,17 +74,19 @@
                     app:layout_constraintTop_toBottomOf="@+id/score_badge2" />
 
 
-                <ImageView
+                <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/score_badge3"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:layout_marginTop="24dp"
-                    android:src="@drawable/ic_reward"
                     app:layout_constraintEnd_toStartOf="@+id/score_badge4"
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toEndOf="@+id/score_badge2"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    app:lottie_rawRes="@raw/badge1"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="false"/>
 
                 <TextView
                     android:id="@+id/score_badge3_text"
@@ -91,17 +98,19 @@
                     app:layout_constraintTop_toBottomOf="@+id/score_badge3" />
 
 
-                <ImageView
+                <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/score_badge4"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:layout_marginTop="24dp"
-                    android:src="@drawable/ic_badge4"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toEndOf="@+id/score_badge3"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    app:lottie_rawRes="@raw/badge2"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="false"/>
 
                 <TextView
                     android:id="@+id/score_badge4_text"
@@ -113,18 +122,45 @@
                     app:layout_constraintTop_toBottomOf="@+id/score_badge4" />
 
 
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/score_baby_animation"
+                    android:layout_width="0dp"
+                    android:layout_height="250dp"
+                    android:layout_marginTop="40dp"
+                    android:layout_marginBottom="16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription"
+                    app:lottie_rawRes="@raw/prodigy_baby_app_logo"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="false"/>
+
                 <TextView
                     android:id="@+id/reward_babysafe_index"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="64dp"
-                    android:fontFamily="@font/baloo_da"
                     android:text="Babysafe Score"
                     android:textSize="24sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/score_badge1" />
+                    app:layout_constraintTop_toBottomOf="@id/score_baby_animation"
+                    android:layout_marginTop="-64dp"/>
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/reward_babysafe_fireworks"
+                    android:layout_width="500dp"
+                    android:layout_height="500dp"
+                    android:layout_margin="-32dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/progressBar"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/progressBar"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="false"
+                    app:lottie_rawRes="@raw/fireworks"
+                    tools:ignore="ContentDescription" />
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/progressBar"
@@ -137,6 +173,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/reward_babysafe_index"
+                    android:layout_marginTop="16dp"
                     app:showAnimationBehavior="inward"
                     app:trackCornerRadius="16dp"
                     app:trackThickness="16dp"
@@ -181,18 +218,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/reward_babysafe_text" />
 
-                <ImageView
-                    android:id="@+id/reward_baby_icon"
-                    android:layout_width="100dp"
-                    android:layout_height="100dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="16dp"
-                    android:src="@drawable/ic_baby_heart"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/reward_babysafe_text2"
-                    tools:ignore="ContentDescription" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

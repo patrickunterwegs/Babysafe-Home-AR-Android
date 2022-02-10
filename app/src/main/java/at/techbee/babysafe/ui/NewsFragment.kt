@@ -38,7 +38,6 @@ class NewsFragment : Fragment() {
         binding.fragmentNewsRecycler.scheduleLayoutAnimation()
 
 
-
         binding.fragmentNewsSwiperefresh.setOnRefreshListener {
             model.loadBlogPosts()
         }
@@ -53,8 +52,6 @@ class NewsFragment : Fragment() {
                 binding.fragmentNewsBroken.visibility = View.GONE
             }
         }
-
-
         return binding.root
 
     }
