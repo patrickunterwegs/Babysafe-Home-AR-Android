@@ -49,17 +49,21 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         }
 
         if(curBabyDanger.link != null) {
-            holder.shoplinkChip.visibility = View.VISIBLE
-            holder.shoplinkChip.text = curBabyDanger.link.toString()
+            //holder.shoplinkChip.visibility = View.VISIBLE
+/*            holder.shoplinkChip.text = curBabyDanger.link.toString()
             holder.shoplinkChip.setOnClickListener {
                 val intent = Intent(Intent.ACTION_VIEW, curBabyDanger.link)
                 context.startActivity(intent)
+            }*/
+            holder.shoplinkButton.setOnClickListener {
+                val intent = Intent(Intent.ACTION_VIEW, curBabyDanger.link)
+                context.startActivity(intent)
             }
-            holder.shoplinkText.visibility = View.VISIBLE
+            holder.shoplinkButton.visibility = View.VISIBLE
         }
         else {
             holder.shoplinkChip.visibility = View.GONE
-            holder.shoplinkText.visibility = View.GONE
+            holder.shoplinkButton.visibility = View.GONE
         }
 
         holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger.name) == true
@@ -78,7 +82,8 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         var description: TextView = itemView.findViewById(R.id.checklist_item_description)
         var checkbox: CheckBox = itemView.findViewById(R.id.checklist_item_checkbox)
         var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
-        var shoplinkText: TextView = itemView.findViewById(R.id.checklist_item_shoplink_text)
+        //var shoplinkText: TextView = itemView.findViewById(R.id.checklist_item_shoplink_text)
+        var shoplinkButton: TextView = itemView.findViewById(R.id.checklist_item_shoplink_button)
 
         var card: MaterialCardView = itemView.findViewById(R.id.checklist_item_card)
     }

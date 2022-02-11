@@ -155,8 +155,8 @@ class ARActivity :
                 val rectOnScreen = binding.arGraphicOverlay.translateRect(detectedObject.boundingBox)
                 if(rectOnScreen.contains(motionEvent.rawX, motionEvent.rawY)) {
                     Log.d("Touch", "Touch on boundingBox detected")
-                    binding.arBottomSheetText1.text = detectedObject.labels.firstOrNull()?.text
-                    binding.arBottomSheetText2.text = (detectedObject.labels.firstOrNull()?.confidence?: 0F * 100).toString()
+                    //binding.arBottomSheetText1.text = detectedObject.labels.firstOrNull()?.text
+                    //binding.arBottomSheetText2.text = (detectedObject.labels.firstOrNull()?.confidence?: 0F * 100).toString()
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
                     return@setOnTouchListener true
                 }
