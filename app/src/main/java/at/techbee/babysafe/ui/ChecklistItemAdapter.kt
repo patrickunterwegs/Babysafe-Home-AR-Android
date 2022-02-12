@@ -2,6 +2,8 @@ package at.techbee.babysafe.ui
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,6 +17,7 @@ import at.techbee.babysafe.R
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
+import java.lang.NullPointerException
 
 
 class ChecklistItemAdapter(var context: Context, private var model: BabysafeModel) :
@@ -48,15 +51,16 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.image.visibility = View.VISIBLE
         }
 
-        if(curBabyDanger.link != null) {
-            //holder.shoplinkChip.visibility = View.VISIBLE
-/*            holder.shoplinkChip.text = curBabyDanger.link.toString()
-            holder.shoplinkChip.setOnClickListener {
-                val intent = Intent(Intent.ACTION_VIEW, curBabyDanger.link)
-                context.startActivity(intent)
-            }*/
+        val babyDangerUri = try {
+            Uri.parse(curBabyDanger.link?.let { context.getString(it) })
+        } catch (e: NullPointerException) {
+            Log.w("shopLink", "Failed parsing uri for shopLink. \n$e")
+            null
+        }
+
+        if(babyDangerUri != null) {
             holder.shoplinkButton.setOnClickListener {
-                val intent = Intent(Intent.ACTION_VIEW, curBabyDanger.link)
+                val intent = Intent(Intent.ACTION_VIEW, babyDangerUri)
                 context.startActivity(intent)
             }
             holder.shoplinkButton.visibility = View.VISIBLE

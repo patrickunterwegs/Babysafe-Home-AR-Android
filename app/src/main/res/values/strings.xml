@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Babysafe</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
@@ -16,4 +16,34 @@
     <string name="articles_notification_channel_description">Articles Notification Channel for regular updates on new articles.</string>
     <string name="articles_notification_title">New article unlocked!</string>
 
+    <string name="danger_power_title">Steckdosen sichern</string>
+    <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose, daher besteht eine besonder Gefahr eines tötlichen Stromschlags, verwende Steckdosensicherungen die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesichterten Steckdosen in deiner Wohung</string>
+    <string name="danger_power_link">"https://www.amazon.de/"</string>
+    <string name="danger_toiletwater_title">WC Deckel sichern</string>
+    <string name="danger_toiletwater_text">Kinder können im WC ertrinken. Sie haben einen Reflex, sodass sie sich nicht mehr bewegen, wenn der Kopf im Wasser ist! Sogar ein Ertrinken in Pfützen ist möglich.</string>
+    <string name="danger_toiletwater_link" tools:ignore="TypographyDashes">"https://www.amazon.de/"</string>
+    <string name="danger_toiletstone_title">WC Steine entfernen</string>
+    <string name="danger_toiletstone_text">WC Steine sind bunt und somit besonders interessan, sollten aber besser nicht gegessen werden - also einfach weglassen. </string>
+
+    <string name="danger_furniture_tipover_title">Kästen, Regale sichern</string>
+    <string name="danger_furniture_tipover_text">Wenn die Kleinen mobil werden versuchen sie sich überall fest zu halten und rauf zu klettern, Möbelstücke können dadurch umkippen und auf dein Baby fallen. Achte darauf, dass Möbelstücke an der Wandbefestigt sind.</string>
+
+    <string name="danger_furniture_fallingof_title">herunterfallende Gegenstände</string>
+    <string name="danger_furniture_fallingof_text">Beim dagegen stoßen, rütteln oder hochziehen können Gegenstände von deinen Möbeln auf dein Baby fallen und es verletzen. Achte darauf, dass sich keine Gegenstände ungesichert z.B. auf einem Kästchen befinden und verwende keine Tischdecken. </string>
+
+    <string name="danger_furniture_edges_title">Ecken und Kanten tun weh!</string>
+    <string name="danger_furniture_edges_text">Die kleinen Turnmäuse können sich beim Spielen schnell den Kopf an Ecken und Kanten anstoßen. Damit es zu keiner Verletzung kommt, verwendet einen Ecken- und/oder Kantenschutz</string>
+    <string name="danger_furniture_edges_link">https://www.amazon.de/</string>
+    <string name="danger_furniture_drawer_title">Schubladen</string>
+    <string name="danger_furniture_drawer_text">Schubladen sind interessant, aber auch gefährlich. Schnell können kleine Kinderfinger in der Lade eingeklemmt werden. Das tut weh. Smarte Abhilfe schaffen magnetische Schlösser</string>
+    <string name="danger_furniture_drawer_link">https://www.amazon.de/</string>
+    <string name="danger_plant_poison_title">Pflanzen können giftig sein</string>
+    <string name="danger_plant_poison_text">Manche Planzen haben giftige Blätter oder Blüten. Wenn du dir unsicher bist, schlage in einem Ratgeber für Pflanzen nach, frage bei deiner Gärtnerei deines Vertrauens oder nutze eigene Pflanzenerkennungsapps. Am sichersten ist es, wenn du die Pflanzen entfernst oder weiterschenkst. </string>
+
+    <string name="danger_plant_sting_title">Pflanzen können Stacheln haben</string>
+    <string name="danger_plant_sting_text">Manche Pflanzen haben Stacheln oder Dornen. Damit sich die kleinen Zwerge nicht in den Finger stechen, stelle sie am besten unerreichbar für dein Baby auf. </string>
+
+    <string name="danger_plant_soil_title">Pflanzenerde ist giftig</string>
+    <string name="danger_plant_soil_text">Blumentopferde oder auch Granulat ist meist gedüngt oder giftig. Spanne eine Strumpfhose über den Topf und die Erde und schütze deine kleinen Pflanzenerforscher vor einem schmerzenden Magen</string>
+    <string name="danger_plant_soil_link">https://www.amazon.de/</string>
 </resources>
