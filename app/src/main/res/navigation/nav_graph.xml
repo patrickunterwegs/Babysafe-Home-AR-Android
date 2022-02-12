@@ -11,18 +11,10 @@
         android:label="@string/first_fragment_label"
         tools:layout="@layout/fragment_first">
 
-        <action
-            android:id="@+id/action_FirstFragment_to_SecondFragment"
-            app:destination="@id/SecondFragment" />
+        <argument
+            android:name="tab2open"
+            app:argType="integer"
+            android:defaultValue="0" />
     </fragment>
-    <fragment
-        android:id="@+id/SecondFragment"
-        android:name="at.techbee.babysafe.ui.ScoreFragment"
-        android:label="@string/second_fragment_label"
-        tools:layout="@layout/fragment_score">
-
-        <action
-            android:id="@+id/action_SecondFragment_to_FirstFragment"
-            app:destination="@id/FirstFragment" />
-    </fragment>
+    <action android:id="@+id/action_global_FirstFragment" app:destination="@id/FirstFragment" />
 </navigation>

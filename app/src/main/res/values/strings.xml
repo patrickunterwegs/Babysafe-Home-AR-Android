@@ -12,5 +12,8 @@
     <string name="sample2">Sample2</string>
     <string name="sample3">Sample3</string>
 
+    <string name="articles_notification_channel_name">Articles Notification Channel</string>
+    <string name="articles_notification_channel_description">Articles Notification Channel for regular updates on new articles.</string>
+    <string name="articles_notification_title">New article unlocked!</string>
 
 </resources>

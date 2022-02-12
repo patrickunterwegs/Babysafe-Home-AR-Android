@@ -13,8 +13,6 @@ import at.techbee.babysafe.R
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.squareup.picasso.Picasso
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 
 class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
@@ -35,15 +33,11 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
         return WPPostItemHolder(itemHolder)
     }
 
-    override fun getItemCount() = model.blogPosts.value?.size ?: 0
+    override fun getItemCount() = model.articleListUnlocked.size
 
     override fun onBindViewHolder(holder: WPPostItemHolder, pos: Int) {
 
-        val curBlogPost = model.blogPosts.value?.get(pos) ?: return
-
-        //val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.FULL, FormatStyle.SHORT)
-        val formatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
-        holder.datetime.text = curBlogPost.datetime?.format(formatter)
+        val curBlogPost = model.articleListUnlocked[pos]
         holder.title.text = curBlogPost.title
         /* val markwonContent = posts.value?.get(pos)?.content ?: ""
         markwon?.setMarkdown(holder.content, markwonContent)
@@ -65,16 +59,13 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
             holder.featureImage.visibility = View.VISIBLE
         }
 
-        holder.card.isChecked = model.blogPostsRead.contains(curBlogPost.id.toString()) == true
-
         holder.card.setOnClickListener {
             if(holder.content.maxLines <=3) {
                 holder.content.maxLines = 1000
                 holder.card.isChecked = true
-                model.updateBlogPostRead(curBlogPost.id)
             } else
                 holder.content.maxLines = 3
-            //holder.title.text = posts[pos].title
+
         }
 
         //scrolling is much smoother when isRecyclable is set to false
@@ -84,10 +75,8 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
     class WPPostItemHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         var featureImage: ImageView = itemView.findViewById(R.id.news_item_feature_image)
-        var datetime: TextView = itemView.findViewById(R.id.news_item_datetime)
         var title: TextView = itemView.findViewById(R.id.news_item_title)
         var content: TextView = itemView.findViewById(R.id.news_item_content)
-
         var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
     }
 }

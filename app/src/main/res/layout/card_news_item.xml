@@ -29,18 +29,6 @@
                 tools:srcCompat="@tools:sample/backgrounds/scenic" />
 
             <TextView
-                android:id="@+id/news_item_datetime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:alpha="0.5"
-                android:textStyle="italic"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/news_item_feature_image"
-                tools:text="Friday, May 22nd, 2022" />
-
-            <TextView
                 android:id="@+id/news_item_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -49,7 +37,7 @@
                 android:textSize="20sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/news_item_datetime" />
+                app:layout_constraintTop_toBottomOf="@id/news_item_feature_image" />
 
 
             <TextView

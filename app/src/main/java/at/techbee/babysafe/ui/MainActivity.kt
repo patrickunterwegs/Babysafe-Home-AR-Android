@@ -1,7 +1,11 @@
 package at.techbee.babysafe.ui
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
 import android.content.Intent
 import android.content.res.Resources
+import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -22,6 +26,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
+
+    companion object {
+        const val ARTICLES_NOTIFICATION_CHANNEL_ID = "articlesNotificationChannel"
+        const val TAB_POSITION_ARTICLES = 3
+    }
+
     override fun onApplyThemeResource(theme: Resources.Theme?, resid: Int, first: Boolean) {
         // use dynamic color chosen by user
         DynamicColors.applyToActivitiesIfAvailable(this.application)
@@ -33,6 +43,7 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        createNotificationChannel()
 
         //setSupportActionBar(binding.mainToolbar)
 
@@ -69,7 +80,7 @@ class MainActivity : AppCompatActivity() {
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_list)
                 }
                 3 -> {
-                    tab.text = "News"
+                    tab.text = "Articles"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_news)
                 }
             }
@@ -79,6 +90,11 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, ARActivity::class.java)
             startActivity(intent)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handleIntentExtras()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -103,5 +119,27 @@ class MainActivity : AppCompatActivity() {
                 || super.onSupportNavigateUp()
     }
 
+
+    private fun createNotificationChannel() {
+        // Create the NotificationChannel, but only on API 26+ because
+        // the NotificationChannel class is new and not in the support library
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val name = getString(R.string.articles_notification_channel_name)
+            val descriptionText = getString(R.string.articles_notification_channel_description)
+            val importance = NotificationManager.IMPORTANCE_DEFAULT
+            val channel = NotificationChannel(ARTICLES_NOTIFICATION_CHANNEL_ID, name, importance).apply {
+                description = descriptionText
+            }
+            // Register the channel with the system
+            val notificationManager: NotificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
+    }
+
+    private fun handleIntentExtras() {
+        if(intent.extras?.getBoolean("fromArticleNotification", false) == true) {
+            binding.mainPager.currentItem = TAB_POSITION_ARTICLES
+        }
+    }
 
 }
