@@ -141,5 +141,4 @@ class MainActivity : AppCompatActivity() {
             binding.mainPager.currentItem = TAB_POSITION_ARTICLES
         }
     }
-
 }

@@ -89,15 +89,7 @@ class NewsFragment : Fragment() {
             // this will be the intent that is executed when the user clicks on the notification
             val mainActivityIntent = Intent(requireContext(), MainActivity::class.java)
             mainActivityIntent.putExtra("fromArticleNotification", true)
-            val contentIntent = PendingIntent.getActivity(requireContext(), 0, mainActivityIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-            /*
-            val contentIntent = NavDeepLinkBuilder(requireContext())
-                .setComponentName(MainActivity::class.java)
-                .setGraph(R.navigation.nav_graph)
-                //.setDestination(R.id.FirstFragment)
-                //.setArguments(args)
-                .createPendingIntent()
- */
+            val contentIntent = PendingIntent.getActivity(requireContext(), unlockedPost.id, mainActivityIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
             // this is the notification itself that will be put as an Extra into the notificationIntent
             val notification = NotificationCompat.Builder(requireContext(), MainActivity.ARTICLES_NOTIFICATION_CHANNEL_ID).apply {
