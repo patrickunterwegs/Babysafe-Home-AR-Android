@@ -12,21 +12,21 @@ enum class BabyDanger(
         listOf(255),
         R.string.danger_power_title,
         R.string.danger_power_text,
-        R.drawable.ic_poison,
+        R.drawable.ic_flash_alert_outline,
         R.string.danger_power_link
     ),
     TOILETWATER(
         listOf(457,459),
         R.string.danger_toiletwater_title,
         R.string.danger_toiletwater_text,
-        R.drawable.ic_poison,
+        R.drawable.ic_toilet,
         R.string.danger_toiletwater_link
     ),
     TOILETSTONE(
         listOf(457,459),
         R.string.danger_toiletstone_title,
         R.string.danger_toiletstone_text,
-        R.drawable.ic_poison,
+        R.drawable.ic_toilet,
         null
     ),
 
@@ -34,49 +34,76 @@ enum class BabyDanger(
         listOf(492,217,379),
         R.string.danger_furniture_tipover_title,
         R.string.danger_furniture_tipover_text,
-        R.drawable.ic_poison,
+        R.drawable.ic_wardrobe_outline,
         null
     ),
     FURNITURE_FALLING(
         listOf(492,217,379),
         R.string.danger_furniture_fallingof_title,
         R.string.danger_furniture_fallingof_text,
-        R.drawable.ic_poison,
+        null,
         null
     ),
     FURNITURE_EDGE(
         listOf(492,217,379),
         R.string.danger_furniture_edges_title,
         R.string.danger_furniture_edges_text,
-        R.drawable.ic_poison,
+        null,
         R.string.danger_furniture_edges_link
     ),
     FURNITURE_DRAWER(
         listOf(492,217,379),
         R.string.danger_furniture_drawer_title,
         R.string.danger_furniture_drawer_text,
-        R.drawable.ic_poison,
+        null,
         R.string.danger_furniture_drawer_link
     ),
     PLANT_POISON(
         listOf(263,379,547),
         R.string.danger_plant_poison_title,
         R.string.danger_plant_poison_text,
-        R.drawable.ic_poison,
+        R.drawable.ic_flower_outline,
         null
     ),
     PLANT_STING(
         listOf(263,379,547),
         R.string.danger_plant_sting_title,
         R.string.danger_plant_sting_text,
-        R.drawable.ic_poison,
+        R.drawable.ic_cactus,
         null
     ),
     PLANT_SOIL(
         listOf(263,379,547),
         R.string.danger_plant_soil_title,
         R.string.danger_plant_soil_text,
-        R.drawable.ic_poison,
+        R.drawable.ic_flower_outline,
         R.string.danger_plant_soil_link
-    )
+    );
+
+    companion object  {
+        fun getDangersForObjectId(objectId: Int): List<BabyDanger> {
+            val foundDangers = mutableListOf<BabyDanger>()
+            BabyDanger.values().forEach { babyDanger ->
+                if(babyDanger.objectIds.contains(objectId) && !foundDangers.contains(babyDanger))
+                    foundDangers.add(babyDanger)
+            }
+            return foundDangers
+        }
+
+        fun getDangersFromStringList(dangers: List<String>?): MutableList<BabyDanger> {
+            val babyDangers = mutableListOf<BabyDanger>()
+            dangers?.forEach { danger ->
+                values().find { danger == it.name }?.let { dangerEnum -> babyDangers.add(dangerEnum) }
+            }
+            return babyDangers
+        }
+
+        fun getStringListFromBabyDangers(babyDangers: List<BabyDanger>?): Set<String> {
+            val dangers = mutableListOf<String>()
+            babyDangers?.forEach {
+                dangers.add(it.name)
+            }
+            return dangers.toSet()
+        }
+    }
 }

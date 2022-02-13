@@ -32,8 +32,9 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     var articleListUnlocked = mutableListOf<WPPost>()
 
 
-    val babyDangersUnlocked: MutableList<String>
-    val babyDangersBanned: MutableList<String>
+    var babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
+    var babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
+    val babyDangersCurrentlyDisplayed = MutableLiveData<MutableList<BabyDanger>>(mutableListOf())
 
     companion object {
         const val PREFS_MODEL = "prefsBabysafeModel"
@@ -45,14 +46,18 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     }
 
     init {
-        // load Danger status
-        babyDangersUnlocked = prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList() ?: mutableListOf()
-        babyDangersBanned = prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList() ?: mutableListOf()
+        loadDangersFromPrefs()
 
         // load Blog posts and status
         articlesUnlocked = prefs.getInt(PREFS_MODEL_ARTICLES_UNLOCKED, 0)
         articleCache = prefs.getString(PREFS_MODEL_ARTICLES_CACHE, null)
         loadBlogPosts()
+    }
+
+    fun loadDangersFromPrefs() {
+        // load Danger status
+        babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
+        babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
     }
 
     /**
@@ -150,11 +155,18 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     }
 
     fun udpateDangerBanned(babyDanger: BabyDanger, isAdded: Boolean) {
-        if(isAdded)
-            babyDangersBanned.add(babyDanger.name)
+        if(isAdded && !babyDangersBanned.contains(babyDanger))
+            babyDangersBanned.add(babyDanger)
         else
-            babyDangersBanned.remove(babyDanger.name)
-        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, babyDangersBanned.toSet()).apply()
+            babyDangersBanned.remove(babyDanger)
+        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, BabyDanger.getStringListFromBabyDangers(babyDangersBanned)).apply()
+    }
+
+    fun udpateDangerUnlocked(babyDanger: BabyDanger) {
+        if(!babyDangersUnlocked.contains(babyDanger)) {
+            babyDangersUnlocked.add(babyDanger)
+            prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, BabyDanger.getStringListFromBabyDangers(babyDangersUnlocked)).apply()
+        }
     }
 
     /**
@@ -179,8 +191,6 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         }
         return null
     }
-
-
 
     private fun updateUnlockedArticleList() {
         articleListUnlocked = articleList.subList(articleList.size-1-articlesUnlocked, articleList.size-1).toMutableList()

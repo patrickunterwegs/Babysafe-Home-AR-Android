@@ -8,6 +8,7 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.ViewModelProvider
+import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.databinding.ActivityArBinding
 import at.techbee.babysafe.model.BabysafeModel
 import at.techbee.babysafe.objectdetection.ObjectDotAnimator
@@ -30,6 +31,8 @@ class ARActivity :
     private var cameraXSource: CameraXSource? = null
     private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
     private lateinit var binding: ActivityArBinding
+    private lateinit var model: BabysafeModel
+    private var currentDetectedObjectList = listOf<BabyDanger>()
 
 
     //private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
@@ -51,7 +54,11 @@ class ARActivity :
         setContentView(binding.root)
         BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
 
-        val model = ViewModelProvider(this).get(BabysafeModel::class.java)
+        model = ViewModelProvider(this).get(BabysafeModel::class.java)
+
+        binding.arChecklistRecycler.setHasFixedSize(false)
+        binding.arChecklistRecycler.adapter = ChecklistItemAdapter(this, model, ChecklistItemAdapter.ADAPTER_MODE_SHOW_ON_SCREEN)
+        //binding.arChecklistRecycler.scheduleLayoutAnimation()
 
         binding.arClose.setOnClickListener {
             onBackPressed()
@@ -89,6 +96,18 @@ class ARActivity :
         } else {
             cameraXSource?.start()
         }
+
+        model.babyDangersCurrentlyDisplayed.observe(this) {
+            if(currentDetectedObjectList != it && it.isNotEmpty()) {
+                currentDetectedObjectList = it
+                BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
+                binding.arChecklistRecycler.adapter?.notifyDataSetChanged()
+                BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
+                it.forEach { unlockedBabyDanger ->
+                    model.udpateDangerUnlocked(unlockedBabyDanger)
+                }
+            }
+        }
     }
 
 
@@ -96,6 +115,7 @@ class ARActivity :
     override fun onPause() {
         super.onPause()
         cameraXSource?.stop()
+        model.babyDangersCurrentlyDisplayed.removeObservers(this)
     }
 
     override fun onDestroy() {
@@ -124,17 +144,23 @@ class ARActivity :
         binding.arGraphicOverlay.setCameraInfo(cameraXSource!!)
         binding.arGraphicOverlay.clear()
         Log.v(TAG, "Number of object been detected: " + results.size)
+        val babyDangers = mutableListOf<BabyDanger>()
         results.forEach { detectedObject ->
             if(detectedObject.labels.isEmpty())
                 return@forEach
-            if(detectedObject.labels.firstOrNull()?.confidence?:0F < 0.5F)
-                return@forEach
+
+            detectedObject.labels.forEach { label ->
+                babyDangers.addAll(BabyDanger.getDangersForObjectId(label.index))
+            }
+
             val animator = ObjectDotAnimator(binding.arGraphicOverlay)
             val graphic = ObjectDotGraphic(binding.arGraphicOverlay, detectedObject, animator)
 
             binding.arGraphicOverlay.add(graphic)
             //animator.start()
         }
+        if(model.babyDangersCurrentlyDisplayed != babyDangers)
+            model.babyDangersCurrentlyDisplayed.postValue(babyDangers)
         /*
         graphicOverlay!!.add(
             InferenceInfoGraphic(
@@ -142,28 +168,6 @@ class ARActivity :
             )
         )
          */
-
-        binding.arGraphicOverlay.setOnTouchListener { view, motionEvent ->
-
-            cameraXSource?.let { binding.arGraphicOverlay.setCameraInfo(it) }
-
-            results.forEach { detectedObject ->
-                if(detectedObject.labels.isEmpty())
-                    return@forEach
-                if(detectedObject.labels.firstOrNull()?.confidence?:0F < 0.5F)
-                    return@forEach
-                val rectOnScreen = binding.arGraphicOverlay.translateRect(detectedObject.boundingBox)
-                if(rectOnScreen.contains(motionEvent.rawX, motionEvent.rawY)) {
-                    Log.d("Touch", "Touch on boundingBox detected")
-                    //binding.arBottomSheetText1.text = detectedObject.labels.firstOrNull()?.text
-                    //binding.arBottomSheetText2.text = (detectedObject.labels.firstOrNull()?.confidence?: 0F * 100).toString()
-                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
-                    return@setOnTouchListener true
-                }
-            }
-            return@setOnTouchListener false
-        }
-
 
         binding.arGraphicOverlay.postInvalidate()
     }

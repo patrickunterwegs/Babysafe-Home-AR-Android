@@ -30,11 +30,18 @@ class ChecklistFragment : Fragment() {
         _binding = FragmentChecklistBinding.inflate(inflater, container, false)
 
         binding.fragmentChecklistRecycler.setHasFixedSize(false)
-        binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), model)
+        binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), model, ChecklistItemAdapter.ADAPTER_MODE_SHOW_UNLOCKED)
         binding.fragmentChecklistRecycler.scheduleLayoutAnimation()
 
         return binding.root
     }
+
+    override fun onResume() {
+        super.onResume()
+        model.loadDangersFromPrefs()
+        binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
+    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

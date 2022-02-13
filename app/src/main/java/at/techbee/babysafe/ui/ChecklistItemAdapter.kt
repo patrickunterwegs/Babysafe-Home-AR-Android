@@ -20,11 +20,16 @@ import com.google.android.material.chip.Chip
 import java.lang.NullPointerException
 
 
-class ChecklistItemAdapter(var context: Context, private var model: BabysafeModel) :
+class ChecklistItemAdapter(var context: Context, private var model: BabysafeModel, private val adapterMode: Int) :
     RecyclerView.Adapter<ChecklistItemAdapter.ChecklistItemHolder>() {
 
     //private var markwon: Markwon? = null
 
+    companion object {
+        const val ADAPTER_MODE_SHOW_UNLOCKED = 0
+        const val ADAPTER_MODE_SHOW_ON_SCREEN = 1
+        const val ADAPTER_MODE_SHOW_ALL = 2
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChecklistItemHolder {
 
@@ -32,15 +37,23 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             .inflate(R.layout.card_checklist_item, parent, false)
 
         return ChecklistItemHolder(itemHolder)
-
     }
 
-    override fun getItemCount() = BabyDanger.values().size
+    override fun getItemCount() = when(adapterMode) {
+        ADAPTER_MODE_SHOW_UNLOCKED -> model.babyDangersUnlocked.size
+        ADAPTER_MODE_SHOW_ON_SCREEN -> model.babyDangersCurrentlyDisplayed.value?.size ?:0
+        ADAPTER_MODE_SHOW_ALL -> BabyDanger.values().size
+        else -> BabyDanger.values().size
+    }
 
     override fun onBindViewHolder(holder: ChecklistItemHolder, pos: Int) {
 
-        val curBabyDanger = BabyDanger.values()[pos]
-
+        val curBabyDanger = when(adapterMode) {
+            ADAPTER_MODE_SHOW_UNLOCKED -> model.babyDangersUnlocked[pos]
+            ADAPTER_MODE_SHOW_ON_SCREEN -> model.babyDangersCurrentlyDisplayed.value?.get(pos) ?: return
+            ADAPTER_MODE_SHOW_ALL -> BabyDanger.values()[pos]
+            else -> BabyDanger.values()[pos]
+        }
         holder.title.text = context.getString(curBabyDanger.title ?: return)
         holder.description.text = context.getString(curBabyDanger.description ?: return)
 
@@ -70,13 +83,12 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.shoplinkButton.visibility = View.GONE
         }
 
-        holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger.name) == true
+        holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger)
         holder.checkbox.setOnCheckedChangeListener { _, isChecked ->
             model.udpateDangerBanned(curBabyDanger, isChecked)
         }
 
-        //scrolling is much smoother when isRecyclable is set to false
-        holder.setIsRecyclable(true)
+        holder.setIsRecyclable(false)
     }
 
     class ChecklistItemHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
