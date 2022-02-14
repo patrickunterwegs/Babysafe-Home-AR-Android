@@ -4,9 +4,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
-import android.content.res.Resources
+import android.content.SharedPreferences
 import android.os.Build
 import android.os.Bundle
+import androidx.preference.PreferenceManager
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
@@ -26,19 +27,35 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
+    private var settings: SharedPreferences? = null
+
 
     companion object {
         const val ARTICLES_NOTIFICATION_CHANNEL_ID = "articlesNotificationChannel"
         const val TAB_POSITION_ARTICLES = 3
+
+        const val SETTING_BABY_NAME = "setting_baby_name"
+        const val SETTING_THEME = "setting_theme"
+        const val THEME_DEFAULT = 0
+        const val THEME_YELLOW = 1
+        const val THEME_BLUE = 2
+        const val THEME_GREEN = 3
+        const val THEME_PINK = 4
     }
 
-    override fun onApplyThemeResource(theme: Resources.Theme?, resid: Int, first: Boolean) {
-        // use dynamic color chosen by user
-        DynamicColors.applyToActivitiesIfAvailable(this.application)
-        super.onApplyThemeResource(theme, resid, first)
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        settings = PreferenceManager.getDefaultSharedPreferences(this)
+
+        val themeSetting = settings?.getInt(SETTING_THEME, 0) ?: 0
+        when (themeSetting) {
+            THEME_DEFAULT -> DynamicColors.applyToActivitiesIfAvailable(this.application)
+            THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
+            THEME_PINK -> setTheme(R.style.Theme_Babysafe)
+            THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
+            THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
+        }
+
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)

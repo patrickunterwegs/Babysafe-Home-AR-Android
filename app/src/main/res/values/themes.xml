@@ -29,9 +29,7 @@
         <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse</item>
 
         <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Elevated</item>
-
         <item name="fontFamily">@font/handlee</item>
-
     </style>
 
     <style name="Theme.Babysafe.NoActionBar">
@@ -40,7 +38,6 @@
     </style>
 
     <style name="Theme.Babysafe.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-
     <style name="Theme.Babysafe.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
 
@@ -53,5 +50,97 @@
     <style name="ShapeAppearance.App.BottomSheetRoundedEdges" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">18dp</item>
+    </style>
+
+
+    <!-- Yellow Theme -->
+    <style name="Theme.Babysafe.Yellow" parent="Theme.Babysafe">
+        <item name="colorPrimary">@color/md_theme_light_primary_yellow</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary_yellow</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer_yellow</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer_yellow</item>
+        <item name="colorSecondary">@color/md_theme_light_secondary_yellow</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary_yellow</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer_yellow</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer_yellow</item>
+        <item name="colorTertiary">@color/md_theme_light_tertiary_yellow</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary_yellow</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer_yellow</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer_yellow</item>
+        <item name="colorError">@color/md_theme_light_error_yellow</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer_yellow</item>
+        <item name="colorOnError">@color/md_theme_light_onError_yellow</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer_yellow</item>
+        <item name="android:colorBackground">@color/md_theme_light_background_yellow</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground_yellow</item>
+        <item name="colorSurface">@color/md_theme_light_surface_yellow</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface_yellow</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant_yellow</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant_yellow</item>
+        <item name="colorOutline">@color/md_theme_light_outline_yellow</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface_yellow</item>
+        <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface_yellow</item>
+        <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse_yellow</item>
+    </style>
+
+    <!-- Blue Theme -->
+    <style name="Theme.Babysafe.Blue" parent="Theme.Babysafe">
+        <item name="colorPrimary">@color/md_theme_light_primary_blue</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary_blue</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer_blue</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer_blue</item>
+        <item name="colorSecondary">@color/md_theme_light_secondary_blue</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary_blue</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer_blue</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer_blue</item>
+        <item name="colorTertiary">@color/md_theme_light_tertiary_blue</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary_blue</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer_blue</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer_blue</item>
+        <item name="colorError">@color/md_theme_light_error_blue</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer_blue</item>
+        <item name="colorOnError">@color/md_theme_light_onError_blue</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer_blue</item>
+        <item name="android:colorBackground">@color/md_theme_light_background_blue</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground_blue</item>
+        <item name="colorSurface">@color/md_theme_light_surface_blue</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface_blue</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant_blue</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant_blue</item>
+        <item name="colorOutline">@color/md_theme_light_outline_blue</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface_blue</item>
+        <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface_blue</item>
+        <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse_blue</item>
+    </style>
+
+
+    <!-- Green Theme -->
+    <style name="Theme.Babysafe.Green" parent="Theme.Babysafe">
+        <item name="colorPrimary">@color/md_theme_light_primary_green</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary_green</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer_green</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer_green</item>
+        <item name="colorSecondary">@color/md_theme_light_secondary_green</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary_green</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer_green</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer_green</item>
+        <item name="colorTertiary">@color/md_theme_light_tertiary_green</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary_green</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer_green</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer_green</item>
+        <item name="colorError">@color/md_theme_light_error_green</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer_green</item>
+        <item name="colorOnError">@color/md_theme_light_onError_green</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer_green</item>
+        <item name="android:colorBackground">@color/md_theme_light_background_green</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground_green</item>
+        <item name="colorSurface">@color/md_theme_light_surface_green</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface_green</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant_green</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant_green</item>
+        <item name="colorOutline">@color/md_theme_light_outline_green</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface_green</item>
+        <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface_green</item>
+        <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse_green</item>
     </style>
 </resources>
