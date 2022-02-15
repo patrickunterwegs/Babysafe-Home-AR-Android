@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
+import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.databinding.FragmentChecklistBinding
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -33,6 +34,16 @@ class ChecklistFragment : Fragment() {
         binding.fragmentChecklistRecycler.adapter = ChecklistItemAdapter(requireContext(), model, ChecklistItemAdapter.ADAPTER_MODE_SHOW_UNLOCKED)
         binding.fragmentChecklistRecycler.scheduleLayoutAnimation()
 
+        binding.fragmentChecklistButtonUnlock.setOnClickListener {           // button unlocks all baby dangers
+            BabyDanger.values().forEach {
+                model.udpateDangerUnlocked(it)
+                binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
+                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+                binding.fragmentChecklistTextUnlock.visibility = View.GONE
+                binding.fragmentChecklistToptext.visibility = View.GONE
+            }
+        }
+
         return binding.root
     }
 
@@ -40,6 +51,14 @@ class ChecklistFragment : Fragment() {
         super.onResume()
         model.loadDangersFromPrefs()
         binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
+
+        // show UNLOCK button only if threshold is passed in if not all dangers are unlocked  // TODO: Define Threshold!
+        if( (model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() in 0.1F .. 0.99F)) {
+            binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
+            binding.fragmentChecklistTextUnlock.visibility = View.VISIBLE
+        }
+        if(model.babyDangersUnlocked.size == BabyDanger.values().size)
+            binding.fragmentChecklistToptext.visibility = View.GONE
     }
 
 

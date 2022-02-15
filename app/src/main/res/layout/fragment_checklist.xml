@@ -32,6 +32,40 @@
                     android:text="Unlock further baby security checks by finding potential security risk for your baby in your place!"
                     android:textAlignment="center" />
 
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_gravity="center_horizontal">
+
+                    <TextView
+                        android:id="@+id/fragment_checklist_text_unlock"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:text="You have unlocked 70 % of all objects that you can find with this app. You can now unlock the remaining 30 % without finding them in your house."
+                        android:textAlignment="center"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toStartOf="@+id/fragment_checklist_button_unlock"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:visibility="visible" />
+
+                    <Button
+                        android:id="@+id/fragment_checklist_button_unlock"
+                        style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="Unlock"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@id/fragment_checklist_text_unlock"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/fragment_checklist_text_unlock"
+                        tools:visibility="visible" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/fragment_checklist_recycler"
                     android:layout_width="match_parent"
