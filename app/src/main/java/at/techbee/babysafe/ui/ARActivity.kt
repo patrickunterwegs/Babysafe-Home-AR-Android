@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.ViewModelProvider
@@ -172,13 +173,18 @@ class ARActivity :
             binding.arGraphicOverlay.add(graphic)
             //animator.start()
         }
-        if(model.babyDangersCurrentlyDisplayed != babyDangers) {
-            // move banned dangers to the end
-            /*
+        if(model.babyDangersCurrentlyDisplayed.value?.containsAll(babyDangers) == false
+            || BottomSheetBehavior.from(binding.arBottomSheet).state == BottomSheetBehavior.STATE_COLLAPSED
+            || BottomSheetBehavior.from(binding.arBottomSheet).state == BottomSheetBehavior.STATE_HIDDEN) {                    // only if NOT all baby dangers are contained in the currently displayed list OR if the bottom sheet is hidden, we will update it
+
+                // move banned dangers to the end
             val currentBabyDangersBanned = model.babyDangersBanned.filter { babyDangers.contains(it) }
             babyDangers.removeAll(currentBabyDangersBanned)
             babyDangers.addAll(currentBabyDangersBanned)
-            */
+
+            if(!model.babyDangersUnlocked.containsAll(babyDangers))                                        // Show a Toast if new Dangers were unlocked!
+                Toast.makeText(this, "New dangers unlocked!", Toast.LENGTH_SHORT).show()
+
             model.babyDangersCurrentlyDisplayed.postValue(babyDangers)
         }
             /*
