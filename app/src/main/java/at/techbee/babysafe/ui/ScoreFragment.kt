@@ -1,21 +1,15 @@
 package at.techbee.babysafe.ui
 
-import android.graphics.Color
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffColorFilter
 import android.os.Bundle
 import android.os.CountDownTimer
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.databinding.FragmentScoreBinding
 import at.techbee.babysafe.model.BabysafeModel
-import com.airbnb.lottie.LottieProperty
-import com.airbnb.lottie.model.KeyPath
-import com.google.android.material.color.MaterialColors
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
