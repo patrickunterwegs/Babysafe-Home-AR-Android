@@ -208,7 +208,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun updateUnlockedArticleList() {
-        articleListUnlocked = articleList.subList(articleList.size - 1 - articlesUnlocked, articleList.size).toMutableList()
+        articleListUnlocked = articleList.subList(articleList.size - articlesUnlocked, articleList.size).toMutableList()
         isArticleListRefreshed.postValue(true)
     }
 }
