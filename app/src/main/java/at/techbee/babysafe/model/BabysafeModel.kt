@@ -26,7 +26,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     val isRefreshingArticles = MutableLiveData(false)
     val isArticleListRefreshed = MutableLiveData(false)
-    private var articleList = mutableListOf<WPPost>()
+    var articleList = mutableListOf<WPPost>()
     private val articleCache: String?
     private var articlesUnlocked: Int
     var articleListUnlocked = mutableListOf<WPPost>()
