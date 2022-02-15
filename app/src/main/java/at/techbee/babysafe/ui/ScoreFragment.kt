@@ -24,7 +24,7 @@ class ScoreFragment : Fragment() {
     // onDestroyView.
     private val binding get() = _binding
 
-    private val countdowntime = 2000L
+    private val countdowntime = 1000L
     private val countdowninterval = 10L
     private val progressTimer = object: CountDownTimer(countdowntime, countdowninterval) {
         override fun onTick(millisUntilFinished: Long) {
