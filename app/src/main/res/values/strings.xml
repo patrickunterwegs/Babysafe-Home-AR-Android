@@ -46,4 +46,16 @@
     <string name="danger_plant_soil_title">Pflanzenerde ist giftig</string>
     <string name="danger_plant_soil_text">Blumentopferde oder auch Granulat ist meist gedüngt oder giftig. Spanne eine Strumpfhose über den Topf und die Erde und schütze deine kleinen Pflanzenerforscher vor einem schmerzenden Magen</string>
     <string name="danger_plant_soil_link">https://www.amazon.de/</string>
+
+    <string name="danger_washingmachine_title">Waschmaschine ist kein Versteck</string>
+    <string name="danger_washingmachine_text">Kinder spielen gerne verstecken. Die Waschmaschine oder Wäschetrockner ist zwar ein gutes Versteck, aber leider auch gefährlich, weil sie nicht mehr rauskommen können. Daher die Türe immer verschlossen halten</string>
+    <string name="danger_washingmachine_link">-</string>
+
+    <string name="danger_radiator_title">heißer Heizkörper</string>
+    <string name="danger_radiator_text">Achtung heiß! Heizkörper und -rohre werden sehr heiß und können zu Verbrennungen führen. Zumindest Rohre können isoliert werden</string>
+    <string name="danger_radiator_link">https://www.amazon.de/</string>
+
+    <string name="danger_lightbulb_title">heißes Licht</string>
+    <string name="danger_lightbulb_text">Herkömliche Glühbirnen oder Halogenlampen werden heiß. Schütze die Finger deines Babies und tu auch für die Umwelt was Gutes: LED Lampen werden nicht heiß und sind darüber hinaus auch noch energiesparend</string>
+    <string name="danger_lightbulb_link">https://www.amazon.de/</string>
 </resources>

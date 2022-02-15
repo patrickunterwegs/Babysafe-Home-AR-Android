@@ -16,14 +16,14 @@ enum class BabyDanger(
         R.string.danger_power_link
     ),
     TOILETWATER(
-        listOf(457,459),
+        listOf(457, 459),
         R.string.danger_toiletwater_title,
         R.string.danger_toiletwater_text,
         R.drawable.ic_toilet,
         R.string.danger_toiletwater_link
     ),
     TOILETSTONE(
-        listOf(457,459),
+        listOf(457, 459),
         R.string.danger_toiletstone_title,
         R.string.danger_toiletstone_text,
         R.drawable.ic_toilet,
@@ -31,60 +31,81 @@ enum class BabyDanger(
     ),
 
     FURNITURE_TIPOVER(
-        listOf(492,217,379),
+        listOf(492, 217, 379),
         R.string.danger_furniture_tipover_title,
         R.string.danger_furniture_tipover_text,
         R.drawable.ic_wardrobe_outline,
         null
     ),
     FURNITURE_FALLING(
-        listOf(492,217,379),
+        listOf(492, 217, 379),
         R.string.danger_furniture_fallingof_title,
         R.string.danger_furniture_fallingof_text,
         null,
         null
     ),
     FURNITURE_EDGE(
-        listOf(492,217,379),
+        listOf(492, 217, 379),
         R.string.danger_furniture_edges_title,
         R.string.danger_furniture_edges_text,
         null,
         R.string.danger_furniture_edges_link
     ),
     FURNITURE_DRAWER(
-        listOf(492,217,379),
+        listOf(492, 217, 379),
         R.string.danger_furniture_drawer_title,
         R.string.danger_furniture_drawer_text,
         null,
         R.string.danger_furniture_drawer_link
     ),
     PLANT_POISON(
-        listOf(263,379,547),
+        listOf(263, 379, 547),
         R.string.danger_plant_poison_title,
         R.string.danger_plant_poison_text,
         R.drawable.ic_flower_outline,
         null
     ),
     PLANT_STING(
-        listOf(263,379,547),
+        listOf(263, 379, 547),
         R.string.danger_plant_sting_title,
         R.string.danger_plant_sting_text,
         R.drawable.ic_cactus,
         null
     ),
     PLANT_SOIL(
-        listOf(263,379,547),
+        listOf(263, 379, 547),
         R.string.danger_plant_soil_title,
         R.string.danger_plant_soil_text,
         R.drawable.ic_flower_outline,
         R.string.danger_plant_soil_link
+    ),
+    WASHING_MACHINE(
+        listOf(40),
+        R.string.danger_washingmachine_title,
+        R.string.danger_washingmachine_text,
+        R.drawable.ic_washing_machine_alert,
+        null
+    ),
+    RADIATOR(
+        listOf(284),
+        R.string.danger_radiator_title,
+        R.string.danger_radiator_text,
+        R.drawable.ic_radiator_off,
+        R.string.danger_radiator_link
+    ),
+    LIGHTBULB(
+        listOf(57, 269, 571),
+        R.string.danger_lightbulb_title,
+        R.string.danger_lightbulb_text,
+        R.drawable.ic_lightbulb_on_outline,
+        R.string.danger_lightbulb_link
     );
 
-    companion object  {
+    companion object {
         fun getDangersForObjectId(objectId: Int): List<BabyDanger> {
             val foundDangers = mutableListOf<BabyDanger>()
             BabyDanger.values().forEach { babyDanger ->
-                if(babyDanger.objectIds.contains(objectId) && !foundDangers.contains(babyDanger))
+                if (babyDanger.objectIds.contains(objectId) && !foundDangers.contains(babyDanger))
                     foundDangers.add(babyDanger)
             }
             return foundDangers
