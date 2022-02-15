@@ -78,18 +78,18 @@ class ScoreFragment : Fragment() {
             PorterDuffColorFilter(badgeHiddenColor, PorterDuff.Mode.SRC_ATOP)
         }
 
-        if(model.babyDangersUnlocked.size != BabyDanger.values().size)
-            binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
-        else
+        if(model.babyDangersUnlocked.size == BabyDanger.values().size)
             binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
-        if(model.babyDangersBanned.size != BabyDanger.values().size)
-            binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
         else
+            binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
+        if(model.babyDangersBanned.size == BabyDanger.values().size)
             binding?.scoreBadgeBanned?.visibility = View.VISIBLE
-        if(model.articleListUnlocked.size != model.articleList.size)
-            binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
         else
+            binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
+        if(model.articleListUnlocked.size == model.articleList.size && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticles?.visibility = View.VISIBLE
+        else
+            binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
     }
 
 
