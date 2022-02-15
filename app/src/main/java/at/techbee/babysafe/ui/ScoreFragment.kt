@@ -67,29 +67,9 @@ class ScoreFragment : Fragment() {
         if(lastProgress != model.getProgress())
             progressTimer.start()
 
-        val badgeHiddenColor = MaterialColors.getColor(requireContext(), com.google.android.material.R.attr.colorSecondaryContainer, Color.LTGRAY)
-        binding?.scoreBadgeBannedShadow?.addValueCallback(KeyPath("**"), LottieProperty.COLOR_FILTER) {
-            PorterDuffColorFilter(badgeHiddenColor, PorterDuff.Mode.SRC_ATOP)
-        }
-        binding?.scoreBadgeUnlockedShadow?.addValueCallback(KeyPath("**"), LottieProperty.COLOR_FILTER) {
-            PorterDuffColorFilter(badgeHiddenColor, PorterDuff.Mode.SRC_ATOP)
-        }
-        binding?.scoreBadgeArticlesShadow?.addValueCallback(KeyPath("**"), LottieProperty.COLOR_FILTER) {
-            PorterDuffColorFilter(badgeHiddenColor, PorterDuff.Mode.SRC_ATOP)
-        }
-
-        if(model.babyDangersUnlocked.size == BabyDanger.values().size)
-            binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
-        else
-            binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
-        if(model.babyDangersBanned.size == BabyDanger.values().size)
-            binding?.scoreBadgeBanned?.visibility = View.VISIBLE
-        else
-            binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
-        if(model.articleListUnlocked.size == model.articleList.size && model.articleList.isNotEmpty())
-            binding?.scoreBadgeArticles?.visibility = View.VISIBLE
-        else
-            binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
+        binding?.scoreBadgeUnlocked?.visibility = if(model.babyDangersUnlocked.size == BabyDanger.values().size)  View.VISIBLE else View.INVISIBLE
+        binding?.scoreBadgeBanned?.visibility = if(model.babyDangersBanned.size == BabyDanger.values().size) View.VISIBLE else View.INVISIBLE
+        binding?.scoreBadgeArticles?.visibility = if(model.articleListUnlocked.size == model.articleList.size && model.articleList.isNotEmpty()) View.VISIBLE else View.INVISIBLE
     }
 
 

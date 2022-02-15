@@ -39,6 +39,7 @@
                     app:lottie_progress="1"
                     app:lottie_loop="false"
                     app:lottie_rawRes="@raw/badge1"
+                    app:lottie_colorFilter="?attr/colorSecondaryContainer"
                     tools:ignore="ContentDescription" />
 
                 <com.airbnb.lottie.LottieAnimationView
@@ -78,6 +79,7 @@
                     app:lottie_progress="1"
                     app:lottie_loop="false"
                     app:lottie_rawRes="@raw/badge2"
+                    app:lottie_colorFilter="?attr/colorSecondaryContainer"
                     tools:ignore="ContentDescription" />
 
                 <com.airbnb.lottie.LottieAnimationView
@@ -117,6 +119,7 @@
                     app:lottie_progress="1"
                     app:lottie_loop="false"
                     app:lottie_rawRes="@raw/badge1"
+                    app:lottie_colorFilter="?attr/colorSecondaryContainer"
                     tools:ignore="ContentDescription" />
 
                 <com.airbnb.lottie.LottieAnimationView
