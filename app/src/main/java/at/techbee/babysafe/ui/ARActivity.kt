@@ -8,12 +8,15 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.preference.PreferenceManager
 import at.techbee.babysafe.BabyDanger
+import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.ActivityArBinding
 import at.techbee.babysafe.model.BabysafeModel
 import at.techbee.babysafe.objectdetection.ObjectDotAnimator
 import at.techbee.babysafe.objectdetection.ObjectDotGraphic
 import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.color.DynamicColors
 import com.google.mlkit.common.model.LocalModel
 import com.google.mlkit.vision.camera.CameraSourceConfig
 import com.google.mlkit.vision.camera.CameraXSource
@@ -47,6 +50,17 @@ class ARActivity :
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // apply theme
+        val settings = PreferenceManager.getDefaultSharedPreferences(this)
+        when (settings?.getInt(MainActivity.SETTING_THEME, 0) ?: 0) {
+            MainActivity.THEME_DEFAULT -> DynamicColors.applyToActivitiesIfAvailable(this.application)
+            MainActivity.THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
+            MainActivity.THEME_PINK -> setTheme(R.style.Theme_Babysafe)
+            MainActivity.THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
+            MainActivity.THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
+        }
+
+
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate")
         binding = ActivityArBinding.inflate(layoutInflater)

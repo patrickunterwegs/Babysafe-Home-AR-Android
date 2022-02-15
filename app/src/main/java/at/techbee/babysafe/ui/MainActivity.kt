@@ -46,9 +46,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         settings = PreferenceManager.getDefaultSharedPreferences(this)
-
-        val themeSetting = settings?.getInt(SETTING_THEME, 0) ?: 0
-        when (themeSetting) {
+        when (settings?.getInt(SETTING_THEME, 0) ?: 0) {
             THEME_DEFAULT -> DynamicColors.applyToActivitiesIfAvailable(this.application)
             THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
             THEME_PINK -> setTheme(R.style.Theme_Babysafe)
