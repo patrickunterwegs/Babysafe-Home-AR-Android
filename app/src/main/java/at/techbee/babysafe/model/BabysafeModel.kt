@@ -20,7 +20,7 @@ import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
 
 
-class BabysafeModel(application: Application): AndroidViewModel(application) {
+class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     private val prefs: SharedPreferences = application.getSharedPreferences(PREFS_MODEL, Context.MODE_PRIVATE)
 
@@ -65,9 +65,20 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     }
 
     /**
-     * @return The relation between banned dangers and all dangers, a progress of 33 % is returned as 33
+     * @return A weighted score based on babyDangersBanned, babyDangersUnlocked and articlesUnlocked
      */
-    fun getProgress() = (babyDangersBanned.size.toFloat() / BabyDanger.values().size.toFloat() * 100).toInt()
+    fun getProgress(): Int {
+        val scoreBannedWeight = 0.4F
+        val scoreUnlockedWeight = 0.3F
+        val scoreArticlesWeight = 0.2F
+        // 10 % open, only 90 % can be reached
+
+        val scoreBanned = (babyDangersBanned.size.toFloat() / BabyDanger.values().size.toFloat() * 100)
+        val scoreUnlocked = (babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() * 100)
+        val scoreArticles = (articlesUnlocked.toFloat() / articleList.size.toFloat() * 100)
+
+        return (scoreBanned * scoreBannedWeight + scoreUnlocked * scoreUnlockedWeight + scoreArticles * scoreArticlesWeight).toInt()
+    }
 
     /**
      * This method first checks if blog posts are present. If not, it loads them from the cache.
@@ -76,7 +87,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     fun loadBlogPosts() {
         isRefreshingArticles.postValue(true)
 
-        if(articleCache?.isNotEmpty() == true && articleList.isNullOrEmpty()) {
+        if (articleCache?.isNotEmpty() == true && articleList.isNullOrEmpty()) {
             processResponse(JSONArray(articleCache))
             updateUnlockedArticleList()
         }
@@ -100,7 +111,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     private fun processResponse(response: JSONArray) {
         val wpPosts = mutableListOf<WPPost>()
 
-        for(i in 0 until response.length()) {
+        for (i in 0 until response.length()) {
             try {
                 val currentJSONObject = response.getJSONObject(i)
                 val id = getIdFromJSON(currentJSONObject)
@@ -159,7 +170,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     }
 
     fun udpateDangerBanned(babyDanger: BabyDanger, isAdded: Boolean) {
-        if(isAdded && !babyDangersBanned.contains(babyDanger))
+        if (isAdded && !babyDangersBanned.contains(babyDanger))
             babyDangersBanned.add(babyDanger)
         else
             babyDangersBanned.remove(babyDanger)
@@ -167,7 +178,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     }
 
     fun udpateDangerUnlocked(babyDanger: BabyDanger) {
-        if(!babyDangersUnlocked.contains(babyDanger)) {
+        if (!babyDangersUnlocked.contains(babyDanger)) {
             babyDangersUnlocked.add(babyDanger)
             prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, BabyDanger.getStringListFromBabyDangers(babyDangersUnlocked)).apply()
         }
@@ -178,11 +189,11 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
      * @return true if a new article was unlocked, else false
      */
     fun unlockArticleIfApplicable(): WPPost? {
-        if(prefs.getLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L) < System.currentTimeMillis() && articleListUnlocked.size < articleList.size) {
+        if (prefs.getLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L) < System.currentTimeMillis() && articleListUnlocked.size < articleList.size) {
             articlesUnlocked++
             prefs.edit().putInt(PREFS_MODEL_ARTICLES_UNLOCKED, articlesUnlocked).apply()
 
-            val nextUnlockTime = if(BuildConfig.DEBUG)
+            val nextUnlockTime = if (BuildConfig.DEBUG)
                 System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1)
             else {
                 val now = ZonedDateTime.now()
@@ -197,8 +208,7 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
     }
 
     private fun updateUnlockedArticleList() {
-        articleListUnlocked = articleList.subList(articleList.size-1-articlesUnlocked, articleList.size-1).toMutableList()
+        articleListUnlocked = articleList.subList(articleList.size - 1 - articlesUnlocked, articleList.size - 1).toMutableList()
         isArticleListRefreshed.postValue(true)
     }
-
 }
