@@ -58,6 +58,10 @@ class BabysafeModel(application: Application): AndroidViewModel(application) {
         // load Danger status
         babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
         babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
+
+        // move banned to the end
+        babyDangersUnlocked.removeAll(babyDangersBanned)
+        babyDangersUnlocked.addAll(babyDangersBanned)
     }
 
     /**

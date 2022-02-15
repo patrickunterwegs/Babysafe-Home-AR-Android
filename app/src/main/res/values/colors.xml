@@ -1,5 +1,5 @@
 <resources>
-    <color name="md_theme_light_primary">#BB005A</color>
+    <color name="md_theme_light_primary">#FFB0C6</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer">#FFD9E2</color>
     <color name="md_theme_light_onPrimaryContainer">#3F001A</color>
@@ -25,7 +25,7 @@
     <color name="md_theme_light_inverseOnSurface">#FAEEEF</color>
     <color name="md_theme_light_inverseSurface">#352F30</color>
     <color name="md_theme_light_primaryInverse">#FFB0C6</color>
-    <color name="md_theme_dark_primary">#FFB0C6</color>
+    <color name="md_theme_dark_primary">#BB005A</color>
     <color name="md_theme_dark_onPrimary">#65002D</color>
     <color name="md_theme_dark_primaryContainer">#8F0043</color>
     <color name="md_theme_dark_onPrimaryContainer">#FFD9E2</color>
@@ -56,7 +56,7 @@
 
 
     <!-- Yellow Theme colors -->
-    <color name="md_theme_light_primary_yellow">#626200</color>
+    <color name="md_theme_light_primary_yellow">#CCCC54</color>
     <color name="md_theme_light_onPrimary_yellow">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer_yellow">#E9E96D</color>
     <color name="md_theme_light_onPrimaryContainer_yellow">#1D1D00</color>
@@ -84,7 +84,7 @@
     <color name="md_theme_light_inversePrimary_yellow">#CCCC54</color>
     <color name="md_theme_light_shadow_yellow">#000000</color>
     <color name="md_theme_light_primaryInverse_yellow">#CCCC54</color>
-    <color name="md_theme_dark_primary_yellow">#CCCC54</color>
+    <color name="md_theme_dark_primary_yellow">#626200</color>
     <color name="md_theme_dark_onPrimary_yellow">#323200</color>
     <color name="md_theme_dark_primaryContainer_yellow">#494900</color>
     <color name="md_theme_dark_onPrimaryContainer_yellow">#E9E96D</color>
@@ -115,7 +115,7 @@
 
 
     <!-- Blue Theme Colors -->
-    <color name="md_theme_light_primary_blue">#1B60A6</color>
+    <color name="md_theme_light_primary_blue">#A2C9FF</color>
     <color name="md_theme_light_onPrimary_blue">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer_blue">#D3E4FF</color>
     <color name="md_theme_light_onPrimaryContainer_blue">#001C3B</color>
@@ -143,7 +143,7 @@
     <color name="md_theme_light_inversePrimary_blue">#A2C9FF</color>
     <color name="md_theme_light_shadow_blue">#000000</color>
     <color name="md_theme_light_primaryInverse_blue">#A2C9FF</color>
-    <color name="md_theme_dark_primary_blue">#A2C9FF</color>
+    <color name="md_theme_dark_primary_blue">#1B60A6</color>
     <color name="md_theme_dark_onPrimary_blue">#00315F</color>
     <color name="md_theme_dark_primaryContainer_blue">#004785</color>
     <color name="md_theme_dark_onPrimaryContainer_blue">#D3E4FF</color>
@@ -173,7 +173,7 @@
     <color name="md_theme_dark_primaryInverse_blue">#1B60A6</color>
 
     <!-- Green Theme colors -->
-    <color name="md_theme_light_primary_green">#006E14</color>
+    <color name="md_theme_light_primary_green">#60E063</color>
     <color name="md_theme_light_onPrimary_green">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer_green">#7DFE7D</color>
     <color name="md_theme_light_onPrimaryContainer_green">#002202</color>
@@ -201,7 +201,7 @@
     <color name="md_theme_light_inversePrimary_green">#60E063</color>
     <color name="md_theme_light_shadow_green">#000000</color>
     <color name="md_theme_light_primaryInverse_green">#60E063</color>
-    <color name="md_theme_dark_primary_green">#60E063</color>
+    <color name="md_theme_dark_primary_green">#006E14</color>
     <color name="md_theme_dark_onPrimary_green">#003907</color>
     <color name="md_theme_dark_primaryContainer_green">#00530C</color>
     <color name="md_theme_dark_onPrimaryContainer_green">#7DFE7D</color>

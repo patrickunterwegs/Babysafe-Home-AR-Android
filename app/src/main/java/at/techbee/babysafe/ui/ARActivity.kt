@@ -44,7 +44,6 @@ class ARActivity :
         private val localModel: LocalModel = LocalModel.Builder().setAssetFilePath("custom_models/object_labeler.tflite").build()
         //LocalModel.Builder().setAssetFilePath("custom_models/efficientnet_lite4_fp32_2.tflite").build()
         //LocalModel.Builder().setAssetFilePath("custom_models/lite-model_imagenet_mobilenet_v3_large_100_224_classification_5_metadata_1.tflite").build()
-
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -159,9 +158,16 @@ class ARActivity :
             binding.arGraphicOverlay.add(graphic)
             //animator.start()
         }
-        if(model.babyDangersCurrentlyDisplayed != babyDangers)
+        if(model.babyDangersCurrentlyDisplayed != babyDangers) {
+            // move banned dangers to the end
+            /*
+            val currentBabyDangersBanned = model.babyDangersBanned.filter { babyDangers.contains(it) }
+            babyDangers.removeAll(currentBabyDangersBanned)
+            babyDangers.addAll(currentBabyDangersBanned)
+            */
             model.babyDangersCurrentlyDisplayed.postValue(babyDangers)
-        /*
+        }
+            /*
         graphicOverlay!!.add(
             InferenceInfoGraphic(
                 graphicOverlay!!
