@@ -60,14 +60,20 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center|center_horizontal"
                 android:orientation="vertical">
 
+
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:scaleType="fitXY"
+                    app:srcCompat="@drawable/ic_drag_handle" />
 
                 <TextView
                     android:id="@+id/ar_found_objects"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
                     android:layout_marginBottom="8dp"
                     android:text="Found Dangers"
                     android:textAlignment="center"
