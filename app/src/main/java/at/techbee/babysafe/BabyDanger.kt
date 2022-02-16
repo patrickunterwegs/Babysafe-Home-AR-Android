@@ -102,23 +102,41 @@ enum class BabyDanger(
     );
 
     companion object {
+
+        /**
+         * @param [objectId] of the object as detected by the image detector
+         * @return a list of babydangers that are relevant for the given objectId
+         */
         fun getDangersForObjectId(objectId: Int): List<BabyDanger> {
             val foundDangers = mutableListOf<BabyDanger>()
-            BabyDanger.values().forEach { babyDanger ->
+            values().forEach { babyDanger ->
                 if (babyDanger.objectIds.contains(objectId) && !foundDangers.contains(babyDanger))
                     foundDangers.add(babyDanger)
             }
             return foundDangers
         }
 
+        /**
+         * Converts a list of dangers as string to a list of BabyDanger enums
+         * @param [dangers] the string list that should be turned into a list of BabyDanger enums
+         * @return a mutable list of BabyDangers based on the string list. Unknown strings are ignored.
+         */
         fun getDangersFromStringList(dangers: List<String>?): MutableList<BabyDanger> {
             val babyDangers = mutableListOf<BabyDanger>()
             dangers?.forEach { danger ->
-                values().find { danger == it.name }?.let { dangerEnum -> babyDangers.add(dangerEnum) }
+                values().find { danger == it.name }?.let { dangerEnum ->
+                    if(!babyDangers.contains(dangerEnum))
+                        babyDangers.add(dangerEnum)
+                }
             }
             return babyDangers
         }
 
+        /**
+         * Converts a list of BabyDangers to a set of strings with the enum names
+         * @param [babyDangers] the list of BabyDangers that should be converted to a string-set
+         * @return The String-Set with the BabyDanger names from the param
+         */
         fun getStringListFromBabyDangers(babyDangers: List<BabyDanger>?): Set<String> {
             val dangers = mutableListOf<String>()
             babyDangers?.forEach {
