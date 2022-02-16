@@ -82,7 +82,8 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/first_name_edittext"
-                    tools:visibility="visible">
+                    tools:visibility="visible"
+                    android:importantForAccessibility="noHideDescendants">
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
                         android:id="@+id/first_colorfab_yellow"
@@ -90,7 +91,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:backgroundTint="@color/md_theme_dark_onPrimaryContainer_yellow"
-                        app:fabSize="mini" />
+                        app:fabSize="mini"
+                        tools:ignore="ContentDescription" />
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
                         android:id="@+id/first_colorfab_blue"
@@ -98,7 +100,8 @@
                         android:layout_height="wrap_content"
                         android:backgroundTint="@color/md_theme_dark_onPrimaryContainer_blue"
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
-                        app:fabSize="mini"/>
+                        app:fabSize="mini"
+                        tools:ignore="ContentDescription" />
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
                         android:id="@+id/first_colorfab_green"
@@ -106,7 +109,8 @@
                         android:layout_height="wrap_content"
                         android:backgroundTint="@color/md_theme_dark_onPrimaryContainer_green"
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
-                        app:fabSize="mini"/>
+                        app:fabSize="mini"
+                        tools:ignore="ContentDescription" />
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
                         android:id="@+id/first_colorfab_pink"
@@ -114,7 +118,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:backgroundTint="@color/md_theme_dark_onPrimaryContainer"
-                        app:fabSize="mini" />
+                        app:fabSize="mini"
+                        tools:ignore="ContentDescription" />
 
                 </LinearLayout>
 
