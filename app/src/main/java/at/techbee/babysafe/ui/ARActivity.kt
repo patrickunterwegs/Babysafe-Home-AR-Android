@@ -170,7 +170,8 @@ class ARActivity :
             val animator = ObjectDotAnimator(binding.arGraphicOverlay)
             val graphic = ObjectDotGraphic(binding.arGraphicOverlay, detectedObject, animator)
 
-            binding.arGraphicOverlay.add(graphic)
+            if(babyDangers.isNotEmpty())                      // only show the dot if we recognized an object that we actually know
+                binding.arGraphicOverlay.add(graphic)
             //animator.start()
         }
         if(model.babyDangersCurrentlyDisplayed.value?.containsAll(babyDangers) == false
