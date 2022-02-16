@@ -171,7 +171,7 @@
                     app:layout_constraintTop_toTopOf="@+id/progressBar"
                     app:lottie_autoPlay="true"
                     app:lottie_loop="false"
-                    app:lottie_rawRes="@raw/fireworks"
+                    app:lottie_rawRes="@raw/baby_colors_confetti"
                     tools:ignore="ContentDescription" />
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
