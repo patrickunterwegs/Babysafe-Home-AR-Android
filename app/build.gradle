@@ -12,6 +12,7 @@ android {
         targetSdk 31
         versionCode 4
         versionName "0.1-alpha04"
+        buildConfigField "String", "versionCodename", "\"Sophie Katharina hat alles im Griff :)\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -5,21 +5,23 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import androidx.preference.PreferenceManager
-import android.view.Menu
-import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
+import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
+import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.ActivityMainBinding
+import at.techbee.babysafe.databinding.FragmentAboutBinding
 import com.google.android.material.color.DynamicColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
 
 class MainActivity : AppCompatActivity() {
@@ -101,10 +103,18 @@ class MainActivity : AppCompatActivity() {
             }
         }.attach()
 
-        binding.mainFabAr.setOnClickListener { view ->
+        binding.mainFabAr.setOnClickListener {
             val intent = Intent(this, ARActivity::class.java)
             startActivity(intent)
         }
+
+        binding.mainBottomBar.setOnMenuItemClickListener { menuItem ->
+            when(menuItem.itemId) {
+                R.id.menu_main_bottombar_about -> openAboutDialog()
+            }
+            true
+        }
+
     }
 
     override fun onResume() {
@@ -112,6 +122,7 @@ class MainActivity : AppCompatActivity() {
         handleIntentExtras()
     }
 
+    /*
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
         menuInflater.inflate(R.menu.menu_main, menu)
@@ -124,9 +135,12 @@ class MainActivity : AppCompatActivity() {
         // as you specify a parent activity in AndroidManifest.xml.
         return when (item.itemId) {
             R.id.action_settings -> true
+            R.id.action_about -> openAboutDialog()
             else -> super.onOptionsItemSelected(item)
         }
     }
+
+     */
 
     override fun onSupportNavigateUp(): Boolean {
         val navController = findNavController(R.id.nav_host_fragment_content_main)
@@ -155,5 +169,22 @@ class MainActivity : AppCompatActivity() {
         if(intent.extras?.getBoolean("fromArticleNotification", false) == true) {
             binding.mainPager.currentItem = TAB_POSITION_ARTICLES
         }
+    }
+
+    private fun openAboutDialog(): Boolean {
+
+        val aboutBinding = FragmentAboutBinding.inflate(layoutInflater, this.binding.root, false)
+        aboutBinding.aboutAppTechbeeLogo.setOnClickListener {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link_techbee))))
+        }
+        aboutBinding.aboutAppVersion.text = getString(R.string.about_app_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
+        aboutBinding.aboutAppCodename.text = getString(R.string.about_app_codename, BuildConfig.versionCodename)
+
+        MaterialAlertDialogBuilder(this)
+            .setView(aboutBinding.root)
+            .setPositiveButton(R.string.close) { _, _ ->
+            }
+            .show()
+        return true
     }
 }
