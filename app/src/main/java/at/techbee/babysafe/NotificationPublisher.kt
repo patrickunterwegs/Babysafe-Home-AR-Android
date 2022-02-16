@@ -13,14 +13,25 @@ import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import at.techbee.babysafe.model.BabysafeModel
 
 
 class NotificationPublisher : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val notification = intent.getParcelableExtra<Notification>(NOTIFICATION)
-        val id = intent.getLongExtra(NOTIFICATION_ID, 0L)
-        notificationManager.notify(id.toInt(), notification)
+        val postId = intent.getIntExtra(NOTIFICATION_ID, 0)
+
+        // get the unlocked articles just to check if it was
+        val prefs = context.getSharedPreferences(BabysafeModel.PREFS_MODEL, Context.MODE_PRIVATE)
+        val nextArticleUnlockTime = prefs.getLong(BabysafeModel.PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L)
+
+        // if the nextArticleUnlockTime is in the past, the current article is unread and the notification is sent
+        // if the nextArticleUnlockTime is in the future, the current article is already read and no notification is necessary
+        if(nextArticleUnlockTime < System.currentTimeMillis())
+            notificationManager.notify(postId, notification)
+        else
+            notificationManager.cancel(postId)
     }
 
     companion object {

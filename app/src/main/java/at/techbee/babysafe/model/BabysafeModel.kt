@@ -148,4 +148,9 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         articleListUnlocked = articleList.subList(articleList.size - articlesUnlocked, articleList.size).toMutableList()
         isArticleListRefreshed.postValue(true)
     }
+
+    fun getNextArticleToUnlock(): WPPost? {
+        val remainingArticles = articleList.minus(articleListUnlocked)
+        return remainingArticles.lastOrNull()
+    }
 }

@@ -65,10 +65,11 @@ class NewsFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        val unlockedPost = model.unlockArticleIfApplicable()
+        model.unlockArticleIfApplicable()
+        val unlockedPost = model.getNextArticleToUnlock()
         if(unlockedPost != null) {
             val nextNotification = if(BuildConfig.DEBUG)
-                System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1)
+                System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(2)
             else
                 System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1)
             scheduleNotification(nextNotification, unlockedPost)
