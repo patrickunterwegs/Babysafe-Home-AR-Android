@@ -26,14 +26,16 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:srcCompat="@tools:sample/backgrounds/scenic" />
+                tools:srcCompat="@tools:sample/backgrounds/scenic"
+                tools:ignore="ContentDescription"
+                android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/news_item_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
-                android:text="Here comes the title"
+                tools:text="Here comes the title"
                 android:textSize="20sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -48,7 +50,7 @@
                 android:autoLink="all"
                 android:ellipsize="end"
                 android:maxLines="3"
-                android:text="Here comes the content"
+                tools:text="Here comes the content"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@+id/news_item_title"
                 app:layout_constraintHorizontal_bias="0.0"

@@ -58,6 +58,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_anchor="@id/main_bottom_bar"
-        app:srcCompat="@drawable/ic_ar" />
+        app:srcCompat="@drawable/ic_ar"
+        android:contentDescription="@string/start_ar_view" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
