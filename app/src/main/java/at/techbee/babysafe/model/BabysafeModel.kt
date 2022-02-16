@@ -3,7 +3,6 @@ package at.techbee.babysafe.model
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
-import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
@@ -13,8 +12,6 @@ import at.techbee.babysafe.wordpress.WPPost
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONArray
-import org.json.JSONException
-import org.json.JSONObject
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
@@ -88,7 +85,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         isRefreshingArticles.postValue(true)
 
         if (articleCache?.isNotEmpty() == true && articleList.isNullOrEmpty()) {
-            processResponse(JSONArray(articleCache))
+            articleList = WPPost.getFromResponse(JSONArray(articleCache))
             updateUnlockedArticleList()
         }
 
@@ -96,7 +93,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
             Method.GET, urlWPPost, null,
             { response ->
-                processResponse(response)
+                articleList = WPPost.getFromResponse(response)
                 isRefreshingArticles.postValue(false)
                 prefs.edit().putString(PREFS_MODEL_ARTICLES_CACHE, response.toString()).apply()
             },
@@ -108,66 +105,6 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         Volley.newRequestQueue(getApplication()).add(wpPostRequest)
     }
 
-    private fun processResponse(response: JSONArray) {
-        val wpPosts = mutableListOf<WPPost>()
-
-        for (i in 0 until response.length()) {
-            try {
-                val currentJSONObject = response.getJSONObject(i)
-                val id = getIdFromJSON(currentJSONObject)
-                val title = getTitleFromJSON(currentJSONObject)
-                val content = getContentFromJSON(currentJSONObject)
-                val image = getFeaturedImageFromJSON(currentJSONObject)
-
-                val post = WPPost(id, title, content, image)
-                wpPosts.add(post)
-                Log.d("PostTitle", post.title ?: "null")
-                Log.d("PostContent", post.content ?: "null")
-                Log.d("PostImage", post.image.toString())
-            } catch (e: JSONException) {
-                Log.w("jsonResponse", "Failed to parse JSON response with wp post\n$e")
-            }
-            articleList = wpPosts.asReversed()
-        }
-    }
-
-    private fun getIdFromJSON(currentJSONObject: JSONObject): Int {
-        return try {
-            currentJSONObject.getInt("id")
-        } catch (e: JSONException) {
-            Log.w("jsonResponse", "Failed to parse id from JSON response\n$e")
-            0
-        }
-    }
-
-    private fun getTitleFromJSON(currentJSONObject: JSONObject): String? {
-        return try {
-            currentJSONObject.getJSONObject("title").getString("rendered")
-        } catch (e: JSONException) {
-            Log.w("jsonResponse", "Failed to parse title from JSON response\n$e")
-            null
-        }
-    }
-
-    private fun getContentFromJSON(currentJSONObject: JSONObject): String? {
-        return try {
-            currentJSONObject.getJSONObject("content").getString("rendered")
-        } catch (e: JSONException) {
-            Log.w("jsonResponse", "Failed to parse title from JSON response\n$e")
-            null
-        }
-    }
-
-    private fun getFeaturedImageFromJSON(currentJSONObject: JSONObject): Uri? {
-        return try {
-            val uriString = currentJSONObject.getJSONObject("_embedded").getJSONArray("wp:featuredmedia").getJSONObject(0).getString("source_url")
-            // todo: maybe do not use source url but a resized image instead, see json (media details -> sizes)
-            Uri.parse(uriString)
-        } catch (e: JSONException) {
-            Log.w("jsonResponse", "Failed to parse title from JSON response\n$e")
-            null
-        }
-    }
 
     fun udpateDangerBanned(babyDanger: BabyDanger, isAdded: Boolean) {
         if (isAdded && !babyDangersBanned.contains(babyDanger))
