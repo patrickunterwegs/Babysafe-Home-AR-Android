@@ -117,6 +117,7 @@ class ARActivity :
                 BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
                 binding.arChecklistRecycler.adapter?.notifyDataSetChanged()
                 BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
+                binding.arChecklistRecycler.scheduleLayoutAnimation()
                 it.forEach { unlockedBabyDanger ->
                     model.udpateDangerUnlocked(unlockedBabyDanger)
                 }
