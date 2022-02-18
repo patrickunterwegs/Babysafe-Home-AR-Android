@@ -68,14 +68,15 @@
                     android:layout_width="60dp"
                     android:layout_height="wrap_content"
                     android:scaleType="fitXY"
-                    app:srcCompat="@drawable/ic_drag_handle" />
+                    app:srcCompat="@drawable/ic_drag_handle"
+                    android:contentDescription="@string/ar_drag_handle" />
 
                 <TextView
                     android:id="@+id/ar_found_objects"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Found Dangers"
+                    android:text="@string/ar_found_dangers"
                     android:textAlignment="center"
                     android:textSize="24sp"
                     android:textStyle="bold" />

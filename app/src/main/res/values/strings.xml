@@ -3,21 +3,30 @@
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+
     <string name="close">Close</string>
-    <string name="baby_name_default">Little sunshine</string>
     <string name="start_ar_view">Start AR view</string>
-    <string name="checklist_item_shop">Shop</string>
 
     <string name="link_techbee" translatable="false">https://techbee.at</string>
+
+    <string name="ar_drag_handle">Drag up/down</string>
+    <string name="ar_found_dangers">Found dangers</string>
 
     <string name="about_app_terms">Terms &amp; Conditions</string>
     <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
     <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
     <string name="about_app_version">Version: %1$s (%2$d)</string>
     <string name="about_app_codename">Codename: "%1$s"</string>
+
+    <string name="intro_header">Welcome to Babysafe\nYour little helper to make your home a safer place for your baby!</string>
+    <string name="intro_howto_text">Open the AR view below and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock the super secure award :-)</string>
+    <string name="intro_default_baby_name">Little sunshine</string>
+
+    <string name="checklist_header">Unlock further baby security checks by finding potential security risk for your baby in your place!</string>
+    <string name="checklist_unlock_info">You have unlocked 70 % of all objects that you can find with this app. You can now unlock the remaining 30 % without finding them in your house.</string>
+    <string name="checklist_item_shop">Shop</string>
+    <string name="checklist_unlock_button">Unlock</string>
+
 
     <string name="menu_main_bottombar_about">About</string>
     <string name="menu_main_bottombar_settings">Settings</string>

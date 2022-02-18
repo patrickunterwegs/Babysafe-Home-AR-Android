@@ -73,11 +73,11 @@ class MainActivity : AppCompatActivity() {
 
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
-                    0 -> FirstFragment()
+                    0 -> IntroFragment()
                     1 -> ScoreFragment()
                     2 -> ChecklistFragment()
                     3 -> NewsFragment()
-                    else -> FirstFragment()
+                    else -> IntroFragment()
                 }
             }
         }

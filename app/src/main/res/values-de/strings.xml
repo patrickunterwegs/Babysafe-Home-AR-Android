@@ -1,0 +1,79 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Babysafe</string>
+    <string name="action_settings">Einstellungen</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+
+    <string name="close">Schließen</string>
+    <string name="start_ar_view">AR Ansicht starten</string>
+
+    <string name="link_techbee" translatable="false">https://techbee.at</string>
+
+    <string name="ar_drag_handle">Nach oben/unten ziehen</string>
+    <string name="ar_found_dangers">Gefundene Gefahren</string>
+
+    <string name="about_app_terms">AGBs</string>
+    <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
+    <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
+    <string name="about_app_version">Version: %1$s (%2$d)</string>
+    <string name="about_app_codename">Codename: "%1$s"</string>
+
+    <string name="intro_header">Willkommen bei Babysafe\nEuer kleiner Helfer um euer Heim für kleine Wonneproppen sicherer zu machen!</string>
+    <string name="intro_howto_text">Öffne die AR-Ansicht und halte die Kamera auf verschiedene Objekte in deinem Heim. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Liste hinzugefügt. Finde so viele Gefahren wie möglich um alle Badges zu erhalten! :-)</string>
+    <string name="intro_default_baby_name">Kleiner Engel</string>
+
+    <string name="checklist_header">Entsperre mehr Sicherheits-Tipps indem du weitere Gefahren in deinem Heim findest!</string>
+    <string name="checklist_unlock_info">Du hast 70 % der Tipps entsperrt, die du mit dieser App finden kannst. Du kannst jetzt die restlichen Tipps entsperren ohne sie in deinem Heim zu finden.</string>
+    <string name="checklist_item_shop">Shop</string>
+    <string name="checklist_unlock_button">Freischalten</string>
+
+    <string name="menu_main_bottombar_about">Über</string>
+    <string name="menu_main_bottombar_settings">Einstellungen</string>
+
+    <string name="articles_notification_channel_name">Artikel Notification Channel</string>
+    <string name="articles_notification_channel_description">Artikel Notification Channel für regelmäßige Updates zu Artikel.</string>
+    <string name="articles_notification_title">Neuer Artikel verfügbar!</string>
+
+    <string name="danger_power_title">Steckdosen sichern</string>
+    <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose, daher besteht eine besonder Gefahr eines tötlichen Stromschlags, verwende Steckdosensicherungen die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesichterten Steckdosen in deiner Wohung</string>
+    <string name="danger_power_link">"https://www.amazon.de/"</string>
+    <string name="danger_toiletwater_title">WC Deckel sichern</string>
+    <string name="danger_toiletwater_text">Kinder können im WC ertrinken. Sie haben einen Reflex, sodass sie sich nicht mehr bewegen, wenn der Kopf im Wasser ist! Sogar ein Ertrinken in Pfützen ist möglich.</string>
+    <string name="danger_toiletwater_link" tools:ignore="TypographyDashes">"https://www.amazon.de/"</string>
+    <string name="danger_toiletstone_title">WC Steine entfernen</string>
+    <string name="danger_toiletstone_text">WC Steine sind bunt und somit besonders interessan, sollten aber besser nicht gegessen werden - also einfach weglassen. </string>
+
+    <string name="danger_furniture_tipover_title">Kästen, Regale sichern</string>
+    <string name="danger_furniture_tipover_text">Wenn die Kleinen mobil werden versuchen sie sich überall fest zu halten und rauf zu klettern, Möbelstücke können dadurch umkippen und auf dein Baby fallen. Achte darauf, dass Möbelstücke an der Wandbefestigt sind.</string>
+
+    <string name="danger_furniture_fallingof_title">herunterfallende Gegenstände</string>
+    <string name="danger_furniture_fallingof_text">Beim dagegen stoßen, rütteln oder hochziehen können Gegenstände von deinen Möbeln auf dein Baby fallen und es verletzen. Achte darauf, dass sich keine Gegenstände ungesichert z.B. auf einem Kästchen befinden und verwende keine Tischdecken. </string>
+
+    <string name="danger_furniture_edges_title">Ecken und Kanten tun weh!</string>
+    <string name="danger_furniture_edges_text">Die kleinen Turnmäuse können sich beim Spielen schnell den Kopf an Ecken und Kanten anstoßen. Damit es zu keiner Verletzung kommt, verwendet einen Ecken- und/oder Kantenschutz</string>
+    <string name="danger_furniture_edges_link">https://www.amazon.de/</string>
+    <string name="danger_furniture_drawer_title">Schubladen</string>
+    <string name="danger_furniture_drawer_text">Schubladen sind interessant, aber auch gefährlich. Schnell können kleine Kinderfinger in der Lade eingeklemmt werden. Das tut weh. Smarte Abhilfe schaffen magnetische Schlösser</string>
+    <string name="danger_furniture_drawer_link">https://www.amazon.de/</string>
+    <string name="danger_plant_poison_title">Pflanzen können giftig sein</string>
+    <string name="danger_plant_poison_text">Manche Planzen haben giftige Blätter oder Blüten. Wenn du dir unsicher bist, schlage in einem Ratgeber für Pflanzen nach, frage bei deiner Gärtnerei deines Vertrauens oder nutze eigene Pflanzenerkennungsapps. Am sichersten ist es, wenn du die Pflanzen entfernst oder weiterschenkst. </string>
+
+    <string name="danger_plant_sting_title">Pflanzen können Stacheln haben</string>
+    <string name="danger_plant_sting_text">Manche Pflanzen haben Stacheln oder Dornen. Damit sich die kleinen Zwerge nicht in den Finger stechen, stelle sie am besten unerreichbar für dein Baby auf. </string>
+
+    <string name="danger_plant_soil_title">Pflanzenerde ist giftig</string>
+    <string name="danger_plant_soil_text">Blumentopferde oder auch Granulat ist meist gedüngt oder giftig. Spanne eine Strumpfhose über den Topf und die Erde und schütze deine kleinen Pflanzenerforscher vor einem schmerzenden Magen</string>
+    <string name="danger_plant_soil_link">https://www.amazon.de/</string>
+
+    <string name="danger_washingmachine_title">Waschmaschine ist kein Versteck</string>
+    <string name="danger_washingmachine_text">Kinder spielen gerne verstecken. Die Waschmaschine oder Wäschetrockner ist zwar ein gutes Versteck, aber leider auch gefährlich, weil sie nicht mehr rauskommen können. Daher die Türe immer verschlossen halten</string>
+    <string name="danger_washingmachine_link">-</string>
+
+    <string name="danger_radiator_title">heißer Heizkörper</string>
+    <string name="danger_radiator_text">Achtung heiß! Heizkörper und -rohre werden sehr heiß und können zu Verbrennungen führen. Zumindest Rohre können isoliert werden</string>
+    <string name="danger_radiator_link">https://www.amazon.de/</string>
+
+    <string name="danger_lightbulb_title">heißes Licht</string>
+    <string name="danger_lightbulb_text">Herkömliche Glühbirnen oder Halogenlampen werden heiß. Schütze die Finger deines Babys und tu auch für die Umwelt was Gutes: LED Lampen werden nicht heiß und sind darüber hinaus auch noch energiesparend</string>
+    <string name="danger_lightbulb_link">https://www.amazon.de/</string>
+</resources>

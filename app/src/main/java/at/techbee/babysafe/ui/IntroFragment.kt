@@ -10,15 +10,15 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.preference.PreferenceManager
-import at.techbee.babysafe.databinding.FragmentFirstBinding
+import at.techbee.babysafe.databinding.FragmentIntroBinding
 import at.techbee.babysafe.model.BabysafeModel
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class FirstFragment : Fragment() {
+class IntroFragment : Fragment() {
 
-    private var _binding: FragmentFirstBinding? = null
+    private var _binding: FragmentIntroBinding? = null
     private val model: BabysafeModel by activityViewModels()
 
 
@@ -31,14 +31,14 @@ class FirstFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
 
-        _binding = FragmentFirstBinding.inflate(inflater, container, false)
+        _binding = FragmentIntroBinding.inflate(inflater, container, false)
 
-        binding.firstColorfabYellow.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_YELLOW)     }
-        binding.firstColorfabPink.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_PINK)   }
-        binding.firstColorfabGreen.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_GREEN)    }
-        binding.firstColorfabBlue.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_BLUE)    }
+        binding.introColorfabYellow.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_YELLOW)     }
+        binding.introColorfabPink.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_PINK)   }
+        binding.introColorfabGreen.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_GREEN)    }
+        binding.introColorfabBlue.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_BLUE)    }
 
-        binding.firstNameEdittext.addTextChangedListener(object: TextWatcher {
+        binding.introNameEdittext.addTextChangedListener(object: TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {    }
             override fun onTextChanged(text: CharSequence?, p1: Int, p2: Int, p3: Int) {
                 PreferenceManager.getDefaultSharedPreferences(requireContext()).edit().putString(MainActivity.SETTING_BABY_NAME, text.toString()).apply()
@@ -46,7 +46,7 @@ class FirstFragment : Fragment() {
             override fun afterTextChanged(p0: Editable?) {  }
         })
 
-        binding.firstNameEdittext.setText(PreferenceManager.getDefaultSharedPreferences(requireContext()).getString(MainActivity.SETTING_BABY_NAME, "Little Sunshine"))
+        binding.introNameEdittext.setText(PreferenceManager.getDefaultSharedPreferences(requireContext()).getString(MainActivity.SETTING_BABY_NAME, "Little Sunshine"))
 
         /*
         binding.firstBabyAnmiation.addValueCallback(

@@ -29,7 +29,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="8dp"
-                    android:text="Unlock further baby security checks by finding potential security risk for your baby in your place!"
+                    android:text="@string/checklist_header"
                     android:textAlignment="center" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -43,7 +43,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_margin="8dp"
-                        android:text="You have unlocked 70 % of all objects that you can find with this app. You can now unlock the remaining 30 % without finding them in your house."
+                        android:text="@string/checklist_unlock_info"
                         android:textAlignment="center"
                         android:visibility="gone"
                         app:layout_constraintEnd_toStartOf="@+id/fragment_checklist_button_unlock"
@@ -57,7 +57,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
-                        android:text="Unlock"
+                        android:text="@string/checklist_unlock_button"
                         android:visibility="gone"
                         app:layout_constraintBottom_toBottomOf="@id/fragment_checklist_text_unlock"
                         app:layout_constraintEnd_toEndOf="parent"

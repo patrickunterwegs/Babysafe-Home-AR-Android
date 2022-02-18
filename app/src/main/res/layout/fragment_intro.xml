@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.FirstFragment">
+    tools:context=".ui.IntroFragment">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="0dp"
@@ -27,14 +27,14 @@
                 android:layout_height="wrap_content">
 
                 <TextView
-                    android:id="@+id/first_top_info"
+                    android:id="@+id/intro_top_info"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
                     android:fontFamily="@font/baloo_da"
-                    android:text="Welcome to Babysafe\nYour little helper to make your home a safer place for your baby!"
+                    android:text="@string/intro_header"
                     android:textAlignment="center"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -43,42 +43,45 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <com.airbnb.lottie.LottieAnimationView
-                    android:id="@+id/first_baby_anmiation"
+                    android:id="@+id/intro_baby_anmiation"
                     android:layout_width="0dp"
                     android:layout_height="200dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/first_top_info"
+                    app:layout_constraintTop_toBottomOf="@id/intro_top_info"
                     android:layout_marginTop="-16dp"
                     android:layout_marginBottom="-16dp"
                     app:lottie_autoPlay="true"
                     app:lottie_loop="true"
                     app:lottie_rawRes="@raw/baby_animation"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    android:importantForAccessibility="no"/>
 
 
                 <EditText
-                    android:id="@+id/first_name_edittext"
+                    android:id="@+id/intro_name_edittext"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="32dp"
                     android:layout_marginEnd="32dp"
                     android:inputType="textPersonName"
                     android:singleLine="true"
-                    android:text="@string/baby_name_default"
+                    android:text="@string/intro_default_baby_name"
                     android:textAlignment="center"
                     android:textSize="24sp"
                     android:textStyle="bold"
                     android:visibility="visible"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/first_baby_anmiation"
+                    app:layout_constraintTop_toBottomOf="@+id/intro_baby_anmiation"
+                    android:autofillHints="name"
                     tools:text="Little sunshine"
-                    tools:visibility="visible" />
+                    tools:visibility="visible"
+                    />
 
 
                 <LinearLayout
-                    android:id="@+id/first_change_color_fabs"
+                    android:id="@+id/intro_change_color_fabs"
                     android:layout_width="wrap_content"
                     android:layout_height="55dp"
                     android:importantForAccessibility="noHideDescendants"
@@ -86,11 +89,11 @@
                     android:visibility="visible"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/first_name_edittext"
+                    app:layout_constraintTop_toBottomOf="@id/intro_name_edittext"
                     tools:visibility="visible">
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/first_colorfab_yellow"
+                        android:id="@+id/intro_colorfab_yellow"
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -99,7 +102,7 @@
                         tools:ignore="ContentDescription" />
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/first_colorfab_blue"
+                        android:id="@+id/intro_colorfab_blue"
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -108,7 +111,7 @@
                         tools:ignore="ContentDescription" />
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/first_colorfab_green"
+                        android:id="@+id/intro_colorfab_green"
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -117,7 +120,7 @@
                         tools:ignore="ContentDescription" />
 
                     <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/first_colorfab_pink"
+                        android:id="@+id/intro_colorfab_pink"
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -129,26 +132,28 @@
 
 
                 <ImageView
-                    android:id="@+id/first_howto_image"
+                    android:id="@+id/intro_howto_image"
                     android:layout_width="0dp"
                     android:layout_height="200dp"
                     android:layout_margin="8dp"
                     android:src="@drawable/ic_undraw_3d"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/first_change_color_fabs" />
+                    app:layout_constraintTop_toBottomOf="@id/intro_change_color_fabs"
+                    tools:ignore="ContentDescription"
+                    android:importantForAccessibility="no"/>
 
                 <TextView
-                    android:id="@+id/first_howto_text"
+                    android:id="@+id/intro_howto_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_margin="8dp"
-                    android:text="Open the AR view below and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock the super secure award :-)"
+                    android:text="@string/intro_howto_text"
                     android:textAlignment="center"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/first_howto_image" />
+                    app:layout_constraintTop_toBottomOf="@id/intro_howto_image"/>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
