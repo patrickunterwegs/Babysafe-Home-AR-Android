@@ -7,14 +7,11 @@
     <string name="close">Schließen</string>
     <string name="start_ar_view">AR Ansicht starten</string>
 
-    <string name="link_techbee" translatable="false">https://techbee.at</string>
-
     <string name="ar_drag_handle">Nach oben/unten ziehen</string>
     <string name="ar_found_dangers">Gefundene Gefahren</string>
 
     <string name="about_app_terms">AGBs</string>
-    <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
-    <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
+
     <string name="about_app_version">Version: %1$s (%2$d)</string>
     <string name="about_app_codename">Codename: "%1$s"</string>
 
