@@ -55,7 +55,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             else -> BabyDanger.values()[pos]
         }
         holder.title.text = context.getString(curBabyDanger.title ?: return)
-        holder.description.text = context.getString(curBabyDanger.description ?: return)
+        holder.description.text = context.getString(curBabyDanger.description ?: return, model.babyName)
 
         if(curBabyDanger.image == null)
             holder.image.visibility = View.GONE

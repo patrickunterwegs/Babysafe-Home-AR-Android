@@ -41,12 +41,12 @@ class IntroFragment : Fragment() {
         binding.introNameEdittext.addTextChangedListener(object: TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {    }
             override fun onTextChanged(text: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                PreferenceManager.getDefaultSharedPreferences(requireContext()).edit().putString(MainActivity.SETTING_BABY_NAME, text.toString()).apply()
+                model.babyName = text.toString()
             }
             override fun afterTextChanged(p0: Editable?) {  }
         })
 
-        binding.introNameEdittext.setText(PreferenceManager.getDefaultSharedPreferences(requireContext()).getString(MainActivity.SETTING_BABY_NAME, "Little Sunshine"))
+        binding.introNameEdittext.setText(model.babyName)
 
         /*
         binding.firstBabyAnmiation.addValueCallback(

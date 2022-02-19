@@ -6,8 +6,11 @@ import android.content.SharedPreferences
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import androidx.preference.PreferenceManager
 import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.BuildConfig
+import at.techbee.babysafe.R
+import at.techbee.babysafe.ui.MainActivity
 import at.techbee.babysafe.wordpress.WPPost
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
@@ -28,10 +31,12 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     private var articlesUnlocked: Int
     var articleListUnlocked = mutableListOf<WPPost>()
 
-
     var babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
     var babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
     val babyDangersCurrentlyDisplayed = MutableLiveData<MutableList<BabyDanger>>(mutableListOf())
+
+    var babyName: String = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_BABY_NAME, null) ?: application.getString(R.string.intro_default_baby_name)
+        set(value) = PreferenceManager.getDefaultSharedPreferences(getApplication()).edit().putString(MainActivity.SETTING_BABY_NAME, value).apply()
 
     companion object {
         const val PREFS_MODEL = "prefsBabysafeModel"

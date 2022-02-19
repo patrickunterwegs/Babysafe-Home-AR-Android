@@ -72,6 +72,6 @@
     <string name="danger_radiator_link">https://www.amazon.de/</string>
 
     <string name="danger_lightbulb_title">heißes Licht</string>
-    <string name="danger_lightbulb_text">Herkömliche Glühbirnen oder Halogenlampen werden heiß. Schütze die Finger deines Babys und tu auch für die Umwelt was Gutes: LED Lampen werden nicht heiß und sind darüber hinaus auch noch energiesparend</string>
+    <string name="danger_lightbulb_text">Herkömliche Glühbirnen oder Halogenlampen werden heiß. Schütze die Finger von %1$s und tu auch für die Umwelt was Gutes: LED Lampen werden nicht heiß und sind darüber hinaus auch noch energiesparend</string>
     <string name="danger_lightbulb_link">https://www.amazon.de/</string>
 </resources>
