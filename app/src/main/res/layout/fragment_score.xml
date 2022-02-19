@@ -223,13 +223,15 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:layout_marginBottom="32dp"
                     android:fontFamily="@font/baloo_da"
                     android:text="With a babysafe-index of 59 you are on the best way to become a baby security champ! Keep searching for more potiential dangers to become the ultimate baby security hero!"
                     android:textAlignment="center"
                     android:textSize="16sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/reward_babysafe_text" />
+                    app:layout_constraintTop_toBottomOf="@id/reward_babysafe_text"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
