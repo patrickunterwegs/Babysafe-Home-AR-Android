@@ -1,6 +1,5 @@
-<vector android:height="50dp" android:viewportHeight="4000"
-    android:viewportWidth="4000" android:width="50dp" xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#FFFFFF" android:pathData="M0,0h4000v4000h-4000z"/>
+<vector android:height="150dp" android:viewportHeight="4000"
+    android:viewportWidth="4000" android:width="150dp" xmlns:android="http://schemas.android.com/apk/res/android">
     <path android:fillColor="#0BCBFF" android:pathData="M2000,2025m-1410,0a1410,1410 0,1 1,2820 0a1410,1410 0,1 1,-2820 0"/>
     <group>
         <clip-path android:pathData="M2000,2025m-1410,0a1410,1410 0,1 1,2820 0a1410,1410 0,1 1,-2820 0"/>
