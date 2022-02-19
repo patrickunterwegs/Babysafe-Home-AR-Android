@@ -10,8 +10,8 @@ android {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 31
-        versionCode 9
-        versionName "0.1-alpha09"
+        versionCode 10
+        versionName "0.1-alpha10"
         buildConfigField "String", "versionCodename", "\"Sophie Katharina hat alles im Griff :)\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
