@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import at.techbee.babysafe.BabyDanger
+import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.FragmentScoreBinding
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -52,14 +53,21 @@ class ScoreFragment : Fragment() {
 
         _binding = FragmentScoreBinding.inflate(inflater, container, false)
         lastProgress = model.getProgress()
+
         progressTimer.start()
+        if(model.getProgress() != 0)
+            binding?.rewardBabysafeFireworks?.playAnimation()
+
         return binding!!.root
     }
 
     override fun onResume() {
         super.onResume()
-        if(lastProgress != model.getProgress())
+        model.loadDangersFromPrefs()
+        if(lastProgress != model.getProgress() && model.getProgress() != 0) {
             progressTimer.start()
+            binding?.rewardBabysafeFireworks?.playAnimation()
+        }
 
         binding?.scoreBadgeUnlocked?.visibility = if(model.babyDangersUnlocked.size == BabyDanger.values().size)  View.VISIBLE else View.INVISIBLE
         binding?.scoreBadgeBanned?.visibility = if(model.babyDangersBanned.size == BabyDanger.values().size) View.VISIBLE else View.INVISIBLE
@@ -71,6 +79,11 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeBannedSparkle?.playAnimation()
         if(model.articleListUnlocked.size == model.articleList.size && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
+
+        if(model.babyDangersUnlocked.isNullOrEmpty())
+            binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_koala_shocked)
+        else
+            binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_bunny_present)
 
     }
 
