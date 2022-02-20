@@ -2,6 +2,7 @@ package at.techbee.babysafe.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
@@ -40,20 +41,28 @@ class ARActivity :
     private var currentDetectedObjectList = listOf<BabyDanger>()
 
 
+    var settings: SharedPreferences? = null
+    private var ignoreBanned = false
+
+    private val localModel: LocalModel = LocalModel.Builder().setAssetFilePath("custom_models/object_labeler.tflite").build()
+    //LocalModel.Builder().setAssetFilePath("custom_models/efficientnet_lite4_fp32_2.tflite").build()
+    //LocalModel.Builder().setAssetFilePath("custom_models/lite-model_imagenet_mobilenet_v3_large_100_224_classification_5_metadata_1.tflite").build()
+
     //private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
     //private var targetResolution: Size? = null
 
     companion object {
         private const val TAG = "CameraXSourcePreview"
         private const val PERMISSION_REQUESTS = 1
-        private val localModel: LocalModel = LocalModel.Builder().setAssetFilePath("custom_models/object_labeler.tflite").build()
-        //LocalModel.Builder().setAssetFilePath("custom_models/efficientnet_lite4_fp32_2.tflite").build()
-        //LocalModel.Builder().setAssetFilePath("custom_models/lite-model_imagenet_mobilenet_v3_large_100_224_classification_5_metadata_1.tflite").build()
+        const val SETTING_IGNORE_BANNED = "setting_ignore_banned"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        settings = PreferenceManager.getDefaultSharedPreferences(this)
+        ignoreBanned = settings?.getBoolean(SETTING_IGNORE_BANNED, false) ?: false
+
         // apply theme
-        val settings = PreferenceManager.getDefaultSharedPreferences(this)
         when (settings?.getInt(MainActivity.SETTING_THEME, 0) ?: 0) {
             MainActivity.THEME_DEFAULT -> DynamicColors.applyToActivitiesIfAvailable(this.application)
             MainActivity.THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
@@ -77,6 +86,12 @@ class ARActivity :
 
         binding.arClose.setOnClickListener {
             onBackPressed()
+        }
+
+        binding.arIgnoreBanned.isChecked = ignoreBanned
+        binding.arIgnoreBanned.setOnCheckedChangeListener { _, checked ->
+            ignoreBanned = checked
+            settings?.edit()?.putBoolean(SETTING_IGNORE_BANNED, checked)?.apply()
         }
     }
 
@@ -109,16 +124,29 @@ class ARActivity :
 
 
         model.babyDangersCurrentlyDisplayed.observe(this) {
-            if(currentDetectedObjectList != it && it.isNotEmpty()) {
+
+            if(it.isNullOrEmpty())
+                return@observe
+
+            if(currentDetectedObjectList != it) {
                 currentDetectedObjectList = it
-                BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
-                binding.arChecklistRecycler.adapter?.notifyDataSetChanged()
-                BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
-                binding.arChecklistRecycler.scheduleLayoutAnimation()
-                it.forEach { unlockedBabyDanger ->
-                    model.udpateDangerUnlocked(unlockedBabyDanger)
+
+                if(ignoreBanned && model.babyDangersBanned.containsAll(it)) {
+                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
+                    binding.arChecklistRecycler.adapter?.notifyDataSetChanged()
+                } else {
+                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
+                    binding.arChecklistRecycler.adapter?.notifyDataSetChanged()
+                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
+                    binding.arChecklistRecycler.scheduleLayoutAnimation()
+                    it.forEach { unlockedBabyDanger ->
+                        model.udpateDangerUnlocked(unlockedBabyDanger)
+                    }
                 }
                 //cameraXSource?.stop()
+            } else {
+                // if the same objects are detected, we show the collapsed bottom sheet
+                BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
             }
         }
 
