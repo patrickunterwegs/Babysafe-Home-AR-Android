@@ -51,11 +51,25 @@
                     app:srcCompat="@drawable/ic_shark_badge"
                     tools:ignore="ContentDescription" />
 
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/score_badge_unlocked_sparkle"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    app:lottie_autoPlay="false"
+                    app:lottie_loop="false"
+                    app:lottie_rawRes="@raw/sparkle"
+                    app:layout_constraintTop_toTopOf="@id/score_badge_unlocked"
+                    app:layout_constraintStart_toStartOf="@id/score_badge_unlocked"
+                    app:layout_constraintEnd_toEndOf="@id/score_badge_unlocked"
+                    app:layout_constraintBottom_toBottomOf="@id/score_badge_unlocked"
+                    tools:ignore="ContentDescription"/>
+
+
                 <TextView
                     android:id="@+id/score_unlocked_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Detection Shark"
+                    android:text="Attentive Shark"
                     android:textAlignment="center"
                     app:layout_constraintEnd_toEndOf="@+id/score_badge_unlocked"
                     app:layout_constraintStart_toStartOf="@+id/score_badge_unlocked"
@@ -87,12 +101,26 @@
                     app:srcCompat="@drawable/ic_penguin_badge"
                     tools:ignore="ContentDescription" />
 
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/score_badge_banned_sparkle"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    app:lottie_autoPlay="false"
+                    app:lottie_loop="false"
+                    app:lottie_rawRes="@raw/sparkle"
+                    app:layout_constraintTop_toTopOf="@id/score_badge_banned"
+                    app:layout_constraintStart_toStartOf="@id/score_badge_banned"
+                    app:layout_constraintEnd_toEndOf="@id/score_badge_banned"
+                    app:layout_constraintBottom_toBottomOf="@id/score_badge_banned"
+                    tools:ignore="ContentDescription"/>
+
+
 
                 <TextView
                     android:id="@+id/score_banned_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Mitigation Master"
+                    android:text="Flawless Penguin"
                     android:textAlignment="center"
                     app:layout_constraintEnd_toEndOf="@+id/score_badge_banned"
                     app:layout_constraintStart_toStartOf="@+id/score_badge_banned"
@@ -125,11 +153,26 @@
                     tools:ignore="ContentDescription" />
 
 
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/score_badge_articles_sparkle"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    app:lottie_autoPlay="false"
+                    app:lottie_loop="false"
+                    app:lottie_rawRes="@raw/sparkle"
+                    app:layout_constraintTop_toTopOf="@id/score_badge_articles"
+                    app:layout_constraintStart_toStartOf="@id/score_badge_articles"
+                    app:layout_constraintEnd_toEndOf="@id/score_badge_articles"
+                    app:layout_constraintBottom_toBottomOf="@id/score_badge_articles"
+                    tools:ignore="ContentDescription"/>
+
+
+
                 <TextView
                     android:id="@+id/score_badge_articles_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Responsible Reader"
+                    android:text="Curious\nBiddy"
                     android:textAlignment="center"
                     app:layout_constraintEnd_toEndOf="@+id/score_badge_articles"
                     app:layout_constraintStart_toStartOf="@+id/score_badge_articles"
