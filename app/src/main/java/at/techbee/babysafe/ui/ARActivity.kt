@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -104,12 +105,8 @@ class ARActivity :
             .setFacing(CameraSourceConfig.CAMERA_FACING_BACK)
 
         cameraXSource = CameraXSource(builder.build(), binding.arPreviewView)            //needUpdateGraphicOverlayImageSourceInfo = true
+        startCameraXSource()
 
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
-        } else {
-            cameraXSource?.start()
-        }
 
         model.babyDangersCurrentlyDisplayed.observe(this) {
             if(currentDetectedObjectList != it && it.isNotEmpty()) {
@@ -121,8 +118,20 @@ class ARActivity :
                 it.forEach { unlockedBabyDanger ->
                     model.udpateDangerUnlocked(unlockedBabyDanger)
                 }
+                //cameraXSource?.stop()
             }
         }
+
+        BottomSheetBehavior.from(binding.arBottomSheet).addBottomSheetCallback(object: BottomSheetBehavior.BottomSheetCallback() {
+            override fun onStateChanged(bottomSheet: View, newState: Int) {
+                if(newState == BottomSheetBehavior.STATE_HIDDEN || newState == BottomSheetBehavior.STATE_COLLAPSED)
+                    startCameraXSource()
+                else
+                    cameraXSource?.stop()
+            }
+            override fun onSlide(bottomSheet: View, slideOffset: Float) {  }
+
+        })
     }
 
 
@@ -144,13 +153,8 @@ class ARActivity :
         permissions: Array<String>,
         grantResults: IntArray
     ) {
-        Log.i(TAG, "Permission granted!")
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
-            return
-        } else {
-            cameraXSource?.start()
-        }
+        //doublecheck permission again
+        startCameraXSource()
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
@@ -204,5 +208,13 @@ class ARActivity :
         binding.arGraphicOverlay.clear()
         binding.arGraphicOverlay.postInvalidate()
         Log.w("detectionTask", "Failed to process. Error: \n$e")
+    }
+
+    private fun startCameraXSource() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
+        } else {
+            cameraXSource?.start()
+        }
     }
 }
