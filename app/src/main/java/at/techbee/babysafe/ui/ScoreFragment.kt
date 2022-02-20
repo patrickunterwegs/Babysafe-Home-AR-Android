@@ -5,6 +5,7 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import android.widget.Toast
@@ -147,15 +148,22 @@ class ScoreFragment : Fragment() {
         }
 
         var unicornCount = 0
+        val unicorn = ImageView(context)
+        unicorn.setImageResource(R.drawable.ic_unicorn_skateboard)
+        unicorn.visibility = View.GONE
+        binding?.root?.addView(unicorn)
+        val anim = AnimationUtils.loadAnimation(context, R.anim.unicorn_item_animation)
+        anim.setAnimationListener(object: Animation.AnimationListener {
+            override fun onAnimationStart(p0: Animation?) {  unicorn.visibility = View.VISIBLE  }
+            override fun onAnimationEnd(p0: Animation?) {  unicorn.visibility = View.GONE  }
+            override fun onAnimationRepeat(p0: Animation?) { unicorn.visibility = View.VISIBLE  }
+        })
         binding?.scoreBadgeBannedShadow?.setOnClickListener {
             if(unicornCount < 10)
                 unicornCount++
             else {
-                val unicorn = ImageView(context)
-                unicorn.setImageResource(R.drawable.ic_unicorn_skateboard)
-                binding?.root?.addView(unicorn)
-                val anim = AnimationUtils.loadAnimation(context, R.anim.unicorn_item_animation)
                 unicorn.startAnimation(anim)
+                unicorn.visibility = View.VISIBLE
             }
         }
     }

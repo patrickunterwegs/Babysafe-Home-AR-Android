@@ -3,7 +3,7 @@
     android:duration="3000">
 
     <translate
-        android:fromXDelta="100%"
+        android:fromXDelta="200%"
         android:toXDelta="-200%"
         android:fromYDelta="50%"
         android:toYDelta="10%"
@@ -11,8 +11,8 @@
          />
 
     <scale
-        android:fromXScale="50%"
-        android:fromYScale="50%"
+        android:fromXScale="0%"
+        android:fromYScale="0%"
         android:toXScale="250%"
         android:toYScale="250%"
         android:interpolator="@android:anim/decelerate_interpolator"
