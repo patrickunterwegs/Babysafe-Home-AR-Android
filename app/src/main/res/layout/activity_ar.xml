@@ -44,6 +44,14 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <ImageView
+        android:id="@+id/ar_dog_find"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:layout_anchor="@id/ar_bottom_sheet"
+        app:layout_anchorGravity="end"
+        app:srcCompat="@drawable/ic_dog_find" />
 
     <FrameLayout
         android:id="@+id/ar_bottom_sheet"
