@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -150,8 +151,11 @@ class ScoreFragment : Fragment() {
             if(unicornCount < 10)
                 unicornCount++
             else {
+                val unicorn = ImageView(context)
+                unicorn.setImageResource(R.drawable.ic_unicorn_skateboard)
+                binding?.root?.addView(unicorn)
                 val anim = AnimationUtils.loadAnimation(context, R.anim.unicorn_item_animation)
-                binding?.scoreUnicorn?.startAnimation(anim)
+                unicorn.startAnimation(anim)
             }
         }
     }
