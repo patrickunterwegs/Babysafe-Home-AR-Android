@@ -37,11 +37,11 @@ class ChecklistFragment : Fragment() {
         binding.fragmentChecklistButtonUnlock.setOnClickListener {           // button unlocks all baby dangers
             BabyDanger.values().forEach {
                 model.udpateDangerUnlocked(it)
-                binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
-                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
-                binding.fragmentChecklistTextUnlock.visibility = View.GONE
-                binding.fragmentChecklistToptext.visibility = View.GONE
             }
+            binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
+            binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+            binding.fragmentChecklistTextUnlock.visibility = View.GONE
+            binding.fragmentChecklistToptext.visibility = View.GONE
         }
 
         return binding.root

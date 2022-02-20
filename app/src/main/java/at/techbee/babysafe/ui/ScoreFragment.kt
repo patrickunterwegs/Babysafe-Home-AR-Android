@@ -5,6 +5,7 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import at.techbee.babysafe.BabyDanger
@@ -58,6 +59,8 @@ class ScoreFragment : Fragment() {
         if(model.getProgress() != 0)
             binding?.rewardBabysafeFireworks?.playAnimation()
 
+        setUpCheatModes()
+
         return binding!!.root
     }
 
@@ -80,11 +83,17 @@ class ScoreFragment : Fragment() {
         if(model.articleListUnlocked.size == model.articleList.size && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
 
-        if(model.babyDangersUnlocked.isNullOrEmpty())
-            binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_koala_shocked)
-        else
-            binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_bunny_present)
+        when {
+            model.babyDangersUnlocked.isNullOrEmpty() -> {
+                binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_koala_shocked)
+                // TODO
+            }
+            else ->  {
+                binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_bunny_present)
+                //TODO
+            }
 
+        }
     }
 
 
@@ -96,5 +105,43 @@ class ScoreFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    private fun setUpCheatModes() {
+
+        // unlock all Dangers on clicking 10 times on the unlock badge shadow
+        var cheatUnlockAllCount = 0
+        binding?.scoreBadgeUnlockedShadow?.setOnClickListener {
+            if(cheatUnlockAllCount < 10)
+                cheatUnlockAllCount++
+            else {
+                BabyDanger.values().forEach {
+                    model.udpateDangerUnlocked(it)
+                }
+                Toast.makeText(context, "Cheater!", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        // unlock all Articles on clicking 10 times on the unlock badge shadow
+        var cheatUnlockAllArticlesCount = 0
+        binding?.scoreBadgeArticlesShadow?.setOnClickListener {
+            if(cheatUnlockAllArticlesCount < 10)
+                cheatUnlockAllArticlesCount++
+            else {
+                model.unlockAllArticles()
+                Toast.makeText(context, "Cheater!", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        // unlock all Dangers on clicking 10 times on the unlock badge shadow
+        var cheatResetAllCount = 0
+        binding?.rewardBabysafeBottomImage?.setOnClickListener {
+            if(cheatResetAllCount < 10)
+                cheatResetAllCount++
+            else {
+                model.resetAll()
+                Toast.makeText(context, "You can start over now :-)", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 }

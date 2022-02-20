@@ -133,7 +133,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * Makes a new article visible if the time has come
      * @return true if a new article was unlocked, else false
      */
-    fun unlockArticleIfApplicable(): WPPost? {
+    fun unlockArticleIfApplicable(): Boolean {
         if (prefs.getLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L) < System.currentTimeMillis() && articleListUnlocked.size < articleList.size) {
             articlesUnlocked++
             prefs.edit().putInt(PREFS_MODEL_ARTICLES_UNLOCKED, articlesUnlocked).apply()
@@ -147,9 +147,9 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
             }
             prefs.edit().putLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, nextUnlockTime).apply()
             updateUnlockedArticleList()
-            return articleListUnlocked.first()
+            return true
         }
-        return null
+        return false
     }
 
     private fun updateUnlockedArticleList() {
@@ -160,5 +160,24 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     fun getNextArticleToUnlock(): WPPost? {
         val remainingArticles = articleList.minus(articleListUnlocked)
         return remainingArticles.lastOrNull()
+    }
+
+    fun resetAll() {
+        prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED).apply()
+        prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_BANNED).apply()
+        loadDangersFromPrefs()
+
+        prefs.edit().remove(PREFS_MODEL_ARTICLE_UNLOCK_TIME).apply()
+        prefs.edit().remove(PREFS_MODEL_ARTICLES_UNLOCKED).apply()
+        articlesUnlocked = 0
+        articleListUnlocked.clear()
+        loadBlogPosts()
+        unlockArticleIfApplicable()
+    }
+
+    fun unlockAllArticles() {
+        articlesUnlocked = articleList.size
+        prefs.edit().putInt(PREFS_MODEL_ARTICLES_UNLOCKED, articlesUnlocked).apply()
+        updateUnlockedArticleList()
     }
 }
