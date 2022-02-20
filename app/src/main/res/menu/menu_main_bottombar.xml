@@ -4,13 +4,23 @@
     tools:context="at.techbee.babysafe.ui.MainActivity">
     <item
         android:id="@+id/menu_main_bottombar_about"
-        android:icon="@drawable/ic_info"
         app:showAsAction="never"
         android:title="@string/menu_main_bottombar_about" />
     <item
         android:id="@+id/menu_main_bottombar_settings"
-        android:icon="@drawable/ic_settings"
         android:orderInCategory="100"
         app:showAsAction="never"
         android:title="@string/menu_main_bottombar_settings" />
+
+    <item
+        android:id="@+id/menu_main_bottombar_disclaimer"
+        android:orderInCategory="100"
+        app:showAsAction="never"
+        android:title="@string/menu_main_bottombar_disclaimer" />
+
+    <item
+        android:id="@+id/menu_main_bottombar_support"
+        android:orderInCategory="100"
+        app:showAsAction="never"
+        android:title="@string/menu_main_bottombar_support" />
 </menu>
