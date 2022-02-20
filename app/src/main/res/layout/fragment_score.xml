@@ -26,7 +26,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <com.airbnb.lottie.LottieAnimationView
+                <ImageView
                     android:id="@+id/score_badge_unlocked_shadow"
                     android:layout_width="80dp"
                     android:layout_height="60dp"
@@ -35,14 +35,11 @@
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:lottie_autoPlay="false"
-                    app:lottie_progress="1"
-                    app:lottie_loop="false"
-                    app:lottie_rawRes="@raw/badge1"
-                    app:lottie_colorFilter="?attr/colorPrimary"
+                    app:tint="?attr/colorPrimary"
+                    app:srcCompat="@drawable/ic_shark_badge"
                     tools:ignore="ContentDescription" />
 
-                <com.airbnb.lottie.LottieAnimationView
+                <ImageView
                     android:id="@+id/score_badge_unlocked"
                     android:layout_width="80dp"
                     android:layout_height="60dp"
@@ -51,22 +48,20 @@
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:lottie_autoPlay="true"
-                    app:lottie_loop="false"
-                    app:lottie_rawRes="@raw/badge1"
+                    app:srcCompat="@drawable/ic_shark_badge"
                     tools:ignore="ContentDescription" />
 
                 <TextView
                     android:id="@+id/score_unlocked_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Detection Detective"
+                    android:text="Detection Shark"
                     android:textAlignment="center"
                     app:layout_constraintEnd_toEndOf="@+id/score_badge_unlocked"
                     app:layout_constraintStart_toStartOf="@+id/score_badge_unlocked"
                     app:layout_constraintTop_toBottomOf="@+id/score_badge_unlocked" />
 
-                <com.airbnb.lottie.LottieAnimationView
+                <ImageView
                     android:id="@+id/score_badge_banned_shadow"
                     android:layout_width="80dp"
                     android:layout_height="60dp"
@@ -75,14 +70,12 @@
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toEndOf="@+id/score_badge_unlocked"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:lottie_autoPlay="false"
-                    app:lottie_progress="1"
-                    app:lottie_loop="false"
-                    app:lottie_rawRes="@raw/badge2"
-                    app:lottie_colorFilter="?attr/colorPrimary"
+                    app:tint="?attr/colorPrimary"
+                    app:srcCompat="@drawable/ic_penguin_badge"
                     tools:ignore="ContentDescription" />
 
-                <com.airbnb.lottie.LottieAnimationView
+
+                <ImageView
                     android:id="@+id/score_badge_banned"
                     android:layout_width="80dp"
                     android:layout_height="60dp"
@@ -91,10 +84,9 @@
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toEndOf="@+id/score_badge_unlocked"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:lottie_autoPlay="true"
-                    app:lottie_loop="false"
-                    app:lottie_rawRes="@raw/badge2"
+                    app:srcCompat="@drawable/ic_penguin_badge"
                     tools:ignore="ContentDescription" />
+
 
                 <TextView
                     android:id="@+id/score_banned_text"
@@ -106,7 +98,7 @@
                     app:layout_constraintStart_toStartOf="@+id/score_badge_banned"
                     app:layout_constraintTop_toBottomOf="@+id/score_badge_banned" />
 
-                <com.airbnb.lottie.LottieAnimationView
+                <ImageView
                     android:id="@+id/score_badge_articles_shadow"
                     android:layout_width="80dp"
                     android:layout_height="60dp"
@@ -115,14 +107,12 @@
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toEndOf="@+id/score_badge_banned"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:lottie_autoPlay="false"
-                    app:lottie_progress="1"
-                    app:lottie_loop="false"
-                    app:lottie_rawRes="@raw/badge1"
-                    app:lottie_colorFilter="?attr/colorPrimary"
+                    app:tint="?attr/colorPrimary"
+                    app:srcCompat="@drawable/ic_biddy_badge"
                     tools:ignore="ContentDescription" />
 
-                <com.airbnb.lottie.LottieAnimationView
+
+                <ImageView
                     android:id="@+id/score_badge_articles"
                     android:layout_width="80dp"
                     android:layout_height="60dp"
@@ -131,10 +121,9 @@
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintStart_toEndOf="@+id/score_badge_banned"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:lottie_autoPlay="true"
-                    app:lottie_loop="false"
-                    app:lottie_rawRes="@raw/badge1"
+                    app:srcCompat="@drawable/ic_biddy_badge"
                     tools:ignore="ContentDescription" />
+
 
                 <TextView
                     android:id="@+id/score_badge_articles_text"
