@@ -89,7 +89,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * This method first checks if blog posts are present. If not, it loads them from the cache.
      * Additionally the blog posts are refreshed from the server and the cache is updated.
      */
-    fun loadBlogPosts() {
+    private fun loadBlogPosts() {
         isRefreshingArticles.postValue(true)
 
         if (articleCache?.isNotEmpty() == true && articleList.isNullOrEmpty()) {

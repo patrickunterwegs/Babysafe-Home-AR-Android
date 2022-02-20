@@ -5,6 +5,7 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AnimationUtils
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -133,7 +134,7 @@ class ScoreFragment : Fragment() {
             }
         }
 
-        // unlock all Dangers on clicking 10 times on the unlock badge shadow
+        // Reset dangers and articles
         var cheatResetAllCount = 0
         binding?.rewardBabysafeBottomImage?.setOnClickListener {
             if(cheatResetAllCount < 10)
@@ -141,6 +142,16 @@ class ScoreFragment : Fragment() {
             else {
                 model.resetAll()
                 Toast.makeText(context, "You can start over now :-)", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        var unicornCount = 0
+        binding?.scoreBadgeBannedShadow?.setOnClickListener {
+            if(unicornCount < 10)
+                unicornCount++
+            else {
+                val anim = AnimationUtils.loadAnimation(context, R.anim.unicorn_item_animation)
+                binding?.scoreUnicorn?.startAnimation(anim)
             }
         }
     }
