@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
 import at.techbee.babysafe.BabyDanger
+import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.FragmentChecklistBinding
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -40,8 +41,8 @@ class ChecklistFragment : Fragment() {
             }
             binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
             binding.fragmentChecklistButtonUnlock.visibility = View.GONE
-            binding.fragmentChecklistTextUnlock.visibility = View.GONE
-            binding.fragmentChecklistToptext.visibility = View.GONE
+            binding.fragmentChecklistToptext.setText(R.string.checklist_all_unlocked)
+
         }
 
         return binding.root
@@ -53,12 +54,20 @@ class ChecklistFragment : Fragment() {
         binding.fragmentChecklistRecycler.adapter?.notifyDataSetChanged()
 
         // show UNLOCK button only if threshold is passed in if not all dangers are unlocked  // TODO: Define Threshold!
-        if( (model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() in 0.1F .. 0.99F)) {
-            binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
-            binding.fragmentChecklistTextUnlock.visibility = View.VISIBLE
+        when {
+            model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() in 0.1F .. 0.99F -> {
+                binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
+                binding.fragmentChecklistToptext.setText(R.string.checklist_unlock_info)
+            }
+            model.babyDangersUnlocked.size == BabyDanger.values().size -> {
+                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+                binding.fragmentChecklistToptext.setText(R.string.checklist_all_unlocked)
+            }
+            else -> {
+                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+                binding.fragmentChecklistToptext.setText(R.string.checklist_header)
+            }
         }
-        if(model.babyDangersUnlocked.size == BabyDanger.values().size)
-            binding.fragmentChecklistToptext.visibility = View.GONE
     }
 
 
