@@ -1,18 +1,24 @@
 package at.techbee.babysafe.ui
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.text.Html
+import android.util.Log
+import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
 import at.techbee.babysafe.model.BabysafeModel
-import com.google.android.material.card.MaterialCardView
 import com.squareup.picasso.Picasso
+import java.lang.NullPointerException
+import java.util.regex.Matcher
 
 
 class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
@@ -59,14 +65,14 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
             holder.featureImage.visibility = View.VISIBLE
         }
 
-        holder.card.setOnClickListener {
-            if(holder.content.maxLines <=3) {
-                holder.content.maxLines = 1000
-                holder.card.isChecked = true
-            } else
-                holder.content.maxLines = 3
-
-        }
+        val link = curBlogPost.content?.let { extractFirstLink(it) }
+        if(link!= null) {
+            holder.link.visibility = View.VISIBLE
+            holder.link.setOnClickListener {
+                context.startActivity(Intent(Intent.ACTION_VIEW, link))
+            }
+        } else
+            holder.link.visibility = View.GONE
 
         //scrolling is much smoother when isRecyclable is set to false
         holder.setIsRecyclable(true)
@@ -77,6 +83,24 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
         var featureImage: ImageView = itemView.findViewById(R.id.news_item_feature_image)
         var title: TextView = itemView.findViewById(R.id.news_item_title)
         var content: TextView = itemView.findViewById(R.id.news_item_content)
-        var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
+        var link: Button = itemView.findViewById(R.id.news_item_link)
+
+        //var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
+    }
+
+    private fun extractFirstLink(text: String): Uri? {
+        val m: Matcher = Patterns.WEB_URL.matcher(text)
+        while (m.find()) {
+            val linkText = m.group()
+            try {
+                val linkUri = Uri.parse(linkText)
+                Log.d("extractFirstLink", "URL extracted: ${m.group()}")
+                if(linkUri?.scheme?.startsWith("http") == true)
+                    return linkUri
+            } catch (e: NullPointerException) {
+                Log.d("extractFirstLink", "Uri parsing failed, trying to find another one.")
+            }
+        }
+        return null
     }
 }
