@@ -8,15 +8,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
-import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.R
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.lang.NullPointerException
 
 
@@ -57,12 +56,15 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         holder.title.text = context.getString(curBabyDanger.title ?: return)
         holder.description.text = context.getString(curBabyDanger.description ?: return, model.babyName)
 
+        /*
         if(curBabyDanger.image == null)
             holder.image.visibility = View.GONE
         else {
             holder.image.setImageDrawable(ContextCompat.getDrawable(context, curBabyDanger.image))
             holder.image.visibility = View.VISIBLE
         }
+
+         */
 
         val babyDangerUri = try {
             Uri.parse(curBabyDanger.link?.let { context.getString(it) })
@@ -83,18 +85,24 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.shoplinkButton.visibility = View.GONE
         }
 
-        holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger)
-        holder.checkbox.setOnCheckedChangeListener { _, isChecked ->
-            model.udpateDangerBanned(curBabyDanger, isChecked)
-        }
         holder.checkbox.setButtonDrawable(R.drawable.checkbox_fire)
+        holder.checkbox.isClickable = false
+        holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger)
+        holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
+        holder.card.setOnClickListener {
+            holder.card.isChecked = !holder.card.isChecked
+            holder.checkbox.isChecked = holder.card.isChecked
+            if(model.babyDangersBanned.isEmpty())
+                showFirstDangerBannedDialog()
+            model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
+        }
 
         holder.setIsRecyclable(false)
     }
 
     class ChecklistItemHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
-        var image: ImageView = itemView.findViewById(R.id.checklist_item_image)
+        //var image: ImageView = itemView.findViewById(R.id.checklist_item_image)
         var title: TextView = itemView.findViewById(R.id.checklist_item_title)
         var description: TextView = itemView.findViewById(R.id.checklist_item_description)
         var checkbox: CheckBox = itemView.findViewById(R.id.checklist_item_checkbox)
@@ -103,5 +111,15 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         var shoplinkButton: TextView = itemView.findViewById(R.id.checklist_item_shoplink_button)
 
         var card: MaterialCardView = itemView.findViewById(R.id.checklist_item_card)
+    }
+
+    private fun showFirstDangerBannedDialog() {
+
+        MaterialAlertDialogBuilder(context)
+            .setTitle("First danger banned!")
+            .setMessage("Continue like that and buy lots of stuff from Amazon!!!")
+            .setPositiveButton(R.string.close) { _, _ ->
+            }
+            .show()
     }
 }
