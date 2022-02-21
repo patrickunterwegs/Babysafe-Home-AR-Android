@@ -27,9 +27,10 @@
     <string name="checklist_header">Unlock further baby security checks by finding potential security risk for your baby in your place!</string>
     <string name="checklist_unlock_info">You have unlocked 70 % of all objects that you can find with this app. You can now unlock the remaining 30 % without finding them in your house.</string>
     <string name="checklist_all_unlocked">Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!</string>
-
     <string name="checklist_item_shop">Shop</string>
     <string name="checklist_unlock_button">Unlock</string>
+    <string name="checklist_dialog_first_banned_title">First danger banned!</string>
+    <string name="checklist_dialog_first_banned_message">Super! You have banned the first baby danger for %1$s from your home! Continue like this, unlock and ban all dangers you can find in your home!\nBy the way, some dangers can be banned with specific tools! Some of the dangers have a shop-link that bring you directly to a tool to ban the danger!</string>
 
 
     <string name="menu_main_bottombar_about">About</string>

@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.R
+import at.techbee.babysafe.databinding.DialogFirstBannedBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
@@ -23,6 +24,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
     RecyclerView.Adapter<ChecklistItemAdapter.ChecklistItemHolder>() {
 
     //private var markwon: Markwon? = null
+    var parentViewGroup: ViewGroup? = null
 
     companion object {
         const val ADAPTER_MODE_SHOW_UNLOCKED = 0
@@ -32,6 +34,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChecklistItemHolder {
 
+        parentViewGroup = parent
         val itemHolder = LayoutInflater.from(parent.context)
             .inflate(R.layout.card_checklist_item, parent, false)
 
@@ -115,10 +118,12 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
     private fun showFirstDangerBannedDialog() {
 
+        val dialogBinding = DialogFirstBannedBinding.inflate(LayoutInflater.from(parentViewGroup?.context), parentViewGroup, false)
+        dialogBinding.dialogFirstBannedText.text =  context.getString(R.string.checklist_dialog_first_banned_message, model.babyName)
+
         MaterialAlertDialogBuilder(context)
-            .setTitle("First danger banned!")
-            .setMessage("Continue like that and buy lots of stuff from Amazon!!!")
-            .setIcon(R.drawable.ic_shiba_heart)
+            .setTitle(R.string.checklist_dialog_first_banned_title)
+            .setView(dialogBinding.root)
             .setPositiveButton(R.string.close) { _, _ ->
             }
             .show()
