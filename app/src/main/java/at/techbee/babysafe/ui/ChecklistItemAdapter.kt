@@ -118,6 +118,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         MaterialAlertDialogBuilder(context)
             .setTitle("First danger banned!")
             .setMessage("Continue like that and buy lots of stuff from Amazon!!!")
+            .setIcon(R.drawable.ic_shiba_heart)
             .setPositiveButton(R.string.close) { _, _ ->
             }
             .show()
