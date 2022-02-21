@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,6 +17,7 @@ import at.techbee.babysafe.R
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
+import java.lang.NullPointerException
 
 
 class ChecklistItemAdapter(var context: Context, private var model: BabysafeModel, private val adapterMode: Int) :
@@ -83,29 +83,10 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.shoplinkButton.visibility = View.GONE
         }
 
-        /*
         holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger)
         holder.checkbox.setOnCheckedChangeListener { _, isChecked ->
             model.udpateDangerBanned(curBabyDanger, isChecked)
         }
-
-         */
-
-        holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
-        if(holder.card.isChecked)
-            holder.shiba.visibility = View.VISIBLE
-        else
-            holder.shiba.visibility = View.INVISIBLE
-
-        holder.card.setOnClickListener {
-            holder.card.isChecked = !holder.card.isChecked
-            model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
-            if(holder.card.isChecked)
-                holder.shiba.visibility = View.VISIBLE
-            else
-                holder.shiba.visibility = View.INVISIBLE
-        }
-
 
         holder.setIsRecyclable(false)
     }
@@ -115,8 +96,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         var image: ImageView = itemView.findViewById(R.id.checklist_item_image)
         var title: TextView = itemView.findViewById(R.id.checklist_item_title)
         var description: TextView = itemView.findViewById(R.id.checklist_item_description)
-        //var checkbox: CheckBox = itemView.findViewById(R.id.checklist_item_checkbox)
-        var shiba: ImageView = itemView.findViewById(R.id.checklist_item_shiba)
+        var checkbox: CheckBox = itemView.findViewById(R.id.checklist_item_checkbox)
         var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
         //var shoplinkText: TextView = itemView.findViewById(R.id.checklist_item_shoplink_text)
         var shoplinkButton: TextView = itemView.findViewById(R.id.checklist_item_shoplink_button)

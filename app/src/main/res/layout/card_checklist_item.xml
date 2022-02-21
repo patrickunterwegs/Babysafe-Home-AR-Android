@@ -12,11 +12,7 @@
         android:layout_marginTop="8dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:clickable="true"
-        android:focusable="true"
-        android:checkable="true"
-        app:checkedIcon="@null">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -41,17 +37,16 @@
                 android:id="@+id/checklist_item_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="-8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginEnd="8dp"
                 tools:text="Sharp edges of tables and furnitures"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toStartOf="@+id/checklist_item_shoplink_button"
-                app:layout_constraintStart_toEndOf="@+id/checklist_item_shiba_shadow"
+                app:layout_constraintStart_toEndOf="@+id/checklist_item_checkbox"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!--
             <CheckBox
                 android:id="@+id/checklist_item_checkbox"
                 android:layout_width="wrap_content"
@@ -59,30 +54,7 @@
                 android:layout_marginStart="8dp"
                 app:layout_constraintBottom_toBottomOf="@+id/checklist_item_title"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/checklist_item_title"
-                android:visibility="invisible"/>
-                -->
-
-            <ImageView
-                android:id="@+id/checklist_item_shiba_shadow"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_marginStart="8dp"
-                android:visibility="visible"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/checklist_item_title"
-                app:srcCompat="@drawable/ic_shiba_heart"
-                app:tint="?attr/colorPrimary" />
-
-            <ImageView
-                android:id="@+id/checklist_item_shiba"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_marginStart="8dp"
-                android:visibility="invisible"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/checklist_item_title"
-                app:srcCompat="@drawable/ic_shiba_heart" />
+                app:layout_constraintTop_toTopOf="@+id/checklist_item_title" />
 
             <TextView
                 android:id="@+id/checklist_item_description"
