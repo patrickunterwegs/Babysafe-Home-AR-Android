@@ -75,7 +75,7 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
             holder.link.visibility = View.GONE
 
         //scrolling is much smoother when isRecyclable is set to false
-        holder.setIsRecyclable(true)
+        holder.setIsRecyclable(false)
     }
 
     class WPPostItemHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
