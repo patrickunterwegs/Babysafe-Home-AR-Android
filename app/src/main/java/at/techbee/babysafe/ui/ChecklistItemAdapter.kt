@@ -87,6 +87,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         holder.checkbox.setOnCheckedChangeListener { _, isChecked ->
             model.udpateDangerBanned(curBabyDanger, isChecked)
         }
+        holder.checkbox.setButtonDrawable(R.drawable.checkbox_fire)
 
         holder.setIsRecyclable(false)
     }
