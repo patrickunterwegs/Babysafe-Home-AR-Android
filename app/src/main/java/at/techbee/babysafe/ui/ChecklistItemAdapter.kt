@@ -124,8 +124,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         MaterialAlertDialogBuilder(context)
             .setTitle(R.string.checklist_dialog_first_banned_title)
             .setView(dialogBinding.root)
-            .setPositiveButton(R.string.close) { _, _ ->
-            }
+            .setPositiveButton(R.string.close) { _, _ -> return@setPositiveButton  }
             .show()
     }
 }
