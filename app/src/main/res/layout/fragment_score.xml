@@ -49,7 +49,9 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_shark_badge"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    android:visibility="invisible"
+                    tools:visibility="visible"/>
 
                 <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/score_badge_unlocked_sparkle"
@@ -99,7 +101,9 @@
                     app:layout_constraintStart_toEndOf="@+id/score_badge_unlocked"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_penguin_badge"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    android:visibility="invisible"
+                    tools:visibility="visible"/>
 
                 <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/score_badge_banned_sparkle"
@@ -150,7 +154,9 @@
                     app:layout_constraintStart_toEndOf="@+id/score_badge_banned"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_biddy_badge"
-                    tools:ignore="ContentDescription" />
+                    android:visibility="invisible"
+                    tools:ignore="ContentDescription"
+                    tools:visibility="visible"/>
 
 
                 <com.airbnb.lottie.LottieAnimationView
