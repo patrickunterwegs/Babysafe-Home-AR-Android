@@ -21,6 +21,7 @@
     <string name="intro_header">Welcome to Babysafe\nYour little helper to make your home a safer place for your baby!</string>
     <string name="intro_howto_header">How it works</string>
     <string name="intro_howto_text">Open the AR view below and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock the super secure award :-)</string>
+    <string name="intro_tell_us_baby_name">Please tell us the name of your little toddler</string>
     <string name="intro_default_baby_name">Little sunshine</string>
 
     <string name="checklist_header">Unlock further baby security checks by finding potential security risk for your baby in your place!</string>

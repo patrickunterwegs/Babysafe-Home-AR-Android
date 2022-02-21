@@ -46,13 +46,28 @@
                     android:id="@+id/intro_baby_anmiation"
                     android:layout_width="0dp"
                     android:layout_height="200dp"
-                    android:layout_marginTop="-16dp"
+                    android:layout_marginTop="-24dp"
                     android:importantForAccessibility="no"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/intro_top_info"
                     app:srcCompat="@drawable/ic_penguin_sleeping"
                     tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/intro_name_helptext"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-24dp"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginEnd="32dp"
+                    android:text="@string/intro_tell_us_baby_name"
+                    android:textAlignment="center"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/intro_baby_anmiation"
+                    android:labelFor="@id/intro_name_edittext"/>
 
 
                 <EditText
@@ -70,7 +85,7 @@
                     android:visibility="visible"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/intro_baby_anmiation"
+                    app:layout_constraintTop_toBottomOf="@+id/intro_name_helptext"
                     android:autofillHints="name"
                     tools:text="Little sunshine"
                     tools:visibility="visible"
