@@ -111,6 +111,7 @@ class MainActivity : AppCompatActivity() {
         binding.mainBottomBar.setOnMenuItemClickListener { menuItem ->
             when(menuItem.itemId) {
                 R.id.menu_main_bottombar_about -> openAboutDialog()
+                R.id.menu_main_bottombar_disclaimer -> openDisclaimerDialog()
             }
             true
         }
@@ -182,6 +183,18 @@ class MainActivity : AppCompatActivity() {
 
         MaterialAlertDialogBuilder(this)
             .setView(aboutBinding.root)
+            .setPositiveButton(R.string.close) { _, _ ->
+            }
+            .show()
+        return true
+    }
+
+
+    private fun openDisclaimerDialog(): Boolean {
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dialog_disclaimer_title)
+            .setView(R.layout.dialog_disclaimer)
             .setPositiveButton(R.string.close) { _, _ ->
             }
             .show()

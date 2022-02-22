@@ -32,6 +32,9 @@
     <string name="checklist_dialog_first_banned_title">First danger banned!</string>
     <string name="checklist_dialog_first_banned_message">Super! You have banned the first baby danger for %1$s from your home! Continue like this, unlock and ban all dangers you can find in your home!\nBy the way, some dangers can be banned with specific tools! Some of the dangers have a shop-link that bring you directly to a tool to ban the danger!</string>
 
+    <string name="dialog_disclaimer_title">Disclaimer</string>
+    <string name="dialog_disclaimer_message">Whatever happens, it\'s your fault!!! ;-) TBD</string>
+
 
     <string name="menu_main_bottombar_about">About</string>
     <string name="menu_main_bottombar_settings">Settings</string>
