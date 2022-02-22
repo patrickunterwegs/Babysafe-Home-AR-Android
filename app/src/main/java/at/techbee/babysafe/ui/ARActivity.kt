@@ -41,7 +41,7 @@ class ARActivity :
     private var currentDetectedObjectList = listOf<BabyDanger>()
 
 
-    var settings: SharedPreferences? = null
+    private var settings: SharedPreferences? = null
     private var ignoreBanned = false
 
     private val localModel: LocalModel = LocalModel.Builder().setAssetFilePath("custom_models/object_labeler.tflite").build()
@@ -103,7 +103,7 @@ class ARActivity :
             .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
             .enableClassification()
             //.enableMultipleObjects()
-            .setClassificationConfidenceThreshold(0.9f)
+            .setClassificationConfidenceThreshold(0.8f)
             .setMaxPerObjectLabelCount(3)
             .build()
 
