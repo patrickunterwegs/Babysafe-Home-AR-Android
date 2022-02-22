@@ -53,6 +53,8 @@
     <color name="md_theme_dark_primaryInverse">#BB005A</color>
     <color name="seed">#FF0080</color>
     <color name="error">#BA1B1B</color>
+    <color name="dangerBanned">#61B500</color>
+
 
 
     <!-- Yellow Theme colors -->

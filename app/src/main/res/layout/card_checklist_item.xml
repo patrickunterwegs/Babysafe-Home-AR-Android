@@ -16,7 +16,11 @@
         android:clickable="true"
         android:focusable="true"
         android:checkable="true"
-        app:checkedIcon="@null">
+        app:checkedIconGravity="TOP_START"
+        app:checkedIconTint="@color/dangerBanned"
+        app:checkedIcon="@drawable/ic_thumb_up"
+        app:checkedIconSize="20dp"
+        app:checkedIconMargin="20dp">
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -43,24 +47,25 @@
                 android:id="@+id/checklist_item_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="-8dp"
+                android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginEnd="8dp"
-                tools:text="Sharp edges of tables and furnitures"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toStartOf="@+id/checklist_item_shoplink_button"
                 app:layout_constraintStart_toEndOf="@+id/checklist_item_checkbox"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Sharp edges of tables and furnitures" />
 
-            <CheckBox
+            <ImageView
                 android:id="@+id/checklist_item_checkbox"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:layout_marginStart="8dp"
-                app:layout_constraintBottom_toBottomOf="@+id/checklist_item_title"
+                android:layout_marginTop="8dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/checklist_item_title" />
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/ic_fire" />
 
             <TextView
                 android:id="@+id/checklist_item_description"

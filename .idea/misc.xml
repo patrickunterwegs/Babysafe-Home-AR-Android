@@ -3,6 +3,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/checkbox_fire.xml" value="0.435" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/checkbox_shiba.xml" value="0.537" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_ar.xml" value="0.4415" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_baby1.xml" value="0.4415" />
@@ -18,6 +19,7 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_close.xml" value="0.544" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_color.xml" value="0.5435" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_edit.xml" value="0.5435" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_fire_checkbox_checked.xml" value="0.435" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_flash_alert_outline.xml" value="0.544" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_flower_outline.xml" value="0.544" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_image.xml" value="0.544" />
