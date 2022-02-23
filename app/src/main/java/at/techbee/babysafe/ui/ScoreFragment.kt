@@ -83,7 +83,7 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
         if(model.babyDangersBanned.size == BabyDanger.values().size)
             binding?.scoreBadgeBannedSparkle?.playAnimation()
-        if(model.articleListUnlocked.size == model.articleList.size && model.articleList.isNotEmpty())
+        if(model.articleListUnlocked.size >= 10 && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
 
         when {
