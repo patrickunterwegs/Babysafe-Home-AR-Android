@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.preference.PreferenceManager
+import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.FragmentIntroBinding
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -45,6 +46,12 @@ class IntroFragment : Fragment() {
             }
             override fun afterTextChanged(p0: Editable?) {  }
         })
+        binding.introNameEdittext.setOnFocusChangeListener { view, b ->
+            if(model.babyName.isBlank()) {
+                model.babyName = getString(R.string.intro_default_baby_name)
+                binding.introNameEdittext.setText(R.string.intro_default_baby_name)
+            }
+        }
 
         binding.introNameEdittext.setText(model.babyName)
 
@@ -62,7 +69,12 @@ class IntroFragment : Fragment() {
          */
 
         return binding.root
+    }
 
+    override fun onPause() {
+        super.onPause()
+        if(model.babyName.isBlank())
+            model.babyName = getString(R.string.intro_default_baby_name)
     }
 
     override fun onDestroyView() {
