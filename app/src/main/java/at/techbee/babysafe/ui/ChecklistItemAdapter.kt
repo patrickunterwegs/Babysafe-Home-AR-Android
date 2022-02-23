@@ -7,7 +7,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.CheckBox
+import android.view.animation.AnimationUtils
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.BabyDanger
@@ -24,7 +25,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
     RecyclerView.Adapter<ChecklistItemAdapter.ChecklistItemHolder>() {
 
     //private var markwon: Markwon? = null
-    var parentViewGroup: ViewGroup? = null
+    private var parentViewGroup: ViewGroup? = null
 
     companion object {
         const val ADAPTER_MODE_SHOW_UNLOCKED = 0
@@ -88,13 +89,26 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.shoplinkButton.visibility = View.GONE
         }
 
-        holder.checkbox.setButtonDrawable(R.drawable.checkbox_fire)
-        holder.checkbox.isClickable = false
-        holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger)
+        //holder.checkbox.setButtonDrawable(R.drawable.checkbox_fire)
+        //holder.checkbox.isClickable = false
+        //holder.checkbox.isChecked = model.babyDangersBanned.contains(curBabyDanger)
         holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
+        if(holder.card.isChecked)
+            holder.thumbsup.visibility = View.VISIBLE
+        else
+            holder.thumbsup.visibility = View.GONE
+
         holder.card.setOnClickListener {
             holder.card.isChecked = !holder.card.isChecked
-            holder.checkbox.isChecked = holder.card.isChecked
+            if(holder.card.isChecked) {
+                holder.thumbsup.visibility = View.VISIBLE
+                val anim = AnimationUtils.loadAnimation(context, R.anim.thumbsup_checked_animation)
+                holder.thumbsup.startAnimation(anim)
+            }
+            else
+                holder.thumbsup.visibility = View.GONE
+
+            //holder.checkbox.isChecked = holder.card.isChecked
             if(model.babyDangersBanned.isEmpty())
                 showFirstDangerBannedDialog()
             model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
@@ -108,7 +122,8 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         //var image: ImageView = itemView.findViewById(R.id.checklist_item_image)
         var title: TextView = itemView.findViewById(R.id.checklist_item_title)
         var description: TextView = itemView.findViewById(R.id.checklist_item_description)
-        var checkbox: CheckBox = itemView.findViewById(R.id.checklist_item_checkbox)
+        //var checkbox: ImageView = itemView.findViewById(R.id.checklist_item_checkbox)
+        var thumbsup: ImageView = itemView.findViewById(R.id.checklist_item_checkbox_checked)
         var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
         //var shoplinkText: TextView = itemView.findViewById(R.id.checklist_item_shoplink_text)
         var shoplinkButton: TextView = itemView.findViewById(R.id.checklist_item_shoplink_button)
