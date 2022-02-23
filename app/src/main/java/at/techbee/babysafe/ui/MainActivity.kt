@@ -113,6 +113,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.menu_main_bottombar_about -> openAboutDialog()
                 R.id.menu_main_bottombar_disclaimer -> openDisclaimerDialog()
                 R.id.menu_main_bottombar_support -> this.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://babysafe.techbee.at/support")))
+                R.id.menu_main_bottombar_recommend -> startRecommendIntent()
             }
             true
         }
@@ -200,5 +201,19 @@ class MainActivity : AppCompatActivity() {
             }
             .show()
         return true
+    }
+
+    private fun startRecommendIntent() {
+        val shareIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            type = "text/plain"
+            val subject = "Check out Babysafe!"
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            var shareText = "Look what great app I have found: Babysafe!" + System.lineSeparator()
+            shareText+= "It hepls you to make your home a safer place for your Baby." + System.lineSeparator()
+            shareText+= "Check it out here: <Link>"
+            putExtra(Intent.EXTRA_TEXT, shareText)
+        }
+        startActivity(shareIntent)
     }
 }

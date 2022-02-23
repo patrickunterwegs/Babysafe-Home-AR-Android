@@ -40,6 +40,7 @@
     <string name="menu_main_bottombar_settings">Einstellungen</string>
     <string name="menu_main_bottombar_support">Hilfe</string>
     <string name="menu_main_bottombar_disclaimer">Haftungsausschluss</string>
+    <string name="menu_main_bottombar_recommend">App weiterempfehlen</string>
 
     <string name="articles_notification_channel_name">Artikel Notification Channel</string>
     <string name="articles_notification_channel_description">Artikel Notification Channel für regelmäßige Updates zu Artikel.</string>
