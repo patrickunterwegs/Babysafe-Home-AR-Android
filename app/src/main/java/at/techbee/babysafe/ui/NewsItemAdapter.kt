@@ -16,6 +16,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
 import at.techbee.babysafe.model.BabysafeModel
+import at.techbee.babysafe.wordpress.WPPost
 import com.squareup.picasso.Picasso
 import java.lang.NullPointerException
 import java.util.regex.Matcher
@@ -74,6 +75,10 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
         } else
             holder.link.visibility = View.GONE
 
+        holder.share.setOnClickListener {
+            startShareIntent(curBlogPost)
+        }
+
         //scrolling is much smoother when isRecyclable is set to false
         holder.setIsRecyclable(false)
     }
@@ -84,6 +89,7 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
         var title: TextView = itemView.findViewById(R.id.news_item_title)
         var content: TextView = itemView.findViewById(R.id.news_item_content)
         var link: Button = itemView.findViewById(R.id.news_item_link)
+        var share: Button = itemView.findViewById(R.id.news_item_share)
 
         //var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
     }
@@ -102,5 +108,25 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
             }
         }
         return null
+    }
+
+    private fun startShareIntent(post: WPPost) {
+
+        val shareIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            type = "text/plain"
+            val subject = "TO BE DONE... Babysafe: ${post.title}"
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            var shareText = post.title + System.lineSeparator()
+            // TODO not working properly, needs more investigation
+            shareText+= if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N)
+                Html.fromHtml(post.content, Html.FROM_HTML_SEPARATOR_LINE_BREAK_PARAGRAPH or Html.FROM_HTML_MODE_COMPACT)
+            else
+                Html.fromHtml(post.content)
+            shareText += System.lineSeparator() + System.lineSeparator()
+            shareText += "Brought to you by Babysafe <link>"
+            putExtra(Intent.EXTRA_TEXT, shareText)
+        }
+        context.startActivity(shareIntent)
     }
 }

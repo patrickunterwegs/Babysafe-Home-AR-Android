@@ -36,8 +36,9 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
+                android:layout_marginEnd="8dp"
                 android:textSize="20sp"
-                app:layout_constraintEnd_toStartOf="@+id/news_item_link"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/news_item_feature_image"
                 tools:text="Here comes the title" />
@@ -47,13 +48,26 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
                 android:layout_width="wrap_content"
                 android:layout_height="35dp"
+                android:layout_marginTop="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="Link"
+                android:text="Open link"
                 app:icon="@drawable/ic_link"
-                app:layout_constraintBottom_toBottomOf="@+id/news_item_title"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/news_item_share"
+                app:layout_constraintTop_toBottomOf="@+id/news_item_content" />
+
+            <Button
+                android:id="@+id/news_item_share"
+                style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="35dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="Share"
+                app:icon="@drawable/ic_share"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/news_item_title"
-                app:layout_constraintVertical_bias="1.0" />
+                app:layout_constraintTop_toBottomOf="@+id/news_item_content" />
 
             <TextView
                 android:id="@+id/news_item_content"
@@ -61,14 +75,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:layout_marginBottom="8dp"
                 android:autoLink="all"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/news_item_title"
-                app:layout_constraintVertical_bias="0.0"
                 tools:text="Here comes the content" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
