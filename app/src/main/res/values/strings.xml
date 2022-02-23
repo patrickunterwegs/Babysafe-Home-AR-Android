@@ -11,6 +11,7 @@
 
     <string name="ar_drag_handle">Drag up/down</string>
     <string name="ar_found_dangers">Found dangers</string>
+    <string name="ar_ignore_banned">Ignore banned dangers</string>
 
     <string name="about_app_terms">Terms &amp; Conditions</string>
     <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>

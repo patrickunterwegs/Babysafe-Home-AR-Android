@@ -55,10 +55,11 @@
         <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/ar_ignore_banned"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"
-            android:text="Ignore banned"
+            android:text="@string/ar_ignore_banned"
+            app:layout_constraintBottom_toBottomOf="@+id/ar_top_bg"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 

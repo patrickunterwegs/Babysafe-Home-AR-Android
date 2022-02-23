@@ -9,6 +9,8 @@
 
     <string name="ar_drag_handle">Nach oben/unten ziehen</string>
     <string name="ar_found_dangers">Gefundene Gefahren</string>
+    <string name="ar_ignore_banned">Gebannte Gefahren ignorieren</string>
+
 
     <string name="about_app_terms">AGBs</string>
 
