@@ -72,7 +72,9 @@
         android:layout_marginBottom="8dp"
         app:layout_anchor="@id/ar_bottom_sheet"
         app:layout_anchorGravity="end"
-        app:srcCompat="@drawable/ic_dog_find" />
+        app:srcCompat="@drawable/ic_dog_find"
+        tools:ignore="ContentDescription"
+        android:importantForAccessibility="no"/>
 
     <FrameLayout
         android:id="@+id/ar_bottom_sheet"
