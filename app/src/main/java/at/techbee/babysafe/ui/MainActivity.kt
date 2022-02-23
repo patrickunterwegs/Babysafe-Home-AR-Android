@@ -112,6 +112,7 @@ class MainActivity : AppCompatActivity() {
             when(menuItem.itemId) {
                 R.id.menu_main_bottombar_about -> openAboutDialog()
                 R.id.menu_main_bottombar_disclaimer -> openDisclaimerDialog()
+                R.id.menu_main_bottombar_support -> this.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://babysafe.techbee.at/support")))
             }
             true
         }
