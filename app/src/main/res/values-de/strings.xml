@@ -19,7 +19,7 @@
     <string name="intro_howto_header">Was muss ich tun?</string>
     <string name="intro_howto_text">Öffne die AR-Ansicht und halte die Kamera auf verschiedene Objekte in deinem Heim. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Liste hinzugefügt. Finde so viele Gefahren wie möglich um alle Badges zu erhalten! :-)</string>
     <string name="intro_tell_us_baby_name">Wie nennt ihr euren Wonneproppen?</string>
-    <string name="intro_default_baby_name">Kleiner Engel</string>
+    <string name="intro_default_baby_name">Dein Baby</string>
 
     <string name="checklist_header">Entsperre mehr Sicherheits-Tipps indem du weitere Gefahren in deinem Heim findest!</string>
     <string name="checklist_unlock_info">Du hast 70 % der Tipps entsperrt, die du mit dieser App finden kannst. Du kannst jetzt die restlichen Tipps entsperren ohne sie in deinem Heim zu finden.</string>

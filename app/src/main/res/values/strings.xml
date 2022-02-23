@@ -22,7 +22,7 @@
     <string name="intro_howto_header">How it works</string>
     <string name="intro_howto_text">Open the AR view below and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock the super secure award :-)</string>
     <string name="intro_tell_us_baby_name">Please tell us the name of your little toddler</string>
-    <string name="intro_default_baby_name">Little sunshine</string>
+    <string name="intro_default_baby_name">Your baby</string>
 
     <string name="checklist_header">Unlock further baby security checks by finding potential security risk for your baby in your place!</string>
     <string name="checklist_unlock_info">You have unlocked 70 % of all objects that you can find with this app. You can now unlock the remaining 30 % without finding them in your house.</string>
