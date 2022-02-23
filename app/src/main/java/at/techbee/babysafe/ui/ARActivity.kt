@@ -20,6 +20,7 @@ import at.techbee.babysafe.objectdetection.ObjectDotAnimator
 import at.techbee.babysafe.objectdetection.ObjectDotGraphic
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.color.DynamicColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.mlkit.common.model.LocalModel
 import com.google.mlkit.vision.camera.CameraSourceConfig
 import com.google.mlkit.vision.camera.CameraXSource
@@ -92,6 +93,12 @@ class ARActivity :
         binding.arIgnoreBanned.setOnCheckedChangeListener { _, checked ->
             ignoreBanned = checked
             settings?.edit()?.putBoolean(SETTING_IGNORE_BANNED, checked)?.apply()
+
+            if(checked)
+                MaterialAlertDialogBuilder(this)
+                    .setView(R.layout.dialog_ignore_banned)
+                    .setPositiveButton(R.string.close) { _, _ ->  }
+                    .show()
         }
     }
 

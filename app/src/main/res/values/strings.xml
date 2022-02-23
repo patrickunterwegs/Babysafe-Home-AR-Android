@@ -34,7 +34,7 @@
 
     <string name="dialog_disclaimer_title">Disclaimer</string>
     <string name="dialog_disclaimer_message">Whatever happens, it\'s your fault!!! ;-) TBD</string>
-
+    <string name="dialog_ignore_banned_message">By setting this option the info with possible dangers will not pop up anymore if all dangers for the detected object are banned.</string>
 
     <string name="menu_main_bottombar_about">About</string>
     <string name="menu_main_bottombar_settings">Settings</string>
