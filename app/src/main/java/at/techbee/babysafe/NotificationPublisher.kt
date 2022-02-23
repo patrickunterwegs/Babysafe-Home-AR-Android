@@ -20,6 +20,7 @@ class NotificationPublisher : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val notification = intent.getParcelableExtra<Notification>(NOTIFICATION)
+        notification?.`when` = System.currentTimeMillis()                               // overwriting the creation time to show the current trigger time when the notification is shown
         val postId = intent.getIntExtra(NOTIFICATION_ID, 0)
 
         // get the unlocked articles just to check if it was
