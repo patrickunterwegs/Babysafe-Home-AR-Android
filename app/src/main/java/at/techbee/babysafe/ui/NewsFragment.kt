@@ -101,9 +101,9 @@ class NewsFragment : Fragment() {
                 setContentText(unlockedPost.title)
                 setContentIntent(contentIntent)
                 priority = NotificationCompat.PRIORITY_DEFAULT
+                setWhen(triggerTime)
                 //.setStyle(NotificationCompat.BigTextStyle().bigText(text))
-            }
-                .build()
+            }.build()
             notification.flags = notification.flags or Notification.FLAG_AUTO_CANCEL
 
             // the notificationIntent that is an Intent of the NotificationPublisher Class
