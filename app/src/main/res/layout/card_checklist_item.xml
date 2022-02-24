@@ -74,7 +74,7 @@
                 app:layout_constraintStart_toStartOf="@+id/checklist_item_checkbox"
                 app:layout_constraintTop_toTopOf="@+id/checklist_item_checkbox"
                 app:srcCompat="@drawable/ic_thumb_up"
-                app:tint="@color/dangerBanned"
+                app:tint="?attr/colorPrimary"
                 tools:visibility="visible" />
 
             <TextView
