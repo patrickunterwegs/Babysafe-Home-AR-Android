@@ -142,6 +142,7 @@ class ARActivity :
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
                     checklistItemAdapter.submitList(it)
                 } else {
+                    checklistItemAdapter.submitList(null)
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
                     checklistItemAdapter.submitList(it)
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
@@ -150,6 +151,7 @@ class ARActivity :
                         model.udpateDangerUnlocked(unlockedBabyDanger)
                     }
                 }
+                checklistItemAdapter.notifyDataSetChanged()    // workaround as otherwise adapter won't refresh the view correctly
                 //cameraXSource?.stop()
             } else {
                 // if the same objects are detected, we show the collapsed bottom sheet

@@ -31,9 +31,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChecklistItemHolder {
 
         parentViewGroup = parent
-        val itemHolder = LayoutInflater.from(context)
-            .inflate(R.layout.card_checklist_item, parent, false)
-
+        val itemHolder = LayoutInflater.from(context).inflate(R.layout.card_checklist_item, parent, false)
         return ChecklistItemHolder(itemHolder)
     }
 
