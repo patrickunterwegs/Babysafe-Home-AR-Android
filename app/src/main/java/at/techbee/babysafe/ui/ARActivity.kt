@@ -39,6 +39,7 @@ class ARActivity :
     private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
     private lateinit var binding: ActivityArBinding
     private lateinit var model: BabysafeModel
+    private lateinit var checklistItemAdapter: ChecklistItemAdapter
     private var currentDetectedObjectList = listOf<BabyDanger>()
 
 
@@ -71,10 +72,8 @@ class ARActivity :
             MainActivity.THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
             MainActivity.THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
         }
-
-
         super.onCreate(savedInstanceState)
-        Log.d(TAG, "onCreate")
+
         binding = ActivityArBinding.inflate(layoutInflater)
         setContentView(binding.root)
         BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
@@ -82,7 +81,8 @@ class ARActivity :
         model = ViewModelProvider(this).get(BabysafeModel::class.java)
 
         binding.arChecklistRecycler.setHasFixedSize(false)
-        binding.arChecklistRecycler.adapter = ChecklistItemAdapter(this, model, ChecklistItemAdapter.ADAPTER_MODE_SHOW_ON_SCREEN)
+        checklistItemAdapter = ChecklistItemAdapter(this, model)
+        binding.arChecklistRecycler.adapter = checklistItemAdapter
         //binding.arChecklistRecycler.scheduleLayoutAnimation()
 
         binding.arClose.setOnClickListener {
@@ -135,15 +135,15 @@ class ARActivity :
             if(it.isNullOrEmpty())
                 return@observe
 
-            if(currentDetectedObjectList != it) {
+            if(!currentDetectedObjectList.containsAll(it)) {
                 currentDetectedObjectList = it
 
                 if(ignoreBanned && model.babyDangersBanned.containsAll(it)) {
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
-                    binding.arChecklistRecycler.adapter?.notifyDataSetChanged()
+                    checklistItemAdapter.submitList(it)
                 } else {
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
-                    binding.arChecklistRecycler.adapter?.notifyDataSetChanged()
+                    checklistItemAdapter.submitList(it)
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
                     binding.arChecklistRecycler.scheduleLayoutAnimation()
                     it.forEach { unlockedBabyDanger ->
