@@ -86,6 +86,15 @@ class NewsFragment : Fragment() {
 
     private fun scheduleNotification(triggerTime: Long, unlockedPost: WPPost) {
 
+        val firstReminderDelay = if(BuildConfig.DEBUG)
+            TimeUnit.MINUTES.toMillis(3)
+        else
+            TimeUnit.DAYS.toMillis(3)
+        val secondReminderDelay = if(BuildConfig.DEBUG)
+            TimeUnit.MINUTES.toMillis(7)
+        else
+            TimeUnit.DAYS.toMillis(7)
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
 
             // prepare the intent that is passed to the notification in setContentIntent(...)
@@ -113,16 +122,59 @@ class NewsFragment : Fragment() {
             }
 
             // the pendingIntent is initiated that is passed on to the alarm manager
-            val pendingIntent = PendingIntent.getBroadcast(
-                context,
-                unlockedPost.id,
-                notificationIntent,
-                PendingIntent.FLAG_IMMUTABLE
-            )
+            val pendingIntent = PendingIntent.getBroadcast(context,0, notificationIntent, PendingIntent.FLAG_IMMUTABLE)
 
             // the alarmManager finally takes care, that the pendingIntent is queued to start the notification Intent that on click would start the contentIntent
             val alarmManager = context?.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             alarmManager.set(AlarmManager.RTC_WAKEUP, triggerTime, pendingIntent)
+
+
+            // HANDLE FIRST REMINDER
+            // this is the notification itself that will be put as an Extra into the notificationIntent
+            val notificationFirstReminder = NotificationCompat.Builder(requireContext(), MainActivity.ARTICLES_NOTIFICATION_CHANNEL_ID).apply {
+                setSmallIcon(R.drawable.ic_baby_heart)
+                setContentTitle(getText(R.string.articles_notification_firstreminder_title))
+                setContentText(unlockedPost.title)
+                setContentIntent(contentIntent)
+                priority = NotificationCompat.PRIORITY_DEFAULT
+                setWhen(triggerTime + firstReminderDelay)
+            }.build()
+            notification.flags = notification.flags or Notification.FLAG_AUTO_CANCEL
+
+            // the notificationIntent that is an Intent of the NotificationPublisher Class
+            val notificationIntentFirstReminder = Intent(context, NotificationPublisher::class.java).apply {
+                putExtra(NotificationPublisher.NOTIFICATION_ID, unlockedPost.id)
+                putExtra(NotificationPublisher.NOTIFICATION, notificationFirstReminder)
+            }
+
+            // the pendingIntent is initiated that is passed on to the alarm manager
+            val pendingIntentFirstReminder =
+                PendingIntent.getBroadcast(context, 1, notificationIntentFirstReminder, PendingIntent.FLAG_IMMUTABLE)
+            alarmManager.set(AlarmManager.RTC_WAKEUP, triggerTime + firstReminderDelay, pendingIntentFirstReminder)
+
+
+            // HANDLE SECOND REMINDER
+            // this is the notification itself that will be put as an Extra into the notificationIntent
+            val notificationSecondReminder = NotificationCompat.Builder(requireContext(), MainActivity.ARTICLES_NOTIFICATION_CHANNEL_ID).apply {
+                setSmallIcon(R.drawable.ic_baby_heart)
+                setContentTitle(getText(R.string.articles_notification_secondreminder_title))
+                setContentText(unlockedPost.title)
+                setContentIntent(contentIntent)
+                priority = NotificationCompat.PRIORITY_DEFAULT
+                setWhen(triggerTime + secondReminderDelay)
+            }.build()
+            notification.flags = notification.flags or Notification.FLAG_AUTO_CANCEL
+
+            // the notificationIntent that is an Intent of the NotificationPublisher Class
+            val notificationIntentSecondReminder = Intent(context, NotificationPublisher::class.java).apply {
+                putExtra(NotificationPublisher.NOTIFICATION_ID, unlockedPost.id)
+                putExtra(NotificationPublisher.NOTIFICATION, notificationSecondReminder)
+            }
+
+            // the pendingIntent is initiated that is passed on to the alarm manager
+            val pendingIntentSecondReminder =
+                PendingIntent.getBroadcast(context, 2, notificationIntentSecondReminder, PendingIntent.FLAG_IMMUTABLE)
+            alarmManager.set(AlarmManager.RTC_WAKEUP, triggerTime + secondReminderDelay, pendingIntentSecondReminder)
 
         } else {
             Log.i("scheduleNotification", "Due to necessity of PendingIntent.FLAG_IMMUTABLE, the notification functionality can only be used from Build Versions > M (Api-Level 23)")

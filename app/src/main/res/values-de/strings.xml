@@ -45,6 +45,9 @@
     <string name="articles_notification_channel_name">Artikel Notification Channel</string>
     <string name="articles_notification_channel_description">Artikel Notification Channel für regelmäßige Updates zu Artikel.</string>
     <string name="articles_notification_title">Neuer Artikel verfügbar!</string>
+    <string name="articles_notification_firstreminder_title">Ein neuer Artikel wartet auf dich!</string>
+    <string name="articles_notification_secondreminder_title">Verpasse nicht den neuesten Artikel!</string>
+
 
     <string name="danger_power_title">Steckdosen sichern</string>
     <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose, daher besteht eine besonder Gefahr eines tötlichen Stromschlags, verwende Steckdosensicherungen die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesichterten Steckdosen in deiner Wohung</string>
