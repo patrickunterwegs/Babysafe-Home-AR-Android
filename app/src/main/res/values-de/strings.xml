@@ -23,6 +23,13 @@
     <string name="intro_tell_us_baby_name">Wie nennt ihr euren Wonneproppen?</string>
     <string name="intro_default_baby_name">Dein Baby</string>
 
+    <string name="score_badge_unlocked">Detection Detective</string>
+    <string name="score_badge_banned">Mitigation Master</string>
+    <string name="score_badge_articles">Responsible Reader</string>
+    <string name="score_score_header">Babysafe Punkte</string>
+    <string name="score_text">Mit %1$d Babysafe-Punkten bist du auf dem besten Weg ein Baby-safety Experte zu werden! Entsperre weitere potentielle Gefahren für %2$s um ein ultimativer Baby-safety hero zu werden!</string>
+    <string name="score_congrats">Super!</string>
+
     <string name="checklist_header">Entsperre mehr Sicherheits-Tipps indem du weitere Gefahren in deinem Heim findest!</string>
     <string name="checklist_unlock_info">Du hast 70 % der Tipps entsperrt, die du mit dieser App finden kannst. Du kannst jetzt die restlichen Tipps entsperren ohne sie in deinem Heim zu finden.</string>
     <string name="checklist_all_unlocked">Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschalten! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!</string>

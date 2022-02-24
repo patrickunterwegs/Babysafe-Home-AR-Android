@@ -39,12 +39,12 @@ class ScoreFragment : Fragment() {
             val progressDiff = if(model.getProgress()-lastProgress < 0) 1 else model.getProgress()-lastProgress
             val progressBase = if(model.getProgress()-lastProgress < 0) 0 else lastProgress
             val tickProgress = progressBase + progressDiff * tickPercent
-            binding?.progressBarNum?.text = tickProgress.toInt().toString()
-            binding?.progressBar?.setProgressCompat(tickProgress.toInt(), true)
+            binding?.scoreProgressbarNum?.text = tickProgress.toInt().toString()
+            binding?.scoreProgressbar?.setProgressCompat(tickProgress.toInt(), true)
         }
         override fun onFinish() {
-            binding?.progressBarNum?.text = model.getProgress().toString()
-            binding?.progressBar?.setProgressCompat(model.getProgress(), true)
+            binding?.scoreProgressbarNum?.text = model.getProgress().toString()
+            binding?.scoreProgressbar?.setProgressCompat(model.getProgress(), true)
             lastProgress = model.getProgress()
         }
     }
@@ -60,7 +60,7 @@ class ScoreFragment : Fragment() {
 
         progressTimer.start()
         if(model.getProgress() != 0)
-            binding?.rewardBabysafeFireworks?.playAnimation()
+            binding?.scoreFireworks?.playAnimation()
 
         setUpCheatModes()
 
@@ -72,7 +72,7 @@ class ScoreFragment : Fragment() {
         model.loadDangersFromPrefs()
         if(lastProgress != model.getProgress() && model.getProgress() != 0) {
             progressTimer.start()
-            binding?.rewardBabysafeFireworks?.playAnimation()
+            binding?.scoreFireworks?.playAnimation()
         }
 
         binding?.scoreBadgeUnlocked?.visibility = if(model.babyDangersUnlocked.size == BabyDanger.values().size)  View.VISIBLE else View.INVISIBLE
@@ -86,16 +86,17 @@ class ScoreFragment : Fragment() {
         if(model.articleListUnlocked.size >= 10 && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
 
+        binding?.scoreText?.text = getString(R.string.score_text, model.getProgress(), model.babyName)
+
         when {
             model.babyDangersUnlocked.isNullOrEmpty() -> {
-                binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_koala_shocked)
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_koala_shocked)
                 // TODO
             }
             else ->  {
-                binding?.rewardBabysafeBottomImage?.setImageResource(R.drawable.ic_bunny_present)
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_hero)
                 //TODO
             }
-
         }
     }
 
@@ -138,7 +139,7 @@ class ScoreFragment : Fragment() {
 
         // Reset dangers and articles
         var cheatResetAllCount = 0
-        binding?.rewardBabysafeBottomImage?.setOnClickListener {
+        binding?.scoreBottomImage?.setOnClickListener {
             if(cheatResetAllCount < 10)
                 cheatResetAllCount++
             else {

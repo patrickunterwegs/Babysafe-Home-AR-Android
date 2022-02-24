@@ -25,6 +25,14 @@
     <string name="intro_tell_us_baby_name">Please tell us the name of your little toddler</string>
     <string name="intro_default_baby_name">Your baby</string>
 
+    <string name="score_badge_unlocked">Detection Detective</string>
+    <string name="score_badge_banned">Mitigation Master</string>
+    <string name="score_badge_articles">Responsible Reader</string>
+    <string name="score_score_header">Babysafe Score</string>
+    <string name="score_congrats">Awesome!</string>
+    <string name="score_text">With a babysafe-index of %1$d you are on the best way to become a baby security champ! Keep searching for more potiential dangers for %2$s to become the ultimate baby security hero!</string>
+
+
     <string name="checklist_header">Unlock further baby security checks by finding potential security risk for your baby in your place!</string>
     <string name="checklist_unlock_info">You have unlocked 70 % of all objects that you can find with this app. You can now unlock the remaining 30 % without finding them in your house.</string>
     <string name="checklist_all_unlocked">Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!</string>
