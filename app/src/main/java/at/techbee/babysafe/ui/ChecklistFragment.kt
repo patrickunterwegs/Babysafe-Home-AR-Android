@@ -55,6 +55,7 @@ class ChecklistFragment : Fragment() {
         super.onResume()
         model.loadDangersFromPrefs()
         checklistItemAdapter.submitList(model.babyDangersUnlocked)
+        checklistItemAdapter.notifyDataSetChanged()
 
         // show UNLOCK button only if threshold is passed in if not all dangers are unlocked  // TODO: Define Threshold!
         when {
