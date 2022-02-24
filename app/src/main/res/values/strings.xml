@@ -44,6 +44,10 @@
     <string name="dialog_disclaimer_title">Disclaimer</string>
     <string name="dialog_disclaimer_message">Whatever happens, it\'s your fault!!! ;-) TBD</string>
     <string name="dialog_ignore_banned_message">By setting this option the info with possible dangers will not pop up anymore if all dangers for the detected object are banned.</string>
+    <string name="dialog_camera_permission_denied_title">Camera permission required</string>
+    <string name="dialog_camera_permission_denied_message">This app is using augmented reality to detect objects in your house. In order to use this feature please grant access to your camera.</string>
+    <string name="dialog_camera_permission_denied_permissions_button">Permissions</string>
+    <string name="dialog_camera_permission_denied_return_button">Return</string>
 
     <string name="menu_main_bottombar_about">About</string>
     <string name="menu_main_bottombar_settings">Settings</string>

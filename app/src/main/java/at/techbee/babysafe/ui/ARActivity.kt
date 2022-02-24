@@ -2,12 +2,16 @@ package at.techbee.babysafe.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.ViewModelProvider
@@ -42,6 +46,8 @@ class ARActivity :
     private lateinit var checklistItemAdapter: ChecklistItemAdapter
     private var currentDetectedObjectList = listOf<BabyDanger>()
 
+    private var cameraPermissionDeniedDialog: AlertDialog? = null
+
 
     private var settings: SharedPreferences? = null
     private var ignoreBanned = false
@@ -53,9 +59,10 @@ class ARActivity :
     //private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
     //private var targetResolution: Size? = null
 
+
     companion object {
         private const val TAG = "CameraXSourcePreview"
-        private const val PERMISSION_REQUESTS = 1
+        private const val PERMISSION_REQUEST_CAMERA = 1
         const val SETTING_IGNORE_BANNED = "setting_ignore_banned"
     }
 
@@ -85,6 +92,9 @@ class ARActivity :
         binding.arChecklistRecycler.adapter = checklistItemAdapter
         //binding.arChecklistRecycler.scheduleLayoutAnimation()
 
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUEST_CAMERA)
+
         binding.arClose.setOnClickListener {
             onBackPressed()
         }
@@ -100,11 +110,6 @@ class ARActivity :
                     .setPositiveButton(R.string.close) { _, _ ->  }
                     .show()
         }
-    }
-
-
-    public override fun onResume() {
-        super.onResume()
 
         customObjectDetectorOptions = CustomObjectDetectorOptions.Builder(localModel)
             .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
@@ -113,7 +118,6 @@ class ARActivity :
             .setClassificationConfidenceThreshold(0.9f)
             .setMaxPerObjectLabelCount(3)
             .build()
-
 
         val objectDetector: ObjectDetector = ObjectDetection.getClient(customObjectDetectorOptions!!)
         val detectionTaskCallback: DetectionTaskCallback<List<DetectedObject>> =
@@ -127,8 +131,12 @@ class ARActivity :
             .setFacing(CameraSourceConfig.CAMERA_FACING_BACK)
 
         cameraXSource = CameraXSource(builder.build(), binding.arPreviewView)            //needUpdateGraphicOverlayImageSourceInfo = true
-        startCameraXSource()
+    }
 
+
+    public override fun onResume() {
+        super.onResume()
+        startCameraXSource()
 
         model.babyDangersCurrentlyDisplayed.observe(this) {
 
@@ -190,8 +198,15 @@ class ARActivity :
         permissions: Array<String>,
         grantResults: IntArray
     ) {
-        //doublecheck permission again
-        startCameraXSource()
+        if(requestCode == PERMISSION_REQUEST_CAMERA
+            && grantResults.isNotEmpty()
+            && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+            startCameraXSource()
+        else if(requestCode == PERMISSION_REQUEST_CAMERA
+            && grantResults.isNotEmpty()
+            && grantResults[0] == PackageManager.PERMISSION_DENIED) {
+            showCameraPermissionDeniedDialog()
+        }
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
@@ -248,10 +263,30 @@ class ARActivity :
     }
 
     private fun startCameraXSource() {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUESTS)
-        } else {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
             cameraXSource?.start()
+        else {
+            showCameraPermissionDeniedDialog()
         }
+
+    }
+
+    private fun showCameraPermissionDeniedDialog() {
+        if(cameraPermissionDeniedDialog == null)
+            cameraPermissionDeniedDialog = MaterialAlertDialogBuilder(this)
+                .setView(R.layout.dialog_camera_denied)
+                .setPositiveButton(R.string.dialog_camera_permission_denied_permissions_button) { _, _ ->
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                    val uri: Uri = Uri.fromParts("package", packageName, null)
+                    intent.data = uri
+                    startActivity(intent)
+                }
+                .setNegativeButton(R.string.dialog_camera_permission_denied_return_button) { _, _ ->
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    startActivity(intent)
+                }.create()
+        if(cameraPermissionDeniedDialog?.isShowing == false)
+            cameraPermissionDeniedDialog?.show()
     }
 }

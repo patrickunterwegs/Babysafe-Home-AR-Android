@@ -37,6 +37,7 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_reward.xml" value="0.314" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_settings.xml" value="0.314" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_shopping_basket.xml" value="0.314" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_thumb_up.xml" value="0.2555" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_toilet.xml" value="0.314" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_undraw_3d.xml" value="0.5435" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_undraw_broken.xml" value="0.314" />
@@ -50,6 +51,7 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/card_news_item.xml" value="0.4892086330935252" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/card_risk.xml" value="0.25052083333333336" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/content_main.xml" value="0.5505208333333333" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/dialog_camera_denied.xml" value="0.25" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/dialog_disclaimer.xml" value="0.3104166666666667" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/dialog_first_banned.xml" value="0.24615384615384617" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/dialog_ignore_banned.xml" value="0.25" />

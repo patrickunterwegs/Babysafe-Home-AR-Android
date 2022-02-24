@@ -104,8 +104,7 @@ class MainActivity : AppCompatActivity() {
         }.attach()
 
         binding.mainFabAr.setOnClickListener {
-            val intent = Intent(this, ARActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, ARActivity::class.java))
         }
 
         binding.mainBottomBar.setOnMenuItemClickListener { menuItem ->

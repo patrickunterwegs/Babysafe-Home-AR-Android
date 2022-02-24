@@ -41,7 +41,10 @@
     <string name="dialog_disclaimer_title">Haftungsausschluss</string>
     <string name="dialog_disclaimer_message">Was auch immer passiert, es ist eh deine Schuld!!! ;-) TBD</string>
     <string name="dialog_ignore_banned_message">Wenn du diese Option aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, deren Gefahren bereits als gebannt markiert wurden.</string>
-
+    <string name="dialog_camera_permission_denied_title">Kamera-Berechtigung erforderlich</string>
+    <string name="dialog_camera_permission_denied_message">Diese App nutzt Augmented Reality um Objekte in deinem Haus zu erkennen. Um dieses Feature zu nutzen, vergib bitte die Zugriffsberechtigung auf deine Kamera.</string>
+    <string name="dialog_camera_permission_denied_permissions_button">Berechtigungen</string>
+    <string name="dialog_camera_permission_denied_return_button">Zurück</string>
 
     <string name="menu_main_bottombar_about">Über</string>
     <string name="menu_main_bottombar_settings">Einstellungen</string>
