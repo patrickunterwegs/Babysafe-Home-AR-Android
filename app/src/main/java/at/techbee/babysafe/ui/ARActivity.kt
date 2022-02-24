@@ -200,8 +200,10 @@ class ARActivity :
     ) {
         if(requestCode == PERMISSION_REQUEST_CAMERA
             && grantResults.isNotEmpty()
-            && grantResults[0] == PackageManager.PERMISSION_GRANTED)
-            startCameraXSource()
+            && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                cameraPermissionDeniedDialog?.dismiss()
+                startCameraXSource()
+        }
         else if(requestCode == PERMISSION_REQUEST_CAMERA
             && grantResults.isNotEmpty()
             && grantResults[0] == PackageManager.PERMISSION_DENIED) {
