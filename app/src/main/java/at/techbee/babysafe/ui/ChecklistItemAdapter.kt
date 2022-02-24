@@ -28,7 +28,6 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
     //private var markwon: Markwon? = null
     private var parentViewGroup: ViewGroup? = null
 
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChecklistItemHolder {
 
         parentViewGroup = parent
@@ -37,7 +36,6 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
         return ChecklistItemHolder(itemHolder)
     }
-
 
     override fun onBindViewHolder(holder: ChecklistItemHolder, pos: Int) {
 

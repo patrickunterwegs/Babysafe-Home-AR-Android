@@ -13,6 +13,8 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
 import at.techbee.babysafe.model.BabysafeModel
@@ -23,7 +25,7 @@ import java.util.regex.Matcher
 
 
 class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
-    RecyclerView.Adapter<NewsItemAdapter.WPPostItemHolder>() {
+    ListAdapter<WPPost, NewsItemAdapter.WPPostItemHolder>(ListAdapterCallBack()) {
 
     //private var markwon: Markwon? = null
 
@@ -44,7 +46,7 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
 
     override fun onBindViewHolder(holder: WPPostItemHolder, pos: Int) {
 
-        val curBlogPost = model.articleListUnlocked[pos]
+        val curBlogPost = currentList[pos]
         holder.title.text = curBlogPost.title
         /* val markwonContent = posts.value?.get(pos)?.content ?: ""
         markwon?.setMarkdown(holder.content, markwonContent)
@@ -92,6 +94,11 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
         var share: Button = itemView.findViewById(R.id.news_item_share)
 
         //var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
+    }
+
+    class ListAdapterCallBack : DiffUtil.ItemCallback<WPPost>() {
+        override fun areItemsTheSame(oldItem: WPPost, newItem: WPPost) = oldItem == newItem
+        override fun areContentsTheSame(oldItem: WPPost, newItem: WPPost) = oldItem == newItem
     }
 
     private fun extractFirstLink(text: String): Uri? {

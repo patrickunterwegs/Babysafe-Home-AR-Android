@@ -30,6 +30,7 @@ class NewsFragment : Fragment() {
 
     private var _binding: FragmentNewsBinding? = null
     private val model: BabysafeModel by activityViewModels()
+    private lateinit var newsItemAdapter: NewsItemAdapter
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -44,7 +45,8 @@ class NewsFragment : Fragment() {
         _binding = FragmentNewsBinding.inflate(inflater, container, false)
 
         binding.fragmentNewsRecycler.setHasFixedSize(false)
-        binding.fragmentNewsRecycler.adapter = NewsItemAdapter(requireContext(), model)
+        newsItemAdapter = NewsItemAdapter(requireContext(), model)
+        binding.fragmentNewsRecycler.adapter = newsItemAdapter
         binding.fragmentNewsRecycler.scheduleLayoutAnimation()
 
         /*
@@ -59,7 +61,7 @@ class NewsFragment : Fragment() {
 
         model.isArticleListRefreshed.observe(viewLifecycleOwner) {
             if(it)
-                binding.fragmentNewsRecycler.adapter?.notifyDataSetChanged()
+                newsItemAdapter.submitList(model.articleListUnlocked)
         }
 
         return binding.root
