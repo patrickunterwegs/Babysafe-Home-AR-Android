@@ -29,7 +29,8 @@
         <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse</item>
 
         <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Filled</item>
-        <item name="fontFamily">@font/handlee</item>
+        <item name="android:textViewStyle">@style/TextViewStyle</item>
+
     </style>
 
     <style name="Theme.Babysafe.NoActionBar">
@@ -39,6 +40,20 @@
 
     <style name="Theme.Babysafe.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
     <style name="Theme.Babysafe.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+
+    <!-- handling fonts for headlines and text-->
+    <style name="TextViewStyle" parent="@android:style/TextAppearance.Widget.TextView">
+        <item name="android:textAppearance">@style/DefaultTextAppearance</item>
+    </style>
+    <style name="DefaultTextAppearance" parent="TextAppearance.AppCompat">
+        <item name="fontFamily">@font/handlee</item>
+    </style>
+    <style name="ReadibleTextAppearance" parent="TextAppearance.AppCompat">
+        <item name="fontFamily">@font/actor</item>
+    </style>
+    <!-- END handling fonts for headlines and text-->
+
 
 
     <!-- rounded edges for the bottom sheet -->

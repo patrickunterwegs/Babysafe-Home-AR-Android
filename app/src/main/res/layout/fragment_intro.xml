@@ -33,7 +33,6 @@
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
-                    android:fontFamily="@font/baloo_da"
                     android:text="@string/intro_header"
                     android:textAlignment="center"
                     android:textSize="16sp"

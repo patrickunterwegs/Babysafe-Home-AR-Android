@@ -35,7 +35,8 @@
                 android:id="@+id/news_item_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
                 android:textSize="20sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -75,15 +76,16 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
+                android:layout_marginTop="8dp"
                 android:autoLink="all"
+                android:lineSpacingExtra="2dp"
+                android:textAppearance="@style/ReadibleTextAppearance"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/news_item_title"
-                tools:text="Here comes the content" />
+                tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum luctus mauris porta fermentum mattis. Quisque hendrerit vestibulum justo, quis malesuada orci dictum id. Duis scelerisque nisi sed elit imperdiet dignissim. Sed vulputate tristique felis, vel convallis ante luctus et. Aenean ac leo tempus, efficitur enim nec, suscipit neque. Sed cursus rutrum nunc eget congue. Ut posuere tincidunt fermentum. Maecenas ullamcorper non libero a molestie. Duis augue purus, egestas in lorem vel, lacinia tempus quam. Donec egestas sagittis ex, nec convallis sapien. Cras id nibh quis nunc vestibulum scelerisque vitae at lorem. Cras eget orci id turpis vehicula pharetra ac sed justo. Aenean orci lacus, tincidunt at convallis id, pulvinar non sapien. Morbi non fermentum ante, vitae vulputate tortor. " />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </com.google.android.material.card.MaterialCardView>
-
 </LinearLayout>
