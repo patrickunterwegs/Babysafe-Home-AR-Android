@@ -86,16 +86,47 @@ class ScoreFragment : Fragment() {
         if(model.articleListUnlocked.size >= 10 && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
 
-        binding?.scoreText?.text = getString(R.string.score_text, model.getProgress(), model.babyName)
+        binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
+        binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, model.getProgress(), model.babyName)
+
+        val percentUnlocked = model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat()
+        val percentBanned =  model.babyDangersBanned.size.toFloat() / BabyDanger.values().size.toFloat()
 
         when {
-            model.babyDangersUnlocked.isNullOrEmpty() -> {
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_koala_shocked)
-                // TODO
+            model.babyDangersUnlocked.size == BabyDanger.values().size && model.babyDangersBanned.size == BabyDanger.values().size -> {   // all dangers unlocked and banned
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_king)
+                binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
+                binding?.scoreText?.text = getString(R.string.score_all_banned_text, model.getProgress(), model.babyName)
             }
-            else ->  {
+            /* percentBanned == 1.0F -> {          // All of the dangers banned
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
+                binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
+                binding?.scoreText?.text = getString(R.string.score_all_banned_header, model.getProgress(), model.babyName)
+            } */
+            percentBanned in 0.5 .. 0.99 -> {          // Half of the dangers banned
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_hero)
-                //TODO
+                binding?.scoreHeader?.text = getString(R.string.score_half_banned_header)
+                binding?.scoreText?.text = getString(R.string.score_half_banned_text, model.getProgress(), model.babyName)
+            }
+            percentUnlocked == 1.0F -> {          // All dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_posing)
+                binding?.scoreHeader?.text = getString(R.string.score_all_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_all_unlocked_text, model.getProgress(), model.babyName)
+            }
+            percentUnlocked in 0.5 .. 0.99 -> {          // Half of the dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_flying)
+                binding?.scoreHeader?.text = getString(R.string.score_half_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_half_unlocked_text, model.getProgress(), model.babyName)
+            }
+            percentUnlocked in 0.01 .. 0.5 && percentBanned < 0.5 -> {          // Half of the dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_phone)
+                binding?.scoreHeader?.text = getString(R.string.score_first_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_first_unlocked_text, model.getProgress(), model.babyName)
+            }
+            else ->  {                // No dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_sleeping)
+                binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, model.getProgress(), model.babyName)
             }
         }
     }
