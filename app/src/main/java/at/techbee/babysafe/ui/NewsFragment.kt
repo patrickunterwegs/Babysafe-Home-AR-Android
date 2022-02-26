@@ -45,7 +45,7 @@ class NewsFragment : Fragment() {
         _binding = FragmentNewsBinding.inflate(inflater, container, false)
 
         binding.fragmentNewsRecycler.setHasFixedSize(false)
-        newsItemAdapter = NewsItemAdapter(requireContext(), model)
+        newsItemAdapter = NewsItemAdapter(requireContext())
         binding.fragmentNewsRecycler.adapter = newsItemAdapter
         binding.fragmentNewsRecycler.scheduleLayoutAnimation()
 
@@ -59,9 +59,8 @@ class NewsFragment : Fragment() {
         }
          */
 
-        model.isArticleListRefreshed.observe(viewLifecycleOwner) {
-            if(it)
-                newsItemAdapter.submitList(model.articleListUnlocked)
+        model.articleListUnlocked.observe(viewLifecycleOwner) {
+            newsItemAdapter.submitList(it)
         }
 
         return binding.root
@@ -124,7 +123,7 @@ class NewsFragment : Fragment() {
             }
 
             // the pendingIntent is initiated that is passed on to the alarm manager
-            val pendingIntent = PendingIntent.getBroadcast(context,0, notificationIntent, PendingIntent.FLAG_IMMUTABLE)
+            val pendingIntent = PendingIntent.getBroadcast(context,0, notificationIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
             // the alarmManager finally takes care, that the pendingIntent is queued to start the notification Intent that on click would start the contentIntent
             val alarmManager = context?.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -151,7 +150,7 @@ class NewsFragment : Fragment() {
 
             // the pendingIntent is initiated that is passed on to the alarm manager
             val pendingIntentFirstReminder =
-                PendingIntent.getBroadcast(context, 1, notificationIntentFirstReminder, PendingIntent.FLAG_IMMUTABLE)
+                PendingIntent.getBroadcast(context, 1, notificationIntentFirstReminder, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             alarmManager.set(AlarmManager.RTC_WAKEUP, triggerTime + firstReminderDelay, pendingIntentFirstReminder)
 
 
@@ -175,7 +174,7 @@ class NewsFragment : Fragment() {
 
             // the pendingIntent is initiated that is passed on to the alarm manager
             val pendingIntentSecondReminder =
-                PendingIntent.getBroadcast(context, 2, notificationIntentSecondReminder, PendingIntent.FLAG_IMMUTABLE)
+                PendingIntent.getBroadcast(context, 2, notificationIntentSecondReminder, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             alarmManager.set(AlarmManager.RTC_WAKEUP, triggerTime + secondReminderDelay, pendingIntentSecondReminder)
 
         } else {

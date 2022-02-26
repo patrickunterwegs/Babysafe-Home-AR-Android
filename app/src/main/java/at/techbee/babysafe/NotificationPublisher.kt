@@ -14,6 +14,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import at.techbee.babysafe.model.BabysafeModel
+import at.techbee.babysafe.wordpress.WPPost
+import org.json.JSONArray
 
 
 class NotificationPublisher : BroadcastReceiver() {
@@ -25,14 +27,18 @@ class NotificationPublisher : BroadcastReceiver() {
 
         // get the unlocked articles just to check if it was
         val prefs = context.getSharedPreferences(BabysafeModel.PREFS_MODEL, Context.MODE_PRIVATE)
-        val nextArticleUnlockTime = prefs.getLong(BabysafeModel.PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L)
+        //val nextArticleUnlockTime = prefs.getLong(BabysafeModel.PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L)
+        val articlesUnlocked = prefs.getInt(BabysafeModel.PREFS_MODEL_ARTICLES_UNLOCKED, 0)
+        val articleCache = prefs.getString(BabysafeModel.PREFS_MODEL_ARTICLES_CACHE, null)
+        val articleList = WPPost.getFromResponse(JSONArray(articleCache))
+        val articleListUnlocked = articleList.subList(articleList.size - articlesUnlocked, articleList.size)
 
-        // if the nextArticleUnlockTime is in the past, the current article is unread and the notification is sent
-        // if the nextArticleUnlockTime is in the future, the current article is already read and no notification is necessary
-        if(nextArticleUnlockTime < System.currentTimeMillis())
-            notificationManager.notify(postId, notification)
-        else
+        if(articleListUnlocked.find {
+            it.id == postId
+            } != null)
             notificationManager.cancel(postId)
+        else
+            notificationManager.notify(postId, notification)
     }
 
     companion object {

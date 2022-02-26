@@ -24,12 +24,10 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     private val prefs: SharedPreferences = application.getSharedPreferences(PREFS_MODEL, Context.MODE_PRIVATE)
 
-    val isRefreshingArticles = MutableLiveData(false)
-    val isArticleListRefreshed = MutableLiveData(false)
     var articleList = mutableListOf<WPPost>()
     private val articleCache: String?
     private var articlesUnlocked: Int
-    var articleListUnlocked = mutableListOf<WPPost>()
+    val articleListUnlocked = MutableLiveData<MutableList<WPPost>>(mutableListOf())
 
     var babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
     var babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
@@ -90,7 +88,6 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * Additionally the blog posts are refreshed from the server and the cache is updated.
      */
     private fun loadBlogPosts() {
-        isRefreshingArticles.postValue(true)
 
         if (articleCache?.isNotEmpty() == true && articleList.isNullOrEmpty()) {
             articleList = WPPost.getFromResponse(JSONArray(articleCache))
@@ -102,11 +99,9 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
             Method.GET, urlWPPost, null,
             { response ->
                 articleList = WPPost.getFromResponse(response)
-                isRefreshingArticles.postValue(false)
                 prefs.edit().putString(PREFS_MODEL_ARTICLES_CACHE, response.toString()).apply()
             },
             { error ->
-                isRefreshingArticles.postValue(false)
                 Log.d("jsonResponse", error.toString())
             }) {
         }
@@ -134,7 +129,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * @return true if a new article was unlocked, else false
      */
     fun unlockArticleIfApplicable(): Boolean {
-        if (prefs.getLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L) < System.currentTimeMillis() && articleListUnlocked.size < articleList.size) {
+        if (prefs.getLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L) < System.currentTimeMillis() && articleListUnlocked.value?.size?:0 < articleList.size) {
             articlesUnlocked++
             prefs.edit().putInt(PREFS_MODEL_ARTICLES_UNLOCKED, articlesUnlocked).apply()
 
@@ -153,14 +148,14 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun updateUnlockedArticleList() {
-        articleListUnlocked = articleList.subList(articleList.size - articlesUnlocked, articleList.size).toMutableList()
-        isArticleListRefreshed.postValue(true)
+        articleListUnlocked.postValue(articleList.subList(articleList.size - articlesUnlocked, articleList.size).toMutableList())
     }
 
-    fun getNextArticleToUnlock(): WPPost? {
-        val remainingArticles = articleList.minus(articleListUnlocked)
-        return remainingArticles.lastOrNull()
-    }
+    fun getNextArticleToUnlock() =
+        if(articlesUnlocked < articleList.size)
+            articleList[articleList.size - articlesUnlocked - 1]
+        else
+            null
 
     fun resetAll() {
         prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED).apply()
@@ -170,7 +165,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().remove(PREFS_MODEL_ARTICLE_UNLOCK_TIME).apply()
         prefs.edit().remove(PREFS_MODEL_ARTICLES_UNLOCKED).apply()
         articlesUnlocked = 0
-        articleListUnlocked.clear()
+        articleListUnlocked.postValue(mutableListOf())
         loadBlogPosts()
         unlockArticleIfApplicable()
     }

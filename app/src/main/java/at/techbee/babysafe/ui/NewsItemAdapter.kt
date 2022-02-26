@@ -24,7 +24,7 @@ import java.lang.NullPointerException
 import java.util.regex.Matcher
 
 
-class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
+class NewsItemAdapter(var context: Context) :
     ListAdapter<WPPost, NewsItemAdapter.WPPostItemHolder>(ListAdapterCallBack()) {
 
     //private var markwon: Markwon? = null
@@ -41,8 +41,6 @@ class NewsItemAdapter(var context: Context, private val model: BabysafeModel) :
 
         return WPPostItemHolder(itemHolder)
     }
-
-    override fun getItemCount() = model.articleListUnlocked.size
 
     override fun onBindViewHolder(holder: WPPostItemHolder, pos: Int) {
 

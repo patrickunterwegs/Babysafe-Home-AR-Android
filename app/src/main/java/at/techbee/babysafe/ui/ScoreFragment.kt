@@ -77,13 +77,13 @@ class ScoreFragment : Fragment() {
 
         binding?.scoreBadgeUnlocked?.visibility = if(model.babyDangersUnlocked.size == BabyDanger.values().size)  View.VISIBLE else View.INVISIBLE
         binding?.scoreBadgeBanned?.visibility = if(model.babyDangersBanned.size == BabyDanger.values().size) View.VISIBLE else View.INVISIBLE
-        binding?.scoreBadgeArticles?.visibility = if(model.articleListUnlocked.size >= 10 && model.articleList.isNotEmpty()) View.VISIBLE else View.INVISIBLE
+        binding?.scoreBadgeArticles?.visibility = if(model.articleListUnlocked.value?.size ?:0 >= 10 && model.articleList.isNotEmpty()) View.VISIBLE else View.INVISIBLE
 
         if(model.babyDangersUnlocked.size == BabyDanger.values().size)
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
         if(model.babyDangersBanned.size == BabyDanger.values().size)
             binding?.scoreBadgeBannedSparkle?.playAnimation()
-        if(model.articleListUnlocked.size >= 10 && model.articleList.isNotEmpty())
+        if(model.articleListUnlocked.value?.size ?:0 >= 10 && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
 
         binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
