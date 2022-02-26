@@ -5,6 +5,7 @@
     <string name="first_fragment_label">First Fragment</string>
 
     <string name="close">Schließen</string>
+    <string name="share">Teilen</string>
     <string name="start_ar_view">AR Ansicht starten</string>
 
     <string name="ar_drag_handle">Nach oben/unten ziehen</string>
@@ -46,7 +47,7 @@
     <string name="checklist_unlock_info">Du hast 70 % der Tipps entsperrt, die du mit dieser App finden kannst. Du kannst jetzt die restlichen Tipps entsperren ohne sie in deinem Heim zu finden.</string>
     <string name="checklist_all_unlocked">Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!</string>
     <string name="checklist_item_shop">Shop</string>
-    <string name="checklist_unlock_button">Freischaltet</string>
+    <string name="checklist_unlock_button">Freischalten</string>
     <string name="checklist_dialog_first_banned_title">Erste Gefahr gebannt!</string>
     <string name="checklist_dialog_first_banned_message">Super! Du hast die erste Gefahr für %1$s als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!\nÜbrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!</string>
 

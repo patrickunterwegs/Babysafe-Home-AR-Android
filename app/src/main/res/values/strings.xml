@@ -5,6 +5,7 @@
     <string name="first_fragment_label">First Fragment</string>
 
     <string name="close">Close</string>
+    <string name="share">Share</string>
     <string name="start_ar_view">Start AR view</string>
 
     <string name="link_techbee" translatable="false">https://techbee.at</string>

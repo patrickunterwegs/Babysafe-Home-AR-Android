@@ -3,11 +3,14 @@ package at.techbee.babysafe.ui
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.text.Html
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
@@ -17,6 +20,7 @@ import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.DialogFirstBannedBinding
 import at.techbee.babysafe.model.BabysafeModel
+import at.techbee.babysafe.wordpress.WPPost
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -56,8 +60,12 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.shoplinkButton.visibility = View.VISIBLE
         }
         else {
-            holder.shoplinkChip.visibility = View.GONE
+            //holder.shoplinkChip.visibility = View.GONE
             holder.shoplinkButton.visibility = View.GONE
+        }
+
+        holder.shareButton.setOnClickListener {
+            startShareIntent(curBabyDanger)
         }
 
         holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
@@ -90,8 +98,9 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         var title: TextView = itemView.findViewById(R.id.checklist_item_title)
         var description: TextView = itemView.findViewById(R.id.checklist_item_description)
         var thumbsup: ImageView = itemView.findViewById(R.id.checklist_item_checkbox_checked)
-        var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
-        var shoplinkButton: TextView = itemView.findViewById(R.id.checklist_item_shoplink_button)
+        //var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
+        var shoplinkButton: Button = itemView.findViewById(R.id.checklist_item_shoplink_button)
+        var shareButton: Button = itemView.findViewById(R.id.checklist_item_share_button)
         var card: MaterialCardView = itemView.findViewById(R.id.checklist_item_card)
     }
 
@@ -111,5 +120,23 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             .setView(dialogBinding.root)
             .setPositiveButton(R.string.close) { _, _ -> return@setPositiveButton  }
             .show()
+    }
+
+
+    private fun startShareIntent(danger: BabyDanger) {
+
+        val shareIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            type = "text/plain"
+
+            val subject = "TO BE DONE... Babysafe: ${context.getString(danger.title)}"
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            var shareText = context.getString(danger.title) + System.lineSeparator()
+            shareText+= context.getString(danger.description)
+            shareText += System.lineSeparator() + System.lineSeparator()
+            shareText += "Brought to you by Babysafe <link>"
+            putExtra(Intent.EXTRA_TEXT, shareText)
+        }
+        context.startActivity(shareIntent)
     }
 }

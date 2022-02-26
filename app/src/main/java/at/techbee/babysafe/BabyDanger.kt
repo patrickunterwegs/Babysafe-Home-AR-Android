@@ -3,8 +3,8 @@ package at.techbee.babysafe
 
 enum class BabyDanger(
     val objectIds: List<Int>,
-    val title: Int?,
-    val description: Int?,
+    val title: Int,
+    val description: Int,
     val image: Int?,
     val link: Int?
 ) {
