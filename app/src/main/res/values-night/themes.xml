@@ -29,7 +29,8 @@
         <item name="colorPrimaryInverse">@color/md_theme_dark_primaryInverse</item>
 
         <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Filled</item>
-        <item name="fontFamily">@font/b612</item>
+        <item name="fontFamily">@font/handlee</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
 
