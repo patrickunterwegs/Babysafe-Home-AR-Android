@@ -76,7 +76,7 @@
                     android:layout_marginEnd="32dp"
                     android:autofillHints="name"
                     android:fontFamily="@font/handlee"
-                    android:inputType="textPersonName"
+                    android:inputType="textPersonName|textCapWords"
                     android:singleLine="true"
                     android:text="@string/intro_default_baby_name"
                     android:textAlignment="center"
