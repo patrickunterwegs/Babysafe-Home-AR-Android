@@ -29,24 +29,24 @@
     <string name="score_score_header">Babysafe Punkte</string>
 
     <string name="score_nothing_unlocked_header">Oh oh</string>
-    <string name="score_nothing_unlocked_text">Mit %1$d Babysafe-Punkten bist du auf dem besten Weg ein Baby-safety Experte zu werden! Entsperre weitere potentielle Gefahren für %2$s um ein ultimativer Baby-safety hero zu werden!</string>
+    <string name="score_nothing_unlocked_text">Du hast noch keine Gefahren freigeschaltet. Starte die Kameraansicht und schalte alle möglichen Gefahren für %2$s frei!</string>
     <string name="score_first_unlocked_header">Toller Start!</string>
-    <string name="score_first_unlocked_text">Du hast einige mögliche Gefahren für %2$s freigeschalten und %1$d Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!</string>
+    <string name="score_first_unlocked_text">Du hast einige mögliche Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!</string>
     <string name="score_half_unlocked_header">Gut gemacht!</string>
-    <string name="score_half_unlocked_text">Du hast mehr als die Hälfte der möglichen Gefahren für %2$s freigeschalten und %1$d Punkte erreicht! Mach weiter so um den Detection Detective Badge zu erhalten!</string>
+    <string name="score_half_unlocked_text">Du hast mehr als die Hälfte der möglichen Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so um den Detection Detective Badge zu erhalten!</string>
     <string name="score_all_unlocked_header">Super!</string>
-    <string name="score_all_unlocked_text">Du hast alle Gefahren für %2$s freigeschalten, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Schaue dir die Liste der Gefahren durch und wie du sie vermeiden kannst!</string>
+    <string name="score_all_unlocked_text">Du hast alle Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Schaue dir die Liste der Gefahren durch und wie du sie vermeiden kannst!</string>
     <string name="score_half_banned_header">Großartig!</string>
-    <string name="score_half_banned_text">Du hast mehr als die Hälfte der Gefahren für %2$s freigeschalten, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Bleib dran und markiere alle möglichen Gefahren als gecheckt/gebannt um den Mitigation Master Badge zu erhalten!</string>
+    <string name="score_half_banned_text">Du hast mehr als die Hälfte der Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Bleib dran und markiere alle möglichen Gefahren als gecheckt/gebannt um den Mitigation Master Badge zu erhalten!</string>
     <string name="score_all_banned_header">Glückwunsch!</string>
-    <string name="score_all_banned_text">Du hast alle möglichen Gefahren für %2$s freigeschalten, die mit dieser App erkannt werden können und den Mitigation Master Badge freigeschalten! Eine App kann aber immer nur eine Hilfestellung bieten um mögliche Gefahren für %2$s zu finden. Mit dieser App kannst du maximal 90 Punkte erreichen. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!</string>
+    <string name="score_all_banned_text">Du hast alle möglichen Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und den Mitigation Master Badge freigeschaltet! Eine App kann aber immer nur eine Hilfestellung bieten um mögliche Gefahren für %2$s zu finden. Mit dieser App kannst du maximal 90 Punkte erreichen. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!</string>
 
 
     <string name="checklist_header">Entsperre mehr Sicherheits-Tipps indem du weitere Gefahren in deinem Heim findest!</string>
     <string name="checklist_unlock_info">Du hast 70 % der Tipps entsperrt, die du mit dieser App finden kannst. Du kannst jetzt die restlichen Tipps entsperren ohne sie in deinem Heim zu finden.</string>
-    <string name="checklist_all_unlocked">Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschalten! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!</string>
+    <string name="checklist_all_unlocked">Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!</string>
     <string name="checklist_item_shop">Shop</string>
-    <string name="checklist_unlock_button">Freischalten</string>
+    <string name="checklist_unlock_button">Freischaltet</string>
     <string name="checklist_dialog_first_banned_title">Erste Gefahr gebannt!</string>
     <string name="checklist_dialog_first_banned_message">Super! Du hast die erste Gefahr für %1$s als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!\nÜbrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!</string>
 

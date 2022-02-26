@@ -30,7 +30,7 @@
     <string name="score_badge_articles">Responsible Reader</string>
     <string name="score_score_header">Babysafe Score</string>
     <string name="score_nothing_unlocked_header">Oh oh</string>
-    <string name="score_nothing_unlocked_text">With a babysafe-index of %1$d you are on the best way to become a baby security champ! Keep searching for more potiential dangers for %2$s to become the ultimate baby security hero!</string>
+    <string name="score_nothing_unlocked_text">You haven\'t unlocked any dangers yet. Go on and start the camera view to unlock possile dangers for %2$s!</string>
     <string name="score_first_unlocked_header">Good start!</string>
     <string name="score_first_unlocked_text">You have unlocked some possible dangers for %2$s and reached a score of %1$d! Keep going, unlock and ban all the possible dangers!</string>
     <string name="score_half_unlocked_header">Well done!</string>
