@@ -77,7 +77,7 @@ class ScoreFragment : Fragment() {
 
         binding?.scoreBadgeUnlocked?.visibility = if(model.babyDangersUnlocked.size == BabyDanger.values().size)  View.VISIBLE else View.INVISIBLE
         binding?.scoreBadgeBanned?.visibility = if(model.babyDangersBanned.size == BabyDanger.values().size) View.VISIBLE else View.INVISIBLE
-        binding?.scoreBadgeArticles?.visibility = if(model.articleListUnlocked.size == model.articleList.size && model.articleList.isNotEmpty()) View.VISIBLE else View.INVISIBLE
+        binding?.scoreBadgeArticles?.visibility = if(model.articleListUnlocked.size >= 10 && model.articleList.isNotEmpty()) View.VISIBLE else View.INVISIBLE
 
         if(model.babyDangersUnlocked.size == BabyDanger.values().size)
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
