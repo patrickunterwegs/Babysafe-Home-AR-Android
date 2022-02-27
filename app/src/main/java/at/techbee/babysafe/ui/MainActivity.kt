@@ -85,20 +85,20 @@ class MainActivity : AppCompatActivity() {
         TabLayoutMediator(binding.mainToolbarTabs, binding.mainPager) { tab, position ->
             when(position) {
                 0 -> {
-                    tab.text = "Intro"
+                    tab.text = getString(R.string.main_tab_intro)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_ar)
                 }
                 1 -> {
-                    tab.text = "Checklist"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_list)
+                    tab.text = getString(R.string.main_tab_checklist)
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_checklist)
                 }
                 2 -> {
-                    tab.text = "Score"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby2)
+                    tab.text = getString(R.string.main_tab_score)
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_trophy)
                 }
                 3 -> {
-                    tab.text = "Articles"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_news)
+                    tab.text = getString(R.string.main_tab_articles)
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_newspaper)
                 }
             }
         }.attach()

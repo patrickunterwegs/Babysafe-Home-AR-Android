@@ -10,6 +10,11 @@
 
     <string name="link_techbee" translatable="false">https://techbee.at</string>
 
+    <string name="main_tab_intro">Intro</string>
+    <string name="main_tab_checklist">Checklist</string>
+    <string name="main_tab_score">Score</string>
+    <string name="main_tab_articles">Articles</string>
+
     <string name="ar_drag_handle">Drag up/down</string>
     <string name="ar_found_dangers">Found dangers</string>
     <string name="ar_ignore_banned">Ignore banned dangers</string>
