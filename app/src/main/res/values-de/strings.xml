@@ -49,7 +49,7 @@
     <string name="score_all_banned_text">Du hast alle möglichen Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und den Mitigation Master Badge freigeschaltet! Eine App kann aber immer nur eine Hilfestellung bieten um mögliche Gefahren für %2$s zu finden. Mit dieser App kannst du maximal 90 Punkte erreichen. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!</string>
 
 
-    <string name="checklist_header">Entsperre mehr Sicherheits-Tipps indem du weitere Gefahren in deinem Zuhause findest!</string>
+    <string name="checklist_header">Entsperre Sicherheits-Tipps indem du Gefahren in deinem Zuhause findest!</string>
     <string name="checklist_unlock_info">Du hast 70 % der Tipps entsperrt, die du mit dieser App finden kannst. Du kannst jetzt die restlichen Tipps entsperren ohne sie in deinem Zuhause zu finden.</string>
     <string name="checklist_all_unlocked">Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!</string>
     <string name="checklist_item_shop">Shop</string>

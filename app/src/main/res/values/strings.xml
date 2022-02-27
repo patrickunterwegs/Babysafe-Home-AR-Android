@@ -49,7 +49,7 @@
     <string name="score_all_banned_header">Congratulations!</string>
     <string name="score_all_banned_text">You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! You have earned the Mitigation Master badge! However, an app can only guide you to find dangers for %2$s. With this app you can reach a maximum score of 90, it will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s! </string>
 
-    <string name="checklist_header">Unlock further baby security checks by finding potential security risk for your baby in your place!</string>
+    <string name="checklist_header">Unlock baby security checks by finding potential security risk for your baby in your place!</string>
     <string name="checklist_unlock_info">You have unlocked 70 % of all objects that you can find with this app. You can now unlock the remaining 30 % without finding them in your house.</string>
     <string name="checklist_all_unlocked">Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!</string>
     <string name="checklist_item_shop">Shop</string>
