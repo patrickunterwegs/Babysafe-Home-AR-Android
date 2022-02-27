@@ -3,8 +3,6 @@ package at.techbee.babysafe.ui
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
-import android.text.Html
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -20,9 +18,7 @@ import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.DialogFirstBannedBinding
 import at.techbee.babysafe.model.BabysafeModel
-import at.techbee.babysafe.wordpress.WPPost
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
@@ -42,8 +38,8 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
     override fun onBindViewHolder(holder: ChecklistItemHolder, pos: Int) {
 
         val curBabyDanger = currentList[pos]
-        holder.title.text = context.getString(curBabyDanger.title ?: return)
-        holder.description.text = context.getString(curBabyDanger.description ?: return, model.babyName)
+        holder.title.text = context.getString(curBabyDanger.title)
+        holder.description.text = context.getString(curBabyDanger.description, model.babyName)
 
         val babyDangerUri = try {
             Uri.parse(curBabyDanger.link?.let { context.getString(it) })
