@@ -129,6 +129,7 @@ class ScoreFragment : Fragment() {
                 binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, model.getProgress(), model.babyName)
             }
         }
+        binding?.scoreBottomImage?.visibility = View.VISIBLE
     }
 
 
