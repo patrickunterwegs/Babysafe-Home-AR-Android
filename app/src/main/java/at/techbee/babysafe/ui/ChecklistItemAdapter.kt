@@ -131,10 +131,10 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
             val subject = "TO BE DONE... Babysafe: ${context.getString(danger.title)}"
             putExtra(Intent.EXTRA_SUBJECT, subject)
-            var shareText = context.getString(danger.title) + System.lineSeparator()
-            shareText+= context.getString(danger.description)
-            shareText += System.lineSeparator() + System.lineSeparator()
-            shareText += "Brought to you by Babysafe <link>"
+            var shareText = "*" + context.getString(danger.title) + "*" + System.lineSeparator()
+            shareText+= context.getString(danger.description) + System.lineSeparator()
+            danger.link?.let { shareText+= context.getString(danger.link) + System.lineSeparator() }
+            shareText += System.lineSeparator() + "Brought to you by Babysafe <link>"
             putExtra(Intent.EXTRA_TEXT, shareText)
         }
         context.startActivity(shareIntent)
