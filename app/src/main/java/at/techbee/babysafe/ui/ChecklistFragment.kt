@@ -72,6 +72,11 @@ class ChecklistFragment : Fragment() {
                 binding.fragmentChecklistToptext.setText(R.string.checklist_header)
             }
         }
+
+        if(model.babyDangersUnlocked.isNullOrEmpty())
+            binding.fragmentChecklistArrows.visibility = View.VISIBLE
+        else
+            binding.fragmentChecklistArrows.visibility = View.GONE
     }
 
 

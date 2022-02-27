@@ -42,7 +42,9 @@
                 android:layout_marginStart="8dp"
                 android:src="@drawable/ic_cat_superman"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription"
+                android:importantForAccessibility="no"/>
 
             <Button
                 android:id="@+id/fragment_checklist_button_unlock"
@@ -70,10 +72,26 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/fragment_checklist_button_unlock"
-                tools:listitem="@layout/card_checklist_item" />
+                tools:listitem="@layout/card_checklist_item" >
+
+            </androidx.recyclerview.widget.RecyclerView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
+
+    <ImageView
+        android:id="@+id/fragment_checklist_arrows"
+        android:layout_width="300dp"
+        android:layout_height="150dp"
+        android:layout_marginBottom="30dp"
+        android:alpha="0.5"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_arrows"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="?attr/colorPrimaryVariant"
+        tools:ignore="ContentDescription,ImageContrastCheck" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
