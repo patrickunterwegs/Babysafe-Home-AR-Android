@@ -74,8 +74,8 @@ class MainActivity : AppCompatActivity() {
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
                     0 -> IntroFragment()
-                    1 -> ScoreFragment()
-                    2 -> ChecklistFragment()
+                    1 -> ChecklistFragment()
+                    2 -> ScoreFragment()
                     3 -> NewsFragment()
                     else -> IntroFragment()
                 }
@@ -89,12 +89,12 @@ class MainActivity : AppCompatActivity() {
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_ar)
                 }
                 1 -> {
-                    tab.text = "Score"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby2)
-                }
-                2 -> {
                     tab.text = "Checklist"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_list)
+                }
+                2 -> {
+                    tab.text = "Score"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_baby2)
                 }
                 3 -> {
                     tab.text = "Articles"
