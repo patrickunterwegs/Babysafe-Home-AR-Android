@@ -65,6 +65,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!--
     <ImageView
         android:id="@+id/ar_dog_find"
         android:layout_width="wrap_content"
@@ -74,7 +75,10 @@
         app:layout_anchorGravity="end"
         app:srcCompat="@drawable/ic_dog_find"
         tools:ignore="ContentDescription"
+        tools:visibility="visible"
+        android:visibility="gone"
         android:importantForAccessibility="no"/>
+-->
 
     <FrameLayout
         android:id="@+id/ar_bottom_sheet"
