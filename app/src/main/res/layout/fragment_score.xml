@@ -37,7 +37,8 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="?attr/colorPrimary"
                     app:srcCompat="@drawable/ic_badge_unlocked"
-                    tools:ignore="ContentDescription" />
+                    tools:ignore="ContentDescription"
+                    android:importantForAccessibility="no"/>
 
                 <ImageView
                     android:id="@+id/score_badge_unlocked"
