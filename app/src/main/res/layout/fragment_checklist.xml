@@ -39,12 +39,11 @@
                 android:id="@+id/fragment_checklist_header_image"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
-                android:layout_marginStart="8dp"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_cat_superman"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="ContentDescription"
-                android:importantForAccessibility="no"/>
+                tools:ignore="ContentDescription" />
 
             <Button
                 android:id="@+id/fragment_checklist_button_unlock"
@@ -53,17 +52,23 @@
                 android:layout_height="wrap_content"
                 android:text="@string/checklist_unlock_button"
                 android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="@+id/fragment_checklist_header_image"
-                app:layout_constraintEnd_toEndOf="@+id/fragment_checklist_header_image"
-                app:layout_constraintStart_toStartOf="@+id/fragment_checklist_header_image"
-                app:layout_constraintTop_toBottomOf="@+id/fragment_checklist_header_image"
+                app:layout_constraintEnd_toEndOf="@+id/fragment_checklist_toptext"
+                app:layout_constraintStart_toStartOf="@+id/fragment_checklist_toptext"
+                app:layout_constraintTop_toBottomOf="@+id/fragment_checklist_toptext"
                 tools:visibility="visible" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/fragment_checklist_top_barrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="fragment_checklist_button_unlock,fragment_checklist_header_image"
+                tools:layout_editor_absoluteY="1439dp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/fragment_checklist_recycler"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:layout_marginBottom="16dp"
                 android:layoutAnimation="@anim/layout_animation"
                 android:orientation="vertical"
@@ -71,7 +76,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/fragment_checklist_button_unlock"
+                app:layout_constraintTop_toBottomOf="@id/fragment_checklist_top_barrier"
                 tools:listitem="@layout/card_checklist_item" >
 
             </androidx.recyclerview.widget.RecyclerView>
