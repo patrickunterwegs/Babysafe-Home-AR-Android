@@ -33,6 +33,9 @@ class NotificationPublisher : BroadcastReceiver() {
         val articleList = WPPost.getFromResponse(JSONArray(articleCache))
         val articleListUnlocked = articleList.subList(articleList.size - articlesUnlocked, articleList.size)
 
+        prefs.edit().putInt(BabysafeModel.PREFS_MODEL_NUM_NEW_ARTICLES_UNLOCKED, 1).apply()
+
+
         if(articleListUnlocked.find {
             it.id == postId
             } != null)

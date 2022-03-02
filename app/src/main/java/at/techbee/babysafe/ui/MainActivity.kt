@@ -8,6 +8,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -20,6 +21,7 @@ import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.ActivityMainBinding
 import at.techbee.babysafe.databinding.FragmentAboutBinding
+import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
@@ -30,11 +32,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     private var settings: SharedPreferences? = null
+    private val model: BabysafeModel by viewModels()
 
 
     companion object {
         const val ARTICLES_NOTIFICATION_CHANNEL_ID = "articlesNotificationChannel"
-        const val TAB_POSITION_ARTICLES = 3
+
+        const val TAB_INDEX_INTRO = 0
+        const val TAB_INDEX_CHECKLIST = 1
+        const val TAB_INDEX_SCORE = 2
+        const val TAB_INDEX_ARTICLES = 3
 
         const val SETTING_BABY_NAME = "setting_baby_name"
         const val SETTING_THEME = "setting_theme"
@@ -73,10 +80,10 @@ class MainActivity : AppCompatActivity() {
 
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
-                    0 -> IntroFragment()
-                    1 -> ChecklistFragment()
-                    2 -> ScoreFragment()
-                    3 -> NewsFragment()
+                    TAB_INDEX_INTRO -> IntroFragment()
+                    TAB_INDEX_CHECKLIST -> ChecklistFragment()
+                    TAB_INDEX_SCORE -> ScoreFragment()
+                    TAB_INDEX_ARTICLES -> NewsFragment()
                     else -> IntroFragment()
                 }
             }
@@ -84,19 +91,19 @@ class MainActivity : AppCompatActivity() {
 
         TabLayoutMediator(binding.mainToolbarTabs, binding.mainPager) { tab, position ->
             when(position) {
-                0 -> {
+                TAB_INDEX_INTRO -> {
                     tab.text = getString(R.string.main_tab_intro)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_ar)
                 }
-                1 -> {
+                TAB_INDEX_CHECKLIST -> {
                     tab.text = getString(R.string.main_tab_checklist)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_checklist)
                 }
-                2 -> {
+                TAB_INDEX_SCORE -> {
                     tab.text = getString(R.string.main_tab_score)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_trophy)
                 }
-                3 -> {
+                TAB_INDEX_ARTICLES -> {
                     tab.text = getString(R.string.main_tab_articles)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_newspaper)
                 }
@@ -117,11 +124,26 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
+        model.resetNumNewDangers.observe(this) {
+            if(it)
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.removeBadge()
+        }
+        model.resetNumNewArticles.observe(this) {
+            if(it)
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_ARTICLES)?.removeBadge()
+        }
     }
 
     override fun onResume() {
         super.onResume()
         handleIntentExtras()
+
+        model.loadDangersFromPrefs()
+
+        if(model.numNewDangersUnlocked != 0)
+            binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.orCreateBadge?.number = model.numNewDangersUnlocked
+        if(model.numNewArticlesUnlocked != 0)
+            binding.mainToolbarTabs.getTabAt(TAB_INDEX_ARTICLES)?.orCreateBadge?.number = model.numNewArticlesUnlocked
     }
 
     /*
@@ -169,7 +191,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleIntentExtras() {
         if(intent.extras?.getBoolean("fromArticleNotification", false) == true) {
-            binding.mainPager.currentItem = TAB_POSITION_ARTICLES
+            binding.mainPager.currentItem = TAB_INDEX_ARTICLES
         }
     }
 

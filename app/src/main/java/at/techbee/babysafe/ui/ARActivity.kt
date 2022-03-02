@@ -242,8 +242,10 @@ class ARActivity :
             babyDangers.removeAll(currentBabyDangersBanned)
             babyDangers.addAll(currentBabyDangersBanned)
 
-            if(!model.babyDangersUnlocked.containsAll(babyDangers))                                        // Show a Toast if new Dangers were unlocked!
+            if(!model.babyDangersUnlocked.containsAll(babyDangers)) {                                        // Show a Toast if new Dangers were unlocked!
                 Toast.makeText(this, "New dangers unlocked!", Toast.LENGTH_SHORT).show()
+                model.updateNumNewDangersUnlocked(model.numNewDangersUnlocked + babyDangers.size)
+            }
 
             model.babyDangersCurrentlyDisplayed.postValue(babyDangers)
         }

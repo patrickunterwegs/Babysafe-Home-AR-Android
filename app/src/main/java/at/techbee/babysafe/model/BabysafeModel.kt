@@ -29,6 +29,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     private var articlesUnlocked: Int
     val articleListUnlocked = MutableLiveData<MutableList<WPPost>>(mutableListOf())
 
+    var numNewDangersUnlocked = prefs.getInt(PREFS_MODEL_NUM_NEW_DANGERS_UNLOCKED, 0)
+    var numNewArticlesUnlocked = prefs.getInt(PREFS_MODEL_NUM_NEW_ARTICLES_UNLOCKED, 0)
+    val resetNumNewDangers = MutableLiveData(false)
+    val resetNumNewArticles = MutableLiveData(false)
+
     var babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
     var babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
     val babyDangersCurrentlyDisplayed = MutableLiveData<MutableList<BabyDanger>>(mutableListOf())
@@ -46,6 +51,9 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         const val PREFS_MODEL_ARTICLES_UNLOCKED = "prefsBabysafeModelArticlesUnlocked"
         const val PREFS_MODEL_ARTICLES_CACHE = "prefsBabysafeModelArticleCache"
         const val PREFS_MODEL_ARTICLE_UNLOCK_TIME = "prefsBabysafeModelArticleUnlockTime"
+        const val PREFS_MODEL_NUM_NEW_DANGERS_UNLOCKED = "prefsBabysafeModelNumNewDangersUnlocked"
+        const val PREFS_MODEL_NUM_NEW_ARTICLES_UNLOCKED = "prefsBabysafeModelNumNewArticlesUnlocked"
+
     }
 
     init {
@@ -61,6 +69,10 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         // load Danger status
         babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
         babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
+
+        // load nums
+        numNewDangersUnlocked = prefs.getInt(PREFS_MODEL_NUM_NEW_DANGERS_UNLOCKED, 0)
+        numNewArticlesUnlocked = prefs.getInt(PREFS_MODEL_NUM_NEW_ARTICLES_UNLOCKED, 0)
 
         // move banned to the end
         babyDangersUnlocked.removeAll(babyDangersBanned)
@@ -175,4 +187,15 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putInt(PREFS_MODEL_ARTICLES_UNLOCKED, articlesUnlocked).apply()
         updateUnlockedArticleList()
     }
+
+    fun updateNumNewDangersUnlocked(num: Int) {
+        numNewDangersUnlocked = num
+        prefs.edit().putInt(PREFS_MODEL_NUM_NEW_DANGERS_UNLOCKED, numNewDangersUnlocked).apply()
+    }
+
+    fun updateNumNewArticlesUnlocked(num: Int) {
+        numNewArticlesUnlocked = num
+        prefs.edit().putInt(PREFS_MODEL_NUM_NEW_ARTICLES_UNLOCKED, numNewArticlesUnlocked).apply()
+    }
+
 }
