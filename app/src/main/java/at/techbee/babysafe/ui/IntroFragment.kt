@@ -44,16 +44,16 @@ class IntroFragment : Fragment() {
 
         val isDarkMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         if(isDarkMode) {
-            binding.introColorfabYellow.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary_yellow)))
-            binding.introColorfabBlue.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary_blue)))
-            binding.introColorfabGreen.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary_green)))
-            binding.introColorfabPink.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary)))
+            binding.introColorfabYellow.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primaryContainer_yellow)))
+            binding.introColorfabBlue.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primaryContainer_blue)))
+            binding.introColorfabGreen.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primaryContainer_green)))
+            binding.introColorfabPink.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primaryContainer)))
         }
         else {
-            binding.introColorfabYellow.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary_yellow)))
-            binding.introColorfabBlue.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary_blue)))
-            binding.introColorfabGreen.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary_green)))
-            binding.introColorfabPink.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary)))
+            binding.introColorfabYellow.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primaryContainer_yellow)))
+            binding.introColorfabBlue.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primaryContainer_blue)))
+            binding.introColorfabGreen.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primaryContainer_green)))
+            binding.introColorfabPink.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primaryContainer)))
         }
 
         binding.introNameEdittext.addTextChangedListener(object: TextWatcher {
