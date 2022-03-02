@@ -1,12 +1,15 @@
 package at.techbee.babysafe.ui
 
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.preference.PreferenceManager
@@ -39,6 +42,20 @@ class IntroFragment : Fragment() {
         binding.introColorfabGreen.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_GREEN)    }
         binding.introColorfabBlue.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_BLUE)    }
 
+        val isDarkMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        if(isDarkMode) {
+            binding.introColorfabYellow.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary_yellow)))
+            binding.introColorfabBlue.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary_blue)))
+            binding.introColorfabGreen.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary_green)))
+            binding.introColorfabPink.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_dark_primary)))
+        }
+        else {
+            binding.introColorfabYellow.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary_yellow)))
+            binding.introColorfabBlue.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary_blue)))
+            binding.introColorfabGreen.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary_green)))
+            binding.introColorfabPink.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primary)))
+        }
+
         binding.introNameEdittext.addTextChangedListener(object: TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {    }
             override fun onTextChanged(text: CharSequence?, p1: Int, p2: Int, p3: Int) {
@@ -46,7 +63,7 @@ class IntroFragment : Fragment() {
             }
             override fun afterTextChanged(p0: Editable?) {  }
         })
-        binding.introNameEdittext.setOnFocusChangeListener { view, b ->
+        binding.introNameEdittext.setOnFocusChangeListener { _, _ ->
             if(model.babyName.isBlank()) {
                 model.babyName = getString(R.string.intro_default_baby_name)
                 binding.introNameEdittext.setText(R.string.intro_default_baby_name)

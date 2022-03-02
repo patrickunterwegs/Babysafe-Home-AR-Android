@@ -121,7 +121,6 @@
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="@color/md_theme_dark_onPrimaryContainer_yellow"
                         app:fabSize="mini"
                         tools:ignore="ContentDescription" />
 
@@ -130,7 +129,6 @@
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="@color/md_theme_dark_onPrimaryContainer_blue"
                         app:fabSize="mini"
                         tools:ignore="ContentDescription" />
 
@@ -139,7 +137,6 @@
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="@color/md_theme_dark_onPrimaryContainer_green"
                         app:fabSize="mini"
                         tools:ignore="ContentDescription" />
 
@@ -148,7 +145,6 @@
                         style="@style/Widget.MaterialComponents.ExtendedFloatingActionButton.Icon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="@color/md_theme_dark_onPrimaryContainer"
                         app:fabSize="mini"
                         tools:ignore="ContentDescription" />
 
