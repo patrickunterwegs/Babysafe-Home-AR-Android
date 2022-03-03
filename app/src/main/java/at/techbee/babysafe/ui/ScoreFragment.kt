@@ -100,6 +100,8 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeBannedSparkle?.playAnimation()
         if(model.articleListUnlocked.value?.size ?:0 >= 10 && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
+        if(model.getProgress() == 100)
+            binding?.scoreStarblast?.playAnimation()
 
 
         binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)

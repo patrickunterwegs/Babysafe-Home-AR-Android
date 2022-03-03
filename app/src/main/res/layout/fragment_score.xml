@@ -218,6 +218,20 @@
                     tools:ignore="ContentDescription"
                     android:importantForAccessibility="no"/>
 
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/score_starblast"
+                    android:layout_width="500dp"
+                    android:layout_height="500dp"
+                    android:layout_margin="-32dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/score_progressbar"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/score_progressbar"
+                    app:lottie_autoPlay="false"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/starblast"
+                    tools:ignore="ContentDescription"
+                    android:importantForAccessibility="no"/>
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/score_progressbar_fullcircle"
