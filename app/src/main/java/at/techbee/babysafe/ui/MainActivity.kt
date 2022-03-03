@@ -212,7 +212,6 @@ class MainActivity : AppCompatActivity() {
         return true
     }
 
-
     private fun openDisclaimerDialog(): Boolean {
 
         MaterialAlertDialogBuilder(this)
@@ -228,11 +227,9 @@ class MainActivity : AppCompatActivity() {
         val shareIntent = Intent().apply {
             action = Intent.ACTION_SEND
             type = "text/plain"
-            val subject = "Check out Babysafe!"
+            val subject = getString(R.string.share_app_subject)
             putExtra(Intent.EXTRA_SUBJECT, subject)
-            var shareText = "Look what great app I have found: Babysafe!" + System.lineSeparator()
-            shareText+= "It hepls you to make your home a safer place for your Baby." + System.lineSeparator()
-            shareText+= "Check it out here: <Link>"
+            val shareText = getString(R.string.share_app_text)
             putExtra(Intent.EXTRA_TEXT, shareText)
         }
         startActivity(shareIntent)

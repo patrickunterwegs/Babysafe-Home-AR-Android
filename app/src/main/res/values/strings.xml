@@ -23,6 +23,9 @@
     <string name="share_subject">Babysafe: %1$s</string>
     <string name="share_brought_to_you_by">Brought to you by Babysafe:\nhttps://babysafe.techbee.at</string>
 
+    <string name="share_app_subject">Check out Babysafe!</string>
+    <string name="share_app_text">Look what great app I have found: *Babysafe*!\nIt hepls you to make your home a safer place for your Baby.\nCheck it out here:\nhttps://babysafe.techbee.at</string>
+
     <string name="about_app_terms">Terms &amp; Conditions</string>
     <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
     <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
