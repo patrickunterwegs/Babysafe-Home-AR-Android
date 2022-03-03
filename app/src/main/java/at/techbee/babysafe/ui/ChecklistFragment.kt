@@ -63,9 +63,13 @@ class ChecklistFragment : Fragment() {
                 binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
                 binding.fragmentChecklistToptext.setText(R.string.checklist_unlock_info)
             }
-            model.babyDangersUnlocked.size == BabyDanger.values().size -> {
+            model.babyDangersUnlocked.size == BabyDanger.values().size && model.babyDangersBanned.size < BabyDanger.values().size -> {
                 binding.fragmentChecklistButtonUnlock.visibility = View.GONE
                 binding.fragmentChecklistToptext.setText(R.string.checklist_all_unlocked)
+            }
+            model.babyDangersUnlocked.size == BabyDanger.values().size && model.babyDangersBanned.size == BabyDanger.values().size -> {
+                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+                binding.fragmentChecklistToptext.setText(R.string.checklist_all_banned)
             }
             else -> {
                 binding.fragmentChecklistButtonUnlock.visibility = View.GONE
