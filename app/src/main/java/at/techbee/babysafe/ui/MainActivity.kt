@@ -215,7 +215,6 @@ class MainActivity : AppCompatActivity() {
     private fun openDisclaimerDialog(): Boolean {
 
         MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.dialog_disclaimer_title)
             .setView(R.layout.dialog_disclaimer)
             .setPositiveButton(R.string.close) { _, _ ->
             }
