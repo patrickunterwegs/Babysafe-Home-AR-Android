@@ -62,7 +62,8 @@
                 android:layout_marginTop="8dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_fire" />
+                app:srcCompat="@drawable/ic_fire"
+                tools:ignore="ContentDescription" />
 
             <ImageView
                 android:id="@+id/checklist_item_checkbox_checked"
@@ -75,7 +76,8 @@
                 app:layout_constraintTop_toTopOf="@+id/checklist_item_checkbox"
                 app:srcCompat="@drawable/ic_thumb_up"
                 app:tint="?attr/colorPrimary"
-                tools:visibility="visible" />
+                tools:visibility="visible"
+                android:contentDescription="@string/checklist_banned_icon_content_desc" />
 
             <TextView
                 android:id="@+id/checklist_item_description"

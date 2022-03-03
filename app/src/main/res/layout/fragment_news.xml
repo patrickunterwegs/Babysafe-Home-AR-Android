@@ -23,7 +23,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="8dp"
-                android:text="Come back daily to unlock new articles!"
+                android:text="@string/articles_header_info"
                 android:textAlignment="center"
                 app:layout_constraintBottom_toBottomOf="@+id/fragment_news_header_image"
                 app:layout_constraintEnd_toStartOf="@+id/fragment_news_header_image"

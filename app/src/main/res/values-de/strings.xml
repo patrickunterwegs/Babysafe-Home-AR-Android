@@ -6,6 +6,7 @@
 
     <string name="close">Schließen</string>
     <string name="share">Teilen</string>
+    <string name="open_link">Link öffnen</string>
     <string name="start_ar_view">AR Ansicht starten</string>
 
     <string name="main_tab_intro">Intro</string>
@@ -63,9 +64,10 @@
     <string name="checklist_unlock_button">Freischalten</string>
     <string name="checklist_dialog_first_banned_title">Erste Gefahr gebannt!</string>
     <string name="checklist_dialog_first_banned_message">Super! Du hast die erste Gefahr für %1$s als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!\nÜbrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!</string>
+    <string name="checklist_banned_icon_content_desc">Gefahr gebannt</string>
 
     <string name="dialog_disclaimer_title">Haftungsausschluss</string>
-    <string name="dialog_disclaimer_message">Was auch immer passiert, es ist eh deine Schuld!!! ;-) TBD</string>
+    <string name="dialog_disclaimer_message">Babysafe kann Tipps geben und das Bewusstsein für Sicherheit von Babys stärken. Auch wenn Gefahren in dieser App als gebannt markiert werden, kann keine Garantie gegeben werden, dass nicht trotzdem etwas passieren kann. Halte die Augen offen, jedes Zuhause hat auch individuelle Gefahren für kleine Wonneproppen und es ist deine Aufgabe dein Zuhause zu einem sicheren Ort für dein Baby zu machen!</string>
     <string name="dialog_ignore_banned_message">Wenn du diese Option aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, deren Gefahren bereits als gebannt markiert wurden.</string>
     <string name="dialog_camera_permission_denied_title">Kamera-Berechtigung erforderlich</string>
     <string name="dialog_camera_permission_denied_message">Diese App nutzt Augmented Reality um Objekte in deinem Haus zu erkennen. Um dieses Feature zu nutzen, vergib bitte die Zugriffsberechtigung auf deine Kamera.</string>
@@ -83,6 +85,7 @@
     <string name="articles_notification_title">Neuer Artikel verfügbar!</string>
     <string name="articles_notification_firstreminder_title">Ein neuer Artikel wartet auf dich!</string>
     <string name="articles_notification_secondreminder_title">Verpasse nicht den neuesten Artikel!</string>
+    <string name="articles_header_info">Schau jeden Tag vorbei um neue Artikel zu entsperren!</string>
 
 
     <string name="danger_power_title">Steckdosen sichern</string>

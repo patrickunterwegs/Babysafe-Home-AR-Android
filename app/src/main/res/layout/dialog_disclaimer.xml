@@ -22,7 +22,6 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        tools:text="@string/checklist_dialog_first_banned_message"
         android:textAlignment="center"
         android:text="@string/dialog_disclaimer_message"
         app:layout_constraintEnd_toEndOf="parent"
