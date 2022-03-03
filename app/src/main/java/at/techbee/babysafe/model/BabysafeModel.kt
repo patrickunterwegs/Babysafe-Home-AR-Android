@@ -54,6 +54,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         const val PREFS_MODEL_NUM_NEW_DANGERS_UNLOCKED = "prefsBabysafeModelNumNewDangersUnlocked"
         const val PREFS_MODEL_NUM_NEW_ARTICLES_UNLOCKED = "prefsBabysafeModelNumNewArticlesUnlocked"
 
+        const val MAX_SCORE = 100
     }
 
     init {
@@ -83,13 +84,13 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * @return A weighted score based on babyDangersBanned, babyDangersUnlocked and articlesUnlocked
      */
     fun getProgress(): Int {
-        val scoreBannedWeight = 0.4F
-        val scoreUnlockedWeight = 0.3F
-        val scoreArticlesWeight = 0.3F
+        val maxScoreBanned = 0.4F * MAX_SCORE
+        val maxScoreUnlocked = 0.3F * MAX_SCORE
+        val maxScoreArticles = 0.3F * MAX_SCORE
 
-        return (getUnlockedProgress()*100*scoreUnlockedWeight +
-                getBannedProgress()*100*scoreBannedWeight +
-                getArticlesProgress()*100*scoreArticlesWeight
+        return (getUnlockedProgress()*maxScoreUnlocked +
+                getBannedProgress()*maxScoreBanned +
+                getArticlesProgress()*maxScoreArticles
                 ).toInt()
     }
 

@@ -100,7 +100,7 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeBannedSparkle?.playAnimation()
         if(model.articleListUnlocked.value?.size ?:0 >= 10 && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
-        if(model.getProgress() == 100)
+        if(model.getProgress() == BabysafeModel.MAX_SCORE)
             binding?.scoreStarblast?.playAnimation()
 
 
