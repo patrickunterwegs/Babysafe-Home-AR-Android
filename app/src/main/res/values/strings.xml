@@ -18,6 +18,10 @@
     <string name="ar_drag_handle">Drag up/down</string>
     <string name="ar_found_dangers">Found dangers</string>
     <string name="ar_ignore_banned">Ignore banned dangers</string>
+    <string name="ar_toast_new_dangers_unlocked">New dangers unlocked!</string>
+
+    <string name="share_subject">Babysafe: %1$s</string>
+    <string name="share_brought_to_you_by">Brought to you by Babysafe:\nhttps://babysafe.techbee.at</string>
 
     <string name="about_app_terms">Terms &amp; Conditions</string>
     <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>

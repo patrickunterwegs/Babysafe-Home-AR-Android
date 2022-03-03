@@ -2,8 +2,6 @@ package at.techbee.babysafe.objectdetection
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Rect
-import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import com.google.mlkit.vision.camera.CameraXSource
@@ -29,7 +27,7 @@ class GraphicOverlay(context: Context, attrs: AttributeSet) : View(context, attr
     private var widthScaleFactor = 1.0f
     private var previewHeight: Int = 0
     private var heightScaleFactor = 1.0f
-    val graphics = ArrayList<Graphic>()
+    private val graphics = ArrayList<Graphic>()
 
     /**
      * Base class for a custom graphics object to be rendered within the graphic overlay. Subclass
@@ -71,16 +69,7 @@ class GraphicOverlay(context: Context, attrs: AttributeSet) : View(context, attr
     fun translateX(x: Float): Float = x * widthScaleFactor
     fun translateY(y: Float): Float = y * heightScaleFactor
 
-    /**
-     * Adjusts the `rect`'s coordinate from the preview's coordinate system to the view
-     * coordinate system.
-     */
-    fun translateRect(rect: Rect) = RectF(
-        translateX(rect.left.toFloat()),
-        translateY(rect.top.toFloat()),
-        translateX(rect.right.toFloat()),
-        translateY(rect.bottom.toFloat())
-    )
+
 
     /** Draws the overlay with its associated graphic objects.  */
     override fun onDraw(canvas: Canvas) {

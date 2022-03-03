@@ -52,18 +52,6 @@ internal class ObjectDotAnimator(graphicOverlay: GraphicOverlay) {
         animatorSet.playTogether(dotScaleUpAnimator, dotScaleDownAnimator, dotFadeInAnimator)
     }
 
-    fun start() {
-        if (!animatorSet.isRunning) {
-            animatorSet.start()
-        }
-    }
-
-    fun cancel() {
-        animatorSet.cancel()
-        radiusScale = 0f
-        alphaScale = 0f
-    }
-
     companion object {
         // All these time constants are in millisecond unit.
         private const val DURATION_DOT_SCALE_UP_MS: Long = 217

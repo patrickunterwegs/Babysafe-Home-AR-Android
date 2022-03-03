@@ -1,7 +1,10 @@
 package at.techbee.babysafe.wordpress
 
+import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import at.techbee.babysafe.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -76,5 +79,24 @@ data class WPPost(
                 null
             }
         }
+    }
+
+    fun getShareIntent(context: Context): Intent {
+
+        val shareIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            type = "text/plain"
+            val subject = context.getString(R.string.share_subject, title)
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            var shareText = title + System.lineSeparator()
+            shareText+= if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N)
+                android.text.Html.fromHtml(content, android.text.Html.FROM_HTML_SEPARATOR_LINE_BREAK_PARAGRAPH or android.text.Html.FROM_HTML_MODE_COMPACT)
+            else
+                android.text.Html.fromHtml(content)
+            shareText += System.lineSeparator() + System.lineSeparator()
+            shareText += context.getString(R.string.share_brought_to_you_by)
+            putExtra(Intent.EXTRA_TEXT, shareText)
+        }
+        return shareIntent
     }
 }

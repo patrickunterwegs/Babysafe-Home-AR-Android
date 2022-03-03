@@ -49,16 +49,6 @@ class NewsFragment : Fragment() {
         binding.fragmentNewsRecycler.adapter = newsItemAdapter
         binding.fragmentNewsRecycler.scheduleLayoutAnimation()
 
-        /*
-        binding.fragmentNewsSwiperefresh.setOnRefreshListener {
-            model.loadBlogPosts()
-        }
-
-        model.isRefreshingArticles.observe(viewLifecycleOwner) {
-            binding.fragmentNewsSwiperefresh.isRefreshing = it
-        }
-         */
-
         model.articleListUnlocked.observe(viewLifecycleOwner) {
             newsItemAdapter.submitList(it)
         }

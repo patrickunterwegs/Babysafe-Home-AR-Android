@@ -1,5 +1,8 @@
 package at.techbee.babysafe
 
+import android.content.Context
+import android.content.Intent
+
 
 enum class BabyDanger(
     val objectIds: List<Int>,
@@ -145,4 +148,20 @@ enum class BabyDanger(
             return dangers.toSet()
         }
     }
+
+
+    fun getShareIntent(context: Context, babyName: String) = Intent().apply {
+            action = Intent.ACTION_SEND
+            type = "text/plain"
+
+            val titleString = context.getString(title)
+            val subject = context.getString(R.string.share_subject, titleString)
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
+            shareText+= context.getString(description, babyName) + System.lineSeparator()
+            link?.let { shareText+= context.getString(link) + System.lineSeparator() }
+            shareText += System.lineSeparator()
+            shareText += context.getString(R.string.share_brought_to_you_by)
+            putExtra(Intent.EXTRA_TEXT, shareText)
+        }
 }

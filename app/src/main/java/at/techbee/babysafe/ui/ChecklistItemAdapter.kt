@@ -56,12 +56,11 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             holder.shoplinkButton.visibility = View.VISIBLE
         }
         else {
-            //holder.shoplinkChip.visibility = View.GONE
             holder.shoplinkButton.visibility = View.GONE
         }
 
         holder.shareButton.setOnClickListener {
-            startShareIntent(curBabyDanger)
+            context.startActivity(curBabyDanger.getShareIntent(context, model.babyName))
         }
 
         holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
@@ -112,27 +111,8 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         dialogBinding.dialogFirstBannedText.text =  context.getString(R.string.checklist_dialog_first_banned_message, model.babyName)
 
         MaterialAlertDialogBuilder(context)
-            //.setTitle(R.string.checklist_dialog_first_banned_title)
             .setView(dialogBinding.root)
             .setPositiveButton(R.string.close) { _, _ -> return@setPositiveButton  }
             .show()
-    }
-
-
-    private fun startShareIntent(danger: BabyDanger) {
-
-        val shareIntent = Intent().apply {
-            action = Intent.ACTION_SEND
-            type = "text/plain"
-
-            val subject = "TO BE DONE... Babysafe: ${context.getString(danger.title)}"
-            putExtra(Intent.EXTRA_SUBJECT, subject)
-            var shareText = "*" + context.getString(danger.title) + "*" + System.lineSeparator()
-            shareText+= context.getString(danger.description, model.babyName) + System.lineSeparator()
-            danger.link?.let { shareText+= context.getString(danger.link) + System.lineSeparator() }
-            shareText += System.lineSeparator() + "Brought to you by Babysafe <link>"
-            putExtra(Intent.EXTRA_TEXT, shareText)
-        }
-        context.startActivity(shareIntent)
     }
 }
