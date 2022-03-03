@@ -85,14 +85,12 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     fun getProgress(): Int {
         val scoreBannedWeight = 0.4F
         val scoreUnlockedWeight = 0.3F
-        val scoreArticlesWeight = 0.2F
-        // 10 % open, only 90 % can be reached
+        val scoreArticlesWeight = 0.3F
 
-        val scoreBanned = (babyDangersBanned.size.toFloat() / BabyDanger.values().size.toFloat() * 100)
-        val scoreUnlocked = (babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() * 100)
-        val scoreArticles = (articlesUnlocked.toFloat() / articleList.size.toFloat() * 100)
-
-        return (scoreBanned * scoreBannedWeight + scoreUnlocked * scoreUnlockedWeight + scoreArticles * scoreArticlesWeight).toInt()
+        return (getUnlockedProgress()*100*scoreUnlockedWeight +
+                getBannedProgress()*100*scoreBannedWeight +
+                getArticlesProgress()*100*scoreArticlesWeight
+                ).toInt()
     }
 
     /**
@@ -197,5 +195,9 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         numNewArticlesUnlocked = num
         prefs.edit().putInt(PREFS_MODEL_NUM_NEW_ARTICLES_UNLOCKED, numNewArticlesUnlocked).apply()
     }
+
+    fun getUnlockedProgress() = babyDangersUnlocked.size.toFloat() / BabyDanger.values().size
+    fun getBannedProgress() = babyDangersBanned.size.toFloat() / BabyDanger.values().size
+    fun getArticlesProgress() = articlesUnlocked.toFloat() / articleList.size
 
 }

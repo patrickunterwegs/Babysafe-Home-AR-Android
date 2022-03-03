@@ -1,7 +1,9 @@
 package at.techbee.babysafe.ui
 
+import android.graphics.drawable.ClipDrawable
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,6 +17,7 @@ import at.techbee.babysafe.BabyDanger
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.FragmentScoreBinding
 import at.techbee.babysafe.model.BabysafeModel
+
 
 /**
  * A simple [Fragment] subclass as the second destination in the navigation.
@@ -75,9 +78,21 @@ class ScoreFragment : Fragment() {
             binding?.scoreFireworks?.playAnimation()
         }
 
-        binding?.scoreBadgeUnlocked?.visibility = if(model.babyDangersUnlocked.size == BabyDanger.values().size)  View.VISIBLE else View.INVISIBLE
-        binding?.scoreBadgeBanned?.visibility = if(model.babyDangersBanned.size == BabyDanger.values().size) View.VISIBLE else View.INVISIBLE
-        binding?.scoreBadgeArticles?.visibility = if(model.articleListUnlocked.value?.size ?:0 >= 10 && model.articleList.isNotEmpty()) View.VISIBLE else View.INVISIBLE
+        ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getUnlockedProgress() * 10000).toInt()
+            binding?.scoreBadgeUnlocked?.setImageDrawable(this)
+            binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
+        }
+        ClipDrawable(binding?.scoreBadgeBanned?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getBannedProgress() * 10000).toInt()
+            binding?.scoreBadgeBanned?.setImageDrawable(this)
+            binding?.scoreBadgeBanned?.visibility = View.VISIBLE
+        }
+        ClipDrawable(binding?.scoreBadgeArticles?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getArticlesProgress() * 10000).toInt()
+            binding?.scoreBadgeArticles?.setImageDrawable(this)
+            binding?.scoreBadgeArticles?.visibility = View.VISIBLE
+        }
 
         if(model.babyDangersUnlocked.size == BabyDanger.values().size)
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
@@ -85,6 +100,7 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeBannedSparkle?.playAnimation()
         if(model.articleListUnlocked.value?.size ?:0 >= 10 && model.articleList.isNotEmpty())
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
+
 
         binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
         binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, model.getProgress(), model.babyName)
