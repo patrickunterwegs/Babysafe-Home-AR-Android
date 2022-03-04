@@ -16,6 +16,11 @@
     <string name="main_tab_score">Score</string>
     <string name="main_tab_articles">Articles</string>
 
+    <string name="about_tab_app">App</string>
+    <string name="about_tab_libraries">Libraries</string>
+    <string name="about_tab_attributions">Attributions</string>
+    <string name="about_tab_thanks">Thanks</string>
+
     <string name="ar_drag_handle">Drag up/down</string>
     <string name="ar_found_dangers">Found dangers</string>
     <string name="ar_ignore_banned">Ignore banned dangers</string>
@@ -81,6 +86,8 @@
     <string name="menu_main_bottombar_support">Support</string>
     <string name="menu_main_bottombar_disclaimer">Disclaimer</string>
     <string name="menu_main_bottombar_recommend">Recommend app</string>
+
+    <string name="menu_about_bottombar_back">Back</string>
 
 
     <string name="articles_notification_channel_name">Articles Notification Channel</string>

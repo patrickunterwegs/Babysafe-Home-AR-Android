@@ -29,6 +29,9 @@
         <activity
             android:name="at.techbee.babysafe.ui.ARActivity"
             android:exported="false"/>
+        <activity
+            android:name="at.techbee.babysafe.ui.AboutActivity"
+            android:exported="false"/>
 
         <meta-data
             android:name="preloaded_fonts"

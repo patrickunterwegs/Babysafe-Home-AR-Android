@@ -17,10 +17,8 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.ActivityMainBinding
-import at.techbee.babysafe.databinding.FragmentAboutBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -116,7 +114,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.mainBottomBar.setOnMenuItemClickListener { menuItem ->
             when(menuItem.itemId) {
-                R.id.menu_main_bottombar_about -> openAboutDialog()
+                R.id.menu_main_bottombar_about -> startActivity(Intent(this, AboutActivity::class.java))
                 R.id.menu_main_bottombar_disclaimer -> openDisclaimerDialog()
                 R.id.menu_main_bottombar_support -> this.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://babysafe.techbee.at/support")))
                 R.id.menu_main_bottombar_recommend -> startRecommendIntent()
@@ -193,23 +191,6 @@ class MainActivity : AppCompatActivity() {
         if(intent.extras?.getBoolean("fromArticleNotification", false) == true) {
             binding.mainPager.currentItem = TAB_INDEX_ARTICLES
         }
-    }
-
-    private fun openAboutDialog(): Boolean {
-
-        val aboutBinding = FragmentAboutBinding.inflate(layoutInflater, this.binding.root, false)
-        aboutBinding.aboutAppTechbeeLogo.setOnClickListener {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link_techbee))))
-        }
-        aboutBinding.aboutAppVersion.text = getString(R.string.about_app_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
-        aboutBinding.aboutAppCodename.text = getString(R.string.about_app_codename, BuildConfig.versionCodename)
-
-        MaterialAlertDialogBuilder(this)
-            .setView(aboutBinding.root)
-            .setPositiveButton(R.string.close) { _, _ ->
-            }
-            .show()
-        return true
     }
 
     private fun openDisclaimerDialog(): Boolean {

@@ -38,12 +38,12 @@
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
         app:layout_dodgeInsetEdges="all" />
 
-
+<!--
     <include
         layout="@layout/activity_main_navcontent"
         android:visibility="gone"
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior" />
-
+-->
     <com.google.android.material.bottomappbar.BottomAppBar
         android:id="@+id/main_bottom_bar"
         android:layout_width="match_parent"

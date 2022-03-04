@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
+    id 'com.mikepenz.aboutlibraries.plugin'
 }
 
 android {
@@ -46,8 +47,6 @@ android {
 }
 
 dependencies {
-
-
     //support for java.time for older Android versions (<O)
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:1.1.5")
 
@@ -86,6 +85,9 @@ dependencies {
     // Volley for simple network requests
     implementation("com.android.volley:volley:1.2.1")
 
+    // about libraries
+    implementation "com.mikepenz:aboutlibraries-core:10.0.0-rc02"
+    implementation "com.mikepenz:aboutlibraries:10.0.0-rc02"
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20180813'
