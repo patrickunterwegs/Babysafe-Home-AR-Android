@@ -63,17 +63,6 @@
                     android:textAlignment="center"
                     tools:text="Codename: Babysafe rulz" />
 
-                <!--
-                        <com.google.android.material.textview.MaterialTextView
-                            android:id="@+id/about_app_build_time"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:layout_marginBottom="16dp"
-                            android:textAlignment="center"
-                            tools:text="Compiled on May 30, 2021" />
-                            -->
-
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/about_app_terms_text"
                     android:layout_width="match_parent"
@@ -82,7 +71,6 @@
                     android:autoLink="web"
                     android:gravity="center"
                     android:text="@string/about_app_terms"
-                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -95,8 +83,7 @@
                     android:autoLink="web"
                     android:gravity="center"
                     android:minHeight="48dp"
-                    android:text="@string/about_app_terms_link"
-                    android:textSize="16sp" />
+                    android:text="@string/about_app_terms_link" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/about_app_copyright"
@@ -120,12 +107,48 @@
                     android:id="@+id/about_app_techbee_logo"
                     android:layout_width="150dp"
                     android:layout_height="100dp"
-                    android:layout_marginBottom="16dp"
-                    android:autoLink="web"
+                    android:layout_margin="8dp"
                     android:contentDescription="@string/link_techbee"
                     android:textAlignment="center"
-                    app:srcCompat="@drawable/logo_techbee" />
+                    app:srcCompat="@drawable/logo_techbee"
+                    android:importantForAccessibility="no" />
 
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/about_link_techbee"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/link_techbee"
+                    android:autoLink="web"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:textAlignment="center"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/about_in_collab_with"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:text="@string/about_app_in_collab_with"
+                    android:textAlignment="center" />
+
+                <ImageView
+                    android:id="@+id/about_app_congeso_logo"
+                    android:layout_width="150dp"
+                    android:layout_height="100dp"
+                    android:layout_margin="8dp"
+                    android:textAlignment="center"
+                    app:srcCompat="@drawable/ic_congeso"
+                    android:importantForAccessibility="no"/>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/about_link_congeso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/link_congeso"
+                    android:autoLink="web"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:textAlignment="center" />
             </LinearLayout>
 
         </androidx.core.widget.NestedScrollView>
