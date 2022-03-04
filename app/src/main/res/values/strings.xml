@@ -88,7 +88,7 @@
     <string name="menu_main_bottombar_settings">Settings</string>
     <string name="menu_main_bottombar_support">Support</string>
     <string name="menu_main_bottombar_disclaimer">Disclaimer</string>
-    <string name="menu_main_bottombar_recommend">Recommend app</string>
+    <string name="menu_main_bottombar_recommend">Recommend</string>
 
     <string name="menu_about_bottombar_back">Back</string>
 
