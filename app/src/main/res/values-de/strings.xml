@@ -17,7 +17,7 @@
 
     <string name="about_tab_app">App</string>
     <string name="about_tab_libraries">Libraries</string>
-    <string name="about_tab_attributions">Erwähnungen</string>
+    <string name="about_tab_attributions">Nennungen</string>
     <string name="about_tab_thanks">Dank</string>
 
     <string name="ar_drag_handle">Nach oben/unten ziehen</string>
