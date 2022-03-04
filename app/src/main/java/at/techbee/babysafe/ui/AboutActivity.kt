@@ -47,12 +47,9 @@ class AboutActivity : AppCompatActivity() {
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
                     TAB_INDEX_ABOUT -> AboutFragment()
-                    TAB_INDEX_LICENSES -> LibsBuilder()
-                        .withLicenseShown(true)
-                        .withVersionShown(true)
-                        .supportFragment()
-                    TAB_INDEX_ATTRIBUTIONS -> AboutFragment()
-                    TAB_INDEX_THANKS -> AboutFragment()
+                    TAB_INDEX_LICENSES -> LibsBuilder().withLicenseShown(true).withVersionShown(true).supportFragment()
+                    TAB_INDEX_ATTRIBUTIONS -> Fragment(R.layout.fragment_attributions)
+                    TAB_INDEX_THANKS -> Fragment(R.layout.fragment_thanks)
                     else -> AboutFragment()
                 }
             }

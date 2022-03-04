@@ -97,6 +97,10 @@
     <string name="articles_notification_secondreminder_title">Don\'t miss your unlocked article!</string>
     <string name="articles_header_info">Come back daily to unlock new articles!</string>
 
+    <string name="thanks_header">Special thanks</string>
+    <string name="thanks_text">Thanks to Sophie-Katharina for your cheerful smiles, random requests to speak and your inspiration for this app! :-)</string>
+    <string name="attributions_header">Attributions</string>
+    <string name="attributions_text">To be done</string>
 
     <string name="danger_power_title">Steckdosen sichern</string>
     <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose, daher besteht eine besonder Gefahr eines tötlichen Stromschlags, verwende Steckdosensicherungen die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesichterten Steckdosen in deiner Wohung</string>
