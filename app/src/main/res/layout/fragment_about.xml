@@ -94,6 +94,15 @@
             android:textAlignment="center"
             android:textSize="16sp" />
 
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/about_app_all_rights_reserved"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:autoLink="web"
+            android:text="@string/about_app_all_rights_reserved"
+            android:textAlignment="center"
+            android:textSize="16sp" />
+
         <ImageView
             android:id="@+id/about_app_techbee_logo"
             android:layout_width="150dp"
