@@ -90,7 +90,7 @@
     <string name="menu_main_bottombar_disclaimer">Disclaimer</string>
     <string name="menu_main_bottombar_recommend">Recommend</string>
 
-    <string name="menu_about_bottombar_back">Back</string>
+    <string name="menu_about_bottombar_back">Go back</string>
 
 
     <string name="articles_notification_channel_name">Articles Notification Channel</string>
