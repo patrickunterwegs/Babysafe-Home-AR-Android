@@ -2,6 +2,7 @@ package at.techbee.babysafe.ui
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.BlurMaskFilter
 import android.net.Uri
 import android.util.Log
 import android.view.LayoutInflater
@@ -14,8 +15,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.R
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.databinding.DialogFirstBannedBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
@@ -83,6 +84,15 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             if(model.babyDangersBanned.isEmpty())
                 showFirstDangerBannedDialog()
             model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
+        }
+
+        if(curBabyDanger == BabyDanger.FURNITURE_DRAWER) {
+            val radiusDesc: Float = holder.description.textSize / 3
+            val filterDesc = BlurMaskFilter(radiusDesc, BlurMaskFilter.Blur.NORMAL)
+            holder.description.paint.maskFilter = filterDesc
+            val radiusTitle: Float = holder.description.textSize / 3
+            val filterTitle = BlurMaskFilter(radiusTitle, BlurMaskFilter.Blur.NORMAL)
+            holder.title.paint.maskFilter = filterTitle
         }
 
         holder.setIsRecyclable(false)
