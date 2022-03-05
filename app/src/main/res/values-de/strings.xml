@@ -50,8 +50,8 @@
     <string name="score_badge_articles">Responsible Reader</string>
     <string name="score_score_header">Babysafe Punkte</string>
 
-    <string name="score_nothing_unlocked_header">Oh oh</string>
-    <string name="score_nothing_unlocked_text">Du hast noch keine Gefahren freigeschaltet. Starte die Kameraansicht und schalte alle möglichen Gefahren für %2$s frei!</string>
+    <string name="score_nothing_unlocked_header">Auf geht\'s!</string>
+    <string name="score_nothing_unlocked_text">Der erste Schritt ist getan, du hast Babysafe installiert und damit die ersten 10 Punkte verdient! Starte die Kameraansicht, schalte alle möglichen Gefahren für %2$s frei um weiter Punkte zu erzielen!</string>
     <string name="score_first_unlocked_header">Toller Start!</string>
     <string name="score_first_unlocked_text">Du hast einige mögliche Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!</string>
     <string name="score_half_unlocked_header">Gut gemacht!</string>
@@ -61,7 +61,7 @@
     <string name="score_half_banned_header">Großartig!</string>
     <string name="score_half_banned_text">Du hast mehr als die Hälfte der Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Bleib dran und markiere alle möglichen Gefahren als gecheckt/gebannt um den Mitigation Master Badge zu erhalten!</string>
     <string name="score_all_banned_header">Glückwunsch!</string>
-    <string name="score_all_banned_text">Du hast alle möglichen Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und den Mitigation Master Badge freigeschaltet! Eine App kann aber immer nur eine Hilfestellung bieten um mögliche Gefahren für %2$s zu finden. Mit dieser App kannst du maximal 90 Punkte erreichen. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!</string>
+    <string name="score_all_banned_text">Du hast alle möglichen Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und den Mitigation Master Badge freigeschaltet! Eine App kann aber immer nur eine Hilfestellung bieten um mögliche Gefahren für Babys zu finden. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!</string>
 
 
     <string name="checklist_header">Entsperre Sicherheits-Tipps indem du Gefahren in deinem Zuhause findest!</string>

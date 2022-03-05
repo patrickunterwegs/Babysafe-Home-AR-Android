@@ -137,12 +137,12 @@ class ScoreFragment : Fragment() {
                 binding?.scoreText?.text = getString(R.string.score_half_unlocked_text, model.getProgress(), model.babyName)
             }
             percentUnlocked in 0.01 .. 0.5 && percentBanned < 0.5 -> {          // Half of the dangers unlocked
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_phone)
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
                 binding?.scoreHeader?.text = getString(R.string.score_first_unlocked_header)
                 binding?.scoreText?.text = getString(R.string.score_first_unlocked_text, model.getProgress(), model.babyName)
             }
             else ->  {                // No dangers unlocked
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_sleeping)
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_phone)
                 binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
                 binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, model.getProgress(), model.babyName)
             }

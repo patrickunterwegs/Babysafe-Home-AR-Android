@@ -84,11 +84,13 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * @return A weighted score based on babyDangersBanned, babyDangersUnlocked and articlesUnlocked
      */
     fun getProgress(): Int {
+        val startScore = 0.1F * MAX_SCORE
         val maxScoreBanned = 0.4F * MAX_SCORE
-        val maxScoreUnlocked = 0.3F * MAX_SCORE
-        val maxScoreArticles = 0.3F * MAX_SCORE
+        val maxScoreUnlocked = 0.25F * MAX_SCORE
+        val maxScoreArticles = 0.25F * MAX_SCORE
 
-        return (getUnlockedProgress()*maxScoreUnlocked +
+        return (startScore +
+                getUnlockedProgress()*maxScoreUnlocked +
                 getBannedProgress()*maxScoreBanned +
                 getArticlesProgress()*maxScoreArticles
                 ).toInt()
