@@ -100,7 +100,11 @@
     <string name="thanks_header">Dankeschön</string>
     <string name="thanks_text">Danke Sophie-Katharina für dein süßes Lachen, deine spontanen Wortmeldungen und die Inspiration für diese App! :-)</string>
     <string name="attributions_header">Zuschreibungen/Nennungen</string>
-    <string name="attributions_text">To be done</string>
+    <string name="attributions_text">Diese App verwendet freie und lizenzierte Grafiken/Animationen. Auf dieser Seite wollen wir die Künstler hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden.</string>
+    <string name="attributions_lottie_animations_text">Diese App verwendet öffentlich verfügbare Animationen aus der Lottie Library.</string>
+    <string name="attributions_graphics">Grafiken</string>
+    <string name="attributions_graphics_text">Diese App verwendet lizenzierte Grafiken von freepik und den tollen Grafiken von @catalyststuff\nhttps://www.freepik.com/catalyststuff</string>
+
 
     <string name="danger_power_title">Steckdosen sichern</string>
     <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose, daher besteht eine besonder Gefahr eines tötlichen Stromschlags, verwende Steckdosensicherungen die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesichterten Steckdosen in deiner Wohung</string>

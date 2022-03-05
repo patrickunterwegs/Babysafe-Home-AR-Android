@@ -103,7 +103,15 @@
     <string name="thanks_header">Special thanks</string>
     <string name="thanks_text">Thanks to Sophie-Katharina for your cheerful smiles, random requests to speak and your inspiration for this app! :-)</string>
     <string name="attributions_header">Attributions</string>
-    <string name="attributions_text">To be done</string>
+    <string name="attributions_text">This app is using free and licensed images/animations. On this page we would like to give credit to the artists that provided materials for this app.</string>
+    <string name="attributions_lottie_animations" translatable="false">Lottie animations</string>
+    <string name="attributions_lottie_animations_text">This app is using publicly available animations from the amazing Lottie Library.</string>
+    <string name="attributions_lottie_animations_startblast" translatable="false">Star Blast (Selva Kumar S S)\nhttps://lottiefiles.com/61280-star-blast</string>
+    <string name="attributions_lottie_animations_sparkleanimation" translatable="false">Sparkle Animation (Ishaan Potnis)\nhttps://lottiefiles.com/58771-sparkle-animation</string>
+    <string name="attributions_lottie_animations_confetti" translatable="false">Confetti (Emas Didik Prasetyo)\nhttps://lottiefiles.com/74694-confetti</string>
+    <string name="attributions_graphics">Graphics</string>
+    <string name="attributions_graphics_text">This app is using licensed images from freepik and the amazing graphics by @catalyststuff\nhttps://www.freepik.com/catalyststuff</string>
+
 
     <string name="danger_power_title">Steckdosen sichern</string>
     <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose, daher besteht eine besonder Gefahr eines tötlichen Stromschlags, verwende Steckdosensicherungen die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesichterten Steckdosen in deiner Wohung</string>
