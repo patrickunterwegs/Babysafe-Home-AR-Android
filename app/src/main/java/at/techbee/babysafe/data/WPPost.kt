@@ -1,4 +1,4 @@
-package at.techbee.babysafe.wordpress
+package at.techbee.babysafe.data
 
 import android.content.Context
 import android.content.Intent

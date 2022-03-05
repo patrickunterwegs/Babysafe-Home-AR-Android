@@ -7,11 +7,11 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.preference.PreferenceManager
-import at.techbee.babysafe.BabyDanger
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.ui.MainActivity
-import at.techbee.babysafe.wordpress.WPPost
+import at.techbee.babysafe.data.WPPost
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONArray

@@ -19,7 +19,7 @@ import at.techbee.babysafe.NotificationPublisher
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.FragmentNewsBinding
 import at.techbee.babysafe.model.BabysafeModel
-import at.techbee.babysafe.wordpress.WPPost
+import at.techbee.babysafe.data.WPPost
 import java.util.concurrent.TimeUnit
 
 

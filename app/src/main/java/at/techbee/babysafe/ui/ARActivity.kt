@@ -16,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.preference.PreferenceManager
-import at.techbee.babysafe.BabyDanger
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.ActivityArBinding
 import at.techbee.babysafe.model.BabysafeModel

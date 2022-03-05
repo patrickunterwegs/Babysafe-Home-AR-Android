@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
-import at.techbee.babysafe.wordpress.WPPost
+import at.techbee.babysafe.data.WPPost
 import com.squareup.picasso.Picasso
 import java.lang.NullPointerException
 import java.util.regex.Matcher

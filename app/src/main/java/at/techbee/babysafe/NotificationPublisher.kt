@@ -14,7 +14,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import at.techbee.babysafe.model.BabysafeModel
-import at.techbee.babysafe.wordpress.WPPost
+import at.techbee.babysafe.data.WPPost
 import org.json.JSONArray
 
 

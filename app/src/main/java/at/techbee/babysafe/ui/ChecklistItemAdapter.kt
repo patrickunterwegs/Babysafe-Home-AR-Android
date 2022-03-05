@@ -14,7 +14,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import at.techbee.babysafe.BabyDanger
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.DialogFirstBannedBinding
 import at.techbee.babysafe.model.BabysafeModel

@@ -1,7 +1,8 @@
-package at.techbee.babysafe
+package at.techbee.babysafe.data
 
 import android.content.Context
 import android.content.Intent
+import at.techbee.babysafe.R
 
 
 enum class BabyDanger(

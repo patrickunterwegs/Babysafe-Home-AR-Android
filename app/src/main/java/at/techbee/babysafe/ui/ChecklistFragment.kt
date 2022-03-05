@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
-import at.techbee.babysafe.BabyDanger
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.FragmentChecklistBinding
 import at.techbee.babysafe.model.BabysafeModel
