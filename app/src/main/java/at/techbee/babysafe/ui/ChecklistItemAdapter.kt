@@ -86,14 +86,14 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
         }
 
-        if(curBabyDanger == BabyDanger.FURNITURE_DRAWER) {
+        //if(curBabyDanger == BabyDanger.FURNITURE_DRAWER) {
             val radiusDesc: Float = holder.description.textSize / 3
             val filterDesc = BlurMaskFilter(radiusDesc, BlurMaskFilter.Blur.NORMAL)
             holder.description.paint.maskFilter = filterDesc
             val radiusTitle: Float = holder.description.textSize / 3
             val filterTitle = BlurMaskFilter(radiusTitle, BlurMaskFilter.Blur.NORMAL)
             holder.title.paint.maskFilter = filterTitle
-        }
+        //}
 
         holder.setIsRecyclable(false)
     }
