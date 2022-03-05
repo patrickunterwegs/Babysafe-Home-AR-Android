@@ -48,8 +48,9 @@ class MainActivity : AppCompatActivity() {
         const val THEME_BLUE = 2
         const val THEME_GREEN = 3
         const val THEME_PINK = 4
-    }
+        const val THEME_CONTRAST = 5
 
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         settings = PreferenceManager.getDefaultSharedPreferences(this)
@@ -59,6 +60,7 @@ class MainActivity : AppCompatActivity() {
             THEME_PINK -> setTheme(R.style.Theme_Babysafe)
             THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
             THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
+            THEME_CONTRAST -> setTheme(R.style.Theme_Babysafe_Contrast)
         }
 
         super.onCreate(savedInstanceState)

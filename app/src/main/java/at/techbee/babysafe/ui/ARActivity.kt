@@ -77,6 +77,7 @@ class ARActivity :
             MainActivity.THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
             MainActivity.THEME_PINK -> setTheme(R.style.Theme_Babysafe)
             MainActivity.THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
+            MainActivity.THEME_CONTRAST -> setTheme(R.style.Theme_Babysafe_Contrast)
             MainActivity.THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
         }
         super.onCreate(savedInstanceState)

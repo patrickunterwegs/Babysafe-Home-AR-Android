@@ -35,6 +35,7 @@ class AboutActivity : AppCompatActivity() {
             MainActivity.THEME_PINK -> setTheme(R.style.Theme_Babysafe)
             MainActivity.THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
             MainActivity.THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
+            MainActivity.THEME_CONTRAST -> setTheme(R.style.Theme_Babysafe_Contrast)
         }
         super.onCreate(savedInstanceState)
 

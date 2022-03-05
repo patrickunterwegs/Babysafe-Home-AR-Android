@@ -160,4 +160,38 @@
         <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface_green</item>
         <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse_green</item>
     </style>
+
+    <!-- Contrast Theme -->
+    <style name="Theme.Babysafe.Contrast" parent="Theme.Babysafe">
+        <item name="colorPrimary">@color/md_theme_light_primary_contrast</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary_contrast</item>
+        <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer_contrast</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_light_onPrimaryContainer_contrast</item>
+        <item name="colorSecondary">@color/md_theme_light_secondary_contrast</item>
+        <item name="colorOnSecondary">@color/md_theme_light_onSecondary_contrast</item>
+        <item name="colorSecondaryContainer">@color/md_theme_light_secondaryContainer_contrast</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_light_onSecondaryContainer_contrast</item>
+        <item name="colorTertiary">@color/md_theme_light_tertiary_contrast</item>
+        <item name="colorOnTertiary">@color/md_theme_light_onTertiary_contrast</item>
+        <item name="colorTertiaryContainer">@color/md_theme_light_tertiaryContainer_contrast</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_light_onTertiaryContainer_contrast</item>
+        <item name="colorError">@color/md_theme_light_error_contrast</item>
+        <item name="colorErrorContainer">@color/md_theme_light_errorContainer_contrast</item>
+        <item name="colorOnError">@color/md_theme_light_onError_contrast</item>
+        <item name="colorOnErrorContainer">@color/md_theme_light_onErrorContainer_contrast</item>
+        <item name="android:colorBackground">@color/md_theme_light_background_contrast</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground_contrast</item>
+        <item name="colorSurface">@color/md_theme_light_surface_contrast</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface_contrast</item>
+        <item name="colorSurfaceVariant">@color/md_theme_light_surfaceVariant_contrast</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_light_onSurfaceVariant_contrast</item>
+        <item name="colorOutline">@color/md_theme_light_outline_contrast</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface_contrast</item>
+        <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface_contrast</item>
+        <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse_contrast</item>
+
+        <item name="fontFamily">@font/b612</item>
+
+    </style>
+
 </resources>

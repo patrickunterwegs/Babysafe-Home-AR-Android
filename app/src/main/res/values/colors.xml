@@ -232,4 +232,64 @@
     <color name="md_theme_dark_shadow_green">#000000</color>
     <color name="md_theme_dark_primaryInverse_green">#006E14</color>
 
+
+    <!-- Contrast Theme colors -->
+    <color name="md_theme_light_primary_contrast">#757575</color>
+    <color name="md_theme_light_onPrimary_contrast">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer_contrast">#FFFFFF</color>
+    <color name="md_theme_light_onPrimaryContainer_contrast">#222222</color>
+    <color name="md_theme_light_secondary_contrast">#636363</color>
+    <color name="md_theme_light_onSecondary_contrast">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer_contrast">#ECECEC</color>
+    <color name="md_theme_light_onSecondaryContainer_contrast">#1E1E1E</color>
+    <color name="md_theme_light_tertiary_contrast">#656565</color>
+    <color name="md_theme_light_onTertiary_contrast">#FFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer_contrast">#EDEDED</color>
+    <color name="md_theme_light_onTertiaryContainer_contrast">#303030</color>
+    <color name="md_theme_light_error_contrast">#BA1B1B</color>
+    <color name="md_theme_light_errorContainer_contrast">#FFDAD4</color>
+    <color name="md_theme_light_onError_contrast">#FFFFFF</color>
+    <color name="md_theme_light_onErrorContainer_contrast">#410001</color>
+    <color name="md_theme_light_background_contrast">#FCFDF6</color>
+    <color name="md_theme_light_onBackground_contrast">#1A1C19</color>
+    <color name="md_theme_light_surface_contrast">#FCFDF6</color>
+    <color name="md_theme_light_onSurface_contrast">#202020</color>
+    <color name="md_theme_light_surfaceVariant_contrast">#E3E3E3</color>
+    <color name="md_theme_light_onSurfaceVariant_contrast">#474747</color>
+    <color name="md_theme_light_outline_contrast">#787878</color>
+    <color name="md_theme_light_inverseOnSurface_contrast">#F1F1EB</color>
+    <color name="md_theme_light_inverseSurface_contrast">#323232</color>
+    <color name="md_theme_light_inversePrimary_contrast">#DDDDDD</color>
+    <color name="md_theme_light_shadow_contrast">#000000</color>
+    <color name="md_theme_light_primaryInverse_contrast">#D8D8D8</color>
+    <color name="md_theme_dark_primary_contrast">#6C6C6C</color>
+    <color name="md_theme_dark_onPrimary_contrast">#DADADA</color>
+    <color name="md_theme_dark_primaryContainer_contrast">#4E4E4E</color>
+    <color name="md_theme_dark_onPrimaryContainer_contrast">#FFFFFF</color>
+    <color name="md_theme_dark_secondary_contrast">#494949</color>
+    <color name="md_theme_dark_onSecondary_contrast">#CDCDCD</color>
+    <color name="md_theme_dark_secondaryContainer_contrast">#4C4C4C</color>
+    <color name="md_theme_dark_onSecondaryContainer_contrast">#E6E6E6</color>
+    <color name="md_theme_dark_tertiary_contrast">#A1CFD4</color>
+    <color name="md_theme_dark_onTertiary_contrast">#00363A</color>
+    <color name="md_theme_dark_tertiaryContainer_contrast">#1E4D52</color>
+    <color name="md_theme_dark_onTertiaryContainer_contrast">#BCEBF0</color>
+    <color name="md_theme_dark_error_contrast">#FFB4A9</color>
+    <color name="md_theme_dark_errorContainer_contrast">#930006</color>
+    <color name="md_theme_dark_onError_contrast">#680003</color>
+    <color name="md_theme_dark_onErrorContainer_contrast">#FFDAD4</color>
+    <color name="md_theme_dark_background_contrast">#1A1C19</color>
+    <color name="md_theme_dark_onBackground_contrast">#D6D6D6</color>
+    <color name="md_theme_dark_surface_contrast">#4E4E4E</color>
+    <color name="md_theme_dark_onSurface_contrast">#ECECEC</color>
+    <color name="md_theme_dark_surfaceVariant_contrast">#3A3A3A</color>
+    <color name="md_theme_dark_onSurfaceVariant_contrast">#D5D5D5</color>
+    <color name="md_theme_dark_outline_contrast">#979797</color>
+    <color name="md_theme_dark_inverseOnSurface_contrast">#1A1C19</color>
+    <color name="md_theme_dark_inverseSurface_contrast">#E2E3DD</color>
+    <color name="md_theme_dark_inversePrimary_contrast">#757575</color>
+    <color name="md_theme_dark_shadow_contrast">#000000</color>
+    <color name="md_theme_dark_primaryInverse_contrast">#6C6C6C</color>
+
+
 </resources>
