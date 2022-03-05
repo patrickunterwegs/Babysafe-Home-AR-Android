@@ -86,7 +86,7 @@ class ARActivity :
         setContentView(binding.root)
         BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
 
-        model = ViewModelProvider(this).get(BabysafeModel::class.java)
+        model = ViewModelProvider(this)[BabysafeModel::class.java]
 
         binding.arChecklistRecycler.setHasFixedSize(false)
         checklistItemAdapter = ChecklistItemAdapter(this, model)
@@ -203,7 +203,7 @@ class ARActivity :
             && grantResults.isNotEmpty()
             && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 cameraPermissionDeniedDialog?.dismiss()
-                startCameraXSource()
+                showFirstTimeDialog()
         }
         else if(requestCode == PERMISSION_REQUEST_CAMERA
             && grantResults.isNotEmpty()
@@ -293,5 +293,13 @@ class ARActivity :
                 }.create()
         if(cameraPermissionDeniedDialog?.isShowing == false)
             cameraPermissionDeniedDialog?.show()
+    }
+
+    private fun showFirstTimeDialog() {
+        MaterialAlertDialogBuilder(this)
+                .setView(R.layout.dialog_ar_first_time)
+                .setPositiveButton(R.string.close) { _, _ ->
+                    startCameraXSource()
+                }.show()
     }
 }

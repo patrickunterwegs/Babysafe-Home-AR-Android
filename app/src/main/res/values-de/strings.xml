@@ -81,6 +81,9 @@
     <string name="dialog_camera_permission_denied_message">Diese App nutzt Augmented Reality um Objekte in deinem Haus zu erkennen. Um dieses Feature zu nutzen, vergib bitte die Zugriffsberechtigung auf deine Kamera.</string>
     <string name="dialog_camera_permission_denied_permissions_button">Berechtigungen</string>
     <string name="dialog_camera_permission_denied_return_button">Zurück</string>
+    <string name="dialog_first_time_title">So geht\'s</string>
+    <string name="dialog_first_time_message">Richte deine Kamera auf Objekte in deinem Zuhause. Stelle dabei sicher, dass das Bild ganze Objekte umfasst ohne Teile davon abzuschneiden und vermeide mehrere Objekte auf einmal im Bild!</string>
+
 
     <string name="menu_main_bottombar_about">Über</string>
     <string name="menu_main_bottombar_settings">Einstellungen</string>
