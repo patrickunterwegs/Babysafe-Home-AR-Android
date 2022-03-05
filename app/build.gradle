@@ -22,7 +22,8 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -48,7 +49,7 @@ android {
 
 dependencies {
     //support for java.time for older Android versions (<O)
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:1.1.5")
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.5'
 
     // picasso to load images from url more comfortably
     implementation 'com.squareup.picasso:picasso:2.71828'
@@ -67,7 +68,7 @@ dependencies {
     implementation "androidx.preference:preference-ktx:1.2.0"
 
 
-    implementation "com.airbnb.android:lottie:3.4.0"
+    implementation 'com.airbnb.android:lottie:3.4.0'
 
     // ViewModel and LiveData
     //implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.0"
@@ -83,11 +84,11 @@ dependencies {
     implementation 'com.google.mlkit:object-detection-custom:17.0.0'
 
     // Volley for simple network requests
-    implementation("com.android.volley:volley:1.2.1")
+    implementation 'com.android.volley:volley:1.2.1'
 
     // about libraries
-    implementation "com.mikepenz:aboutlibraries-core:10.0.0-rc02"
-    implementation "com.mikepenz:aboutlibraries:10.0.0-rc02"
+    implementation 'com.mikepenz:aboutlibraries-core:10.0.0-rc02'
+    implementation 'com.mikepenz:aboutlibraries:10.0.0-rc02'
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20180813'
