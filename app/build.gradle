@@ -11,8 +11,8 @@ android {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 31
-        versionCode 34
-        versionName "0.1-alpha34"
+        versionCode 36
+        versionName "0.1-alpha36"
         buildConfigField "String", "versionCodename", "\"Sophie Katharina mag das\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -25,6 +25,10 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            ndk {
+                //https://developer.android.com/studio/build/shrink-code#native-crash-support
+                debugSymbolLevel 'FULL'
+            }
         }
     }
     compileOptions {
