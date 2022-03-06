@@ -52,19 +52,19 @@
                 android:textSize="20sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/checklist_item_checkbox"
+                app:layout_constraintStart_toEndOf="@+id/checklist_item_checkbox_image"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Sharp edges of tables and furnitures" />
 
             <ImageView
-                android:id="@+id/checklist_item_checkbox"
+                android:id="@+id/checklist_item_checkbox_image"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_fire"
+                app:srcCompat="@drawable/ic_hospital"
                 tools:ignore="ContentDescription" />
 
             <ImageView
@@ -74,8 +74,8 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
                 android:visibility="gone"
-                app:layout_constraintStart_toStartOf="@+id/checklist_item_checkbox"
-                app:layout_constraintTop_toTopOf="@+id/checklist_item_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/checklist_item_checkbox_image"
+                app:layout_constraintTop_toTopOf="@+id/checklist_item_checkbox_image"
                 app:srcCompat="@drawable/ic_thumb_up"
                 app:tint="?attr/colorPrimary"
                 tools:visibility="visible"

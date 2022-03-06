@@ -85,6 +85,8 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
         }
 
+        curBabyDanger.image?.let { holder.checkboxImage.setImageResource(it) }
+
         holder.setIsRecyclable(false)
     }
 
@@ -92,6 +94,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
         var title: TextView = itemView.findViewById(R.id.checklist_item_title)
         var description: TextView = itemView.findViewById(R.id.checklist_item_description)
+        var checkboxImage: ImageView = itemView.findViewById(R.id.checklist_item_checkbox_image)
         var thumbsup: ImageView = itemView.findViewById(R.id.checklist_item_checkbox_checked)
         //var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
         var shoplinkButton: Button = itemView.findViewById(R.id.checklist_item_shoplink_button)
