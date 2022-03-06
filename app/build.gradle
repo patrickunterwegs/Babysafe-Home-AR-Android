@@ -11,8 +11,8 @@ android {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 31
-        versionCode 39
-        versionName "0.1-alpha39"
+        versionCode 40
+        versionName "0.1-alpha40"
         buildConfigField "String", "versionCodename", "\"Sophie Katharina mag das\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
