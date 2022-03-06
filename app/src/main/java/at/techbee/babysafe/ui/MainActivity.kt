@@ -23,6 +23,8 @@ import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
+import com.google.android.play.core.review.ReviewManagerFactory
+import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,7 +33,6 @@ class MainActivity : AppCompatActivity() {
 
     private var settings: SharedPreferences? = null
     private val model: BabysafeModel by viewModels()
-
 
     companion object {
         const val ARTICLES_NOTIFICATION_CHANNEL_ID = "articlesNotificationChannel"
@@ -68,6 +69,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         createNotificationChannel()
+        loadRatingManager()
 
         //setSupportActionBar(binding.mainToolbar)
 
@@ -215,5 +217,24 @@ class MainActivity : AppCompatActivity() {
             putExtra(Intent.EXTRA_TEXT, shareText)
         }
         startActivity(shareIntent)
+    }
+
+    /**
+     * Requests a rating in the google play store
+     * If no Google Play Services are installed, an error is thrown in the logs, but the app is not affected
+     * The rating dialog is shown the earliest one day after installation
+     * This code is loaded regularly, it is in Google's hands to decide when the dialog is shown. After it was opened once, it is blocked for a while.
+     */
+    private fun loadRatingManager() {
+        // show rating info from the second day after install
+        if(System.currentTimeMillis() < packageManager.getPackageInfo(this.packageName, 0).firstInstallTime + TimeUnit.DAYS.toMillis(1))
+            return
+
+        val reviewManager = ReviewManagerFactory.create(this)
+        val request = reviewManager.requestReviewFlow()
+        request.addOnCompleteListener { task ->
+            if (task.isSuccessful)
+                reviewManager.launchReviewFlow(this, task.result)
+        }
     }
 }
