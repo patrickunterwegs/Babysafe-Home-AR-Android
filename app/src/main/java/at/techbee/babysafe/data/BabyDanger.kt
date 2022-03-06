@@ -16,146 +16,281 @@ enum class BabyDanger(
         listOf(255),
         R.string.danger_power_title,
         R.string.danger_power_text,
-        null,
-        R.string.link_test_amazon
+        R.drawable.ic_electric_shock,
+        R.string.danger_power_link,
     ),
-    TOILETWATER(listOf(125,457,459),
+    TOILETWATER(
+        listOf(125, 457, 459),
         R.string.danger_toiletwater_title,
         R.string.danger_toiletwater_text,
-        null,
-        R.string.link_test_amazon
+        R.drawable.ic_drown,
+        R.string.danger_toiletwater_link,
     ),
-    FURNITURE_TIPOVER(listOf(217,364,379,492),
+    FURNITURE_TIPOVER(
+        listOf(217, 364, 379, 492),
         R.string.danger_furniture_tipover_title,
         R.string.danger_furniture_tipover_text,
-        null,
-        R.string.link_test_amazon
+        R.drawable.ic_hurt,
+        R.string.dange_furniture_tipover_link,
     ),
-    FURNITURE_FALLING(listOf(217,316,317,364,379,492),
+    FURNITURE_FALLING(
+        listOf(217, 316, 317, 364, 379, 492),
         R.string.danger_furniture_fallingof_title,
         R.string.danger_furniture_fallingof_text,
+        R.drawable.ic_burn,
         null,
-        null
     ),
-    FURNITURE_EDGE(listOf(217,364,379,492),
+    FURNITURE_EDGE(
+        listOf(217, 364, 379, 492),
         R.string.danger_furniture_edges_title,
         R.string.danger_furniture_edges_text,
-        null,
-        R.string.link_test_amazon
+        R.drawable.ic_hurt,
+        R.string.danger_furniture_edges_link,
     ),
-    FURNITURE_DRAWER(listOf(217,364,379,492),
+    FURNITURE_DRAWER(
+        listOf(217, 364, 379, 492),
         R.string.danger_furniture_drawer_title,
         R.string.danger_furniture_drawer_text,
-        null,
-        null
+        R.drawable.ic_hurt,
+        R.string.danger_furniture_drawer_link,
     ),
-    PLANT_POISON(listOf(263,379,491,547),
+    PLANT_POISON(
+        listOf(263, 379, 491, 547),
         R.string.danger_plant_poison_title,
         R.string.danger_plant_poison_text,
+        R.drawable.ic_poison,
         null,
-        null
     ),
-    PLANT_STING(listOf(263,379,491,547),
+    PLANT_STING(
+        listOf(263, 379, 491, 547),
         R.string.danger_plant_sting_title,
         R.string.danger_plant_sting_text,
+        R.drawable.ic_hurt,
         null,
-        null
     ),
-    PLANT_SOIL(listOf(263,379,491,547),
+    PLANT_SOIL(
+        listOf(263, 379, 491, 547),
         R.string.danger_plant_soil_title,
         R.string.danger_plant_soil_text,
-        null,
-        null
+        R.drawable.ic_poison,
+        R.string.danger_plant_soil_link,
     ),
-    WASHING_MACHINE(listOf(40),
+    WASHING_MACHINE(
+        listOf(40),
         R.string.danger_washingmachine_title,
         R.string.danger_washingmachine_text,
-        null,
-        null
+        R.drawable.ic_suffocation,
+        R.string.danger_washingmachine_link,
     ),
-    RADIATOR(listOf(284),
+    HEATING(
+        listOf(284),
         R.string.danger_radiator_title,
         R.string.danger_radiator_text,
-        R.drawable.ic_fire,
-        null
+        R.drawable.ic_burn,
+        R.string.danger_radiator_link,
     ),
-    LIGHTBULB(listOf(57,224,269,571),
+    LIGHTBULB(
+        listOf(57, 224, 269, 571),
         R.string.danger_lightbulb_title,
         R.string.danger_lightbulb_text,
-        R.drawable.ic_fire,
-        R.string.link_test_amazon
+        R.drawable.ic_burn,
+        R.string.danger_lightbulb_link,
     ),
-    DOOR_PINCH(listOf(190,258),
+    DOOR_PINCH(
+        listOf(190, 258),
         R.string.danger_door_pinch_title,
         R.string.danger_door_pinch_text,
-        null,
-        null
+        R.drawable.ic_hurt,
+        R.string.danger_door_pinch_link,
     ),
-    DOOR_PINCH_BACK(listOf(190,258),
+    DOOR_PINCHBACK(
+        listOf(190, 258),
         R.string.danger_door_pinchback_title,
         R.string.danger_door_pinchback_text,
-        null,
-        null
+        R.drawable.ic_hurt,
+        R.string.danger_door_pinchback_link,
     ),
-    DOOR_LOCKOUT(listOf(190,258),
+    DOOR_LOCKOUT(
+        listOf(190, 258),
         R.string.danger_door_lockout_title,
         R.string.danger_door_lockout_text,
-        null,
-        null
+        R.drawable.ic_general_danger,
+        R.string.danger_door_lockout_link,
     ),
-    WINDOW(listOf(242,519),
+    WINDOW(
+        listOf(242, 519),
         R.string.danger_window_title,
         R.string.danger_window_text,
+        R.drawable.ic_hurt,
+        R.string.danger_window_link,
+    ),
+    STAIRS(
+        listOf(),
+        R.string.danger_stairs_title,
+        R.string.danger_stairs_text,
+        R.drawable.ic_hurt,
+        R.string.danger_stairs_link,
+    ),
+    HOT_WATER(
+        listOf(21, 192, 201, 260),
+        R.string.danger_hotwater_title,
+        R.string.danger_hotwater_text,
+        R.drawable.ic_burn,
+        R.string.danger_hotwater_link,
+    ),
+    BOILER(
+        listOf(21, 192, 201, 260),
+        R.string.danger_boiler_title,
+        R.string.danger_boiler_text,
+        R.drawable.ic_poison,
+        R.string.danger_boiler_link,
+    ),
+    SUPPLIES(
+        listOf(229, 387, 489, 620),
+        R.string.danger_cleaning_supplies_title,
+        R.string.danger_cleaning_supplies_text,
+        R.drawable.ic_poison,
+        R.string.danger_cleaning_supplies_link,
+    ),
+    SOFA(
+        listOf(183, 291, 376),
+        R.string.danger_sofa_title,
+        R.string.danger_sofa_text,
+        R.drawable.ic_hurt,
+        R.string.danger_sofa_link,
+    ),
+    OVEN(
+        listOf(177, 211, 226, 302, 336, 438, 554),
+        R.string.danger_oven_title,
+        R.string.danger_oven_text,
+        R.drawable.ic_burn,
+        R.string.danger_oven_link,
+    ),
+    OVENSWITCH(
+        listOf(177, 211, 226, 302, 554),
+        R.string.danger_ovenswitch_title,
+        R.string.danger_ovenswitch_text,
+        R.drawable.ic_burn,
+        R.string.danger_ovenswitch_link,
+    ),
+    ROPES(
+        listOf(103, 104, 118, 196, 242, 289, 519, 573),
+        R.string.danger_ropes_title,
+        R.string.danger_ropes_text,
+        R.drawable.ic_suffocation,
+        R.string.danger_ropes_link,
+    ),
+    CANDLE(
+        listOf(254, 292, 485),
+        R.string.danger_candle_title,
+        R.string.danger_candle_text,
+        R.drawable.ic_burn,
+        R.string.danger_candle_link,
+    ),
+    HAIR(
+        listOf(146, 297),
+        R.string.danger_hair_title,
+        R.string.danger_hair_text,
+        R.drawable.ic_hurt,
         null,
-        null
     ),
-    STAIRS(listOf(),
-    R.string.danger_stairs_title,
-    R.string.danger_stairs_text,
-    null,
-    null
+    RAILING(
+        listOf(),
+        R.string.danger_railing_title,
+        R.string.danger_railing_text,
+        R.drawable.ic_suffocation,
+        null,
     ),
-    HOT_WATER(listOf(21,192,201,260),
-    R.string.danger_hotwater_title,
-    R.string.danger_hotwater_text,
-        R.drawable.ic_fire,
-    null
+    DISHWASHER(
+        listOf(607),
+        R.string.danger_dishwasher_title,
+        R.string.danger_dishwasher_text,
+        R.drawable.ic_burn,
+        R.string.danger_dishwasher_link,
     ),
-    BOILER(listOf(21,192,201,260),
-    R.string.danger_boiler_title,
-    R.string.danger_boiler_text,
-        R.drawable.ic_fire,
-    null
+    CABLE(
+        listOf(61, 479, 573),
+        R.string.danger_cable_title,
+        R.string.danger_cable_text,
+        R.drawable.ic_electric_shock,
+        R.string.danger_cable_link,
     ),
-    CLEANING_SUPPLIES(listOf(229,387,489,620),
-    R.string.danger_cleaning_supplies_title,
-    R.string.danger_cleaning_supplies_text,
-    null,
-        R.string.link_test_amazon
+    POOL(
+        listOf(260),
+        R.string.danger_pool_title,
+        R.string.danger_pool_text,
+        R.drawable.ic_drown,
+        R.string.danger_pool_link,
     ),
-    CHANGING_TABLE(listOf(),
-    R.string.danger_changing_table_title,
-    R.string.danger_changing_table_text,
-    null,
-    null
+    KNIFE(
+        listOf(20, 59, 66, 73, 93, 95, 105, 186, 277, 320, 356, 531),
+        R.string.danger_knife_title,
+        R.string.danger_knife_text,
+        R.drawable.ic_hurt,
+        R.string.danger_knife_link,
     ),
-    SOFA(listOf(183,291,376),
-    R.string.danger_sofa_title,
-    R.string.danger_sofa_text,
-    null,
-    null
+    BAG(
+        listOf(434, 588, 617),
+        R.string.danger_bag_title,
+        R.string.danger_bag_text,
+        R.drawable.ic_suffocation,
+        null,
     ),
-    OVEN(listOf(177,211,226,302,336,438,554),
-    R.string.danger_oven_title,
-    R.string.danger_oven_text,
-    null,
-    null
+    TOY(
+        listOf(22, 331),
+        R.string.danger_toy_title,
+        R.string.danger_toy_text,
+        R.drawable.ic_general_danger,
+        null,
     ),
-    OVEN2(listOf(177,211,226,302,554),
-    R.string.danger_ovenswitch_title,
-    R.string.danger_ovenswitch_text,
-    null,
-    null
+    SMALLITEMS(
+        listOf(22, 117, 152, 176, 252, 331),
+        R.string.danger_smallitems_title,
+        R.string.danger_smallitems_text,
+        R.drawable.ic_suffocation,
+        null,
+    ),
+    WEAPONS(
+        listOf(85, 386, 394, 398, 435, 470, 487, 565),
+        R.string.danger_weapons_title,
+        R.string.danger_weapons_text,
+        R.drawable.ic_hurt,
+        R.string.danger_weapons_link,
+    ),
+    BATTERY(
+        listOf(70),
+        R.string.danger_battery_title,
+        R.string.danger_battery_text,
+        R.drawable.ic_poison,
+        null,
+    ),
+    CUTLERY(
+        listOf(59, 320, 356, 504, 531),
+        R.string.danger_cutlery_title,
+        R.string.danger_cutlery_text,
+        R.drawable.ic_hurt,
+        R.string.danger_cutlery_link,
+    ),
+    COVER(
+        listOf(239, 249, 277),
+        R.string.danger_cover_title,
+        R.string.danger_cover_text,
+        R.drawable.ic_suffocation,
+        null,
+    ),
+    MIRROR(
+        listOf(348),
+        R.string.danger_mirror_title,
+        R.string.danger_mirror_text,
+        R.drawable.ic_hurt,
+        R.string.danger_mirror_link,
+    ),
+    FIREPLACE(
+        listOf(292),
+        R.string.danger_fireplace_title,
+        R.string.danger_fireplace_text,
+        R.drawable.ic_burn,
+        R.string.danger_fireplace_link,
     );
 
     companion object {
@@ -182,7 +317,7 @@ enum class BabyDanger(
             val babyDangers = mutableListOf<BabyDanger>()
             dangers?.forEach { danger ->
                 values().find { danger == it.name }?.let { dangerEnum ->
-                    if(!babyDangers.contains(dangerEnum))
+                    if (!babyDangers.contains(dangerEnum))
                         babyDangers.add(dangerEnum)
                 }
             }
@@ -205,17 +340,17 @@ enum class BabyDanger(
 
 
     fun getShareIntent(context: Context, babyName: String) = Intent().apply {
-            action = Intent.ACTION_SEND
-            type = "text/plain"
+        action = Intent.ACTION_SEND
+        type = "text/plain"
 
-            val titleString = context.getString(title)
-            val subject = context.getString(R.string.share_subject, titleString)
-            putExtra(Intent.EXTRA_SUBJECT, subject)
-            var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
-            shareText+= context.getString(description, babyName) + System.lineSeparator()
-            link?.let { shareText+= context.getString(link) + System.lineSeparator() }
-            shareText += System.lineSeparator()
-            shareText += context.getString(R.string.share_brought_to_you_by)
-            putExtra(Intent.EXTRA_TEXT, shareText)
-        }
+        val titleString = context.getString(title)
+        val subject = context.getString(R.string.share_subject, titleString)
+        putExtra(Intent.EXTRA_SUBJECT, subject)
+        var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
+        shareText += context.getString(description, babyName) + System.lineSeparator()
+        link?.let { shareText += context.getString(link) + System.lineSeparator() }
+        shareText += System.lineSeparator()
+        shareText += context.getString(R.string.share_brought_to_you_by)
+        putExtra(Intent.EXTRA_TEXT, shareText)
+    }
 }
