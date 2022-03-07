@@ -100,6 +100,10 @@ class ARActivity :
             onBackPressed()
         }
 
+        binding.arInfo.setOnClickListener {
+            showFirstTimeDialog()
+        }
+
         binding.arIgnoreBanned.isChecked = ignoreBanned
         binding.arIgnoreBanned.setOnCheckedChangeListener { _, checked ->
             ignoreBanned = checked

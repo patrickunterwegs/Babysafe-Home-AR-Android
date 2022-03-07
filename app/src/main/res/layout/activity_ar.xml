@@ -40,16 +40,27 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageView
+        <ImageButton
+            android:id="@+id/ar_info"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="@string/close"
+            android:src="@drawable/ic_information"
+            android:background="@android:color/transparent"
+            app:layout_constraintEnd_toStartOf="@+id/ar_close"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
             android:id="@+id/ar_close"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:layout_marginTop="8dp"
             android:layout_marginEnd="8dp"
-            android:padding="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_close"
+            android:src="@drawable/ic_close"
+            android:background="@android:color/transparent"
             android:contentDescription="@string/close" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial
@@ -58,8 +69,11 @@
             android:layout_height="0dp"
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"
+            android:maxWidth="200dp"
             android:text="@string/ar_ignore_banned"
             app:layout_constraintBottom_toBottomOf="@+id/ar_top_bg"
+            app:layout_constraintEnd_toStartOf="@+id/ar_info"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
