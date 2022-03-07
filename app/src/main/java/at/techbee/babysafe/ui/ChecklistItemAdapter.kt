@@ -83,6 +83,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             if(model.babyDangersBanned.isEmpty())
                 showFirstDangerBannedDialog()
             model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
+            model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
         }
 
         curBabyDanger.image?.let { holder.checkboxImage.setImageResource(it) }

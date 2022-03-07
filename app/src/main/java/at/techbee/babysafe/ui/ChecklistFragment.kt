@@ -81,9 +81,6 @@ class ChecklistFragment : Fragment() {
             binding.fragmentChecklistArrows.visibility = View.VISIBLE
         else
             binding.fragmentChecklistArrows.visibility = View.GONE
-
-        model.updateNumNewDangersUnlocked(0)
-        model.resetNumNewDangers.postValue(true)
     }
 
 

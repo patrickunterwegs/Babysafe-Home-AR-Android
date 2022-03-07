@@ -67,8 +67,7 @@ class NewsFragment : Fragment() {
                 System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1)
             scheduleNotification(nextNotification, unlockedPost)
         }
-        model.updateNumNewArticlesUnlocked(0)
-        model.resetNumNewArticles.postValue(true)
+        model.updateNewArticleAvailable(false)
     }
 
     override fun onDestroyView() {

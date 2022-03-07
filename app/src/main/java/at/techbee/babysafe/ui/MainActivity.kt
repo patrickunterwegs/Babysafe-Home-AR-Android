@@ -50,7 +50,6 @@ class MainActivity : AppCompatActivity() {
         const val THEME_GREEN = 3
         const val THEME_PINK = 4
         const val THEME_CONTRAST = 5
-
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -126,12 +125,17 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        model.resetNumNewDangers.observe(this) {
-            if(it)
+        model.numDangersNotBanned.observe(this) {
+            if(it == 0)
                 binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.removeBadge()
+            else
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.orCreateBadge?.number = it
         }
-        model.resetNumNewArticles.observe(this) {
+
+        model.newArticleAvailable.observe(this) {
             if(it)
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_ARTICLES)?.orCreateBadge
+            else
                 binding.mainToolbarTabs.getTabAt(TAB_INDEX_ARTICLES)?.removeBadge()
         }
     }
@@ -141,11 +145,8 @@ class MainActivity : AppCompatActivity() {
         handleIntentExtras()
 
         model.loadDangersFromPrefs()
-
-        if(model.numNewDangersUnlocked != 0)
-            binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.orCreateBadge?.number = model.numNewDangersUnlocked
-        if(model.numNewArticlesUnlocked != 0)
-            binding.mainToolbarTabs.getTabAt(TAB_INDEX_ARTICLES)?.orCreateBadge?.number = model.numNewArticlesUnlocked
+        model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
+        model.newArticleAvailable.postValue(model.newArticleAvailable.value)
     }
 
     /*
@@ -165,7 +166,6 @@ class MainActivity : AppCompatActivity() {
             else -> super.onOptionsItemSelected(item)
         }
     }
-
      */
 
     override fun onSupportNavigateUp(): Boolean {
@@ -173,7 +173,6 @@ class MainActivity : AppCompatActivity() {
         return navController.navigateUp(appBarConfiguration)
                 || super.onSupportNavigateUp()
     }
-
 
     private fun createNotificationChannel() {
         // Create the NotificationChannel, but only on API 26+ because
