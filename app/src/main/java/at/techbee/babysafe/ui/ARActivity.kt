@@ -120,7 +120,7 @@ class ARActivity :
             .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
             .enableClassification()
             //.enableMultipleObjects()
-            .setClassificationConfidenceThreshold(0.9f)
+            .setClassificationConfidenceThreshold(0.85f)
             .setMaxPerObjectLabelCount(3)
             .build()
 
