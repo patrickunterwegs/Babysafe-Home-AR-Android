@@ -119,7 +119,7 @@ class ARActivity :
         customObjectDetectorOptions = CustomObjectDetectorOptions.Builder(localModel)
             .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
             .enableClassification()
-            .enableMultipleObjects()
+            //.enableMultipleObjects()
             .setClassificationConfidenceThreshold(0.85f)
             .setMaxPerObjectLabelCount(3)
             .build()
