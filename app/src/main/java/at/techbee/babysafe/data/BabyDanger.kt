@@ -178,7 +178,7 @@ enum class BabyDanger(
         R.string.danger_ropes_title,
         R.string.danger_ropes_text,
         R.drawable.ic_suffocation,
-        R.string.danger_ropes_link,
+        null,
     ),
     CANDLE(
         listOf(254, 292, 485),
@@ -243,7 +243,7 @@ enum class BabyDanger(
         R.drawable.ic_general_danger,
         null,
     ),
-    SMALLITEMS(
+    SMALL_ITEMS(
         listOf(22, 117, 152, 176, 252, 331),
         R.string.danger_smallitems_title,
         R.string.danger_smallitems_text,
