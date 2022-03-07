@@ -348,7 +348,7 @@ enum class BabyDanger(
         putExtra(Intent.EXTRA_SUBJECT, subject)
         var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
         shareText += context.getString(description, babyName) + System.lineSeparator()
-        link?.let { shareText += context.getString(link) + System.lineSeparator() }
+        link?.let { shareText += context.getString(it) + System.lineSeparator() }
         shareText += System.lineSeparator()
         shareText += context.getString(R.string.share_brought_to_you_by)
         putExtra(Intent.EXTRA_TEXT, shareText)
