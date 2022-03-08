@@ -32,7 +32,7 @@ enum class ShoppingNetwork(val displayName: String) {
             if(shopCountry.isEmpty())
                 shopCountry = Locale.getDefault().country
 
-            val shoppingNetwork = when(shopCountry) {
+            val shoppingNetwork = when(shopCountry.uppercase()) {
                 "AT" -> AMAZON_DE
                 "DE" -> AMAZON_DE
                 "CH" -> AMAZON_DE
