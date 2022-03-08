@@ -2,6 +2,8 @@ package at.techbee.babysafe.data
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.util.Log
 import at.techbee.babysafe.R
 
 
@@ -9,14 +11,16 @@ enum class BabyDanger(
     val objectIds: List<Int>,
     val title: Int,
     val description: Int,
-    val image: Int?,
-    val link: Int?
+    val image: Int,
+    private val linkGlobal: Int?,
+    private val linkAmazonDE: Int?
 ) {
     POWER(
         listOf(255),
         R.string.danger_power_title,
         R.string.danger_power_text,
         R.drawable.ic_electric_shock,
+        R.string.danger_link_global,
         R.string.danger_power_link,
     ),
     TOILETWATER(
@@ -24,6 +28,7 @@ enum class BabyDanger(
         R.string.danger_toiletwater_title,
         R.string.danger_toiletwater_text,
         R.drawable.ic_drown,
+        R.string.danger_link_global,
         R.string.danger_toiletwater_link,
     ),
     FURNITURE_TIPOVER(
@@ -31,6 +36,7 @@ enum class BabyDanger(
         R.string.danger_furniture_tipover_title,
         R.string.danger_furniture_tipover_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.dange_furniture_tipover_link,
     ),
     FURNITURE_FALLING(
@@ -39,12 +45,14 @@ enum class BabyDanger(
         R.string.danger_furniture_fallingof_text,
         R.drawable.ic_burn,
         null,
+        null
     ),
     FURNITURE_EDGE(
         listOf(217, 364, 379, 492),
         R.string.danger_furniture_edges_title,
         R.string.danger_furniture_edges_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_furniture_edges_link,
     ),
     FURNITURE_DRAWER(
@@ -52,6 +60,7 @@ enum class BabyDanger(
         R.string.danger_furniture_drawer_title,
         R.string.danger_furniture_drawer_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_furniture_drawer_link,
     ),
     PLANT_POISON(
@@ -60,6 +69,7 @@ enum class BabyDanger(
         R.string.danger_plant_poison_text,
         R.drawable.ic_poison,
         null,
+        null,
     ),
     PLANT_STING(
         listOf(263, 379, 491, 547),
@@ -67,12 +77,14 @@ enum class BabyDanger(
         R.string.danger_plant_sting_text,
         R.drawable.ic_hurt,
         null,
+        null
     ),
     PLANT_SOIL(
         listOf(263, 379, 491, 547),
         R.string.danger_plant_soil_title,
         R.string.danger_plant_soil_text,
         R.drawable.ic_poison,
+        R.string.danger_link_global,
         R.string.danger_plant_soil_link,
     ),
     WASHING_MACHINE(
@@ -80,6 +92,7 @@ enum class BabyDanger(
         R.string.danger_washingmachine_title,
         R.string.danger_washingmachine_text,
         R.drawable.ic_suffocation,
+        R.string.danger_link_global,
         R.string.danger_washingmachine_link,
     ),
     HEATING(
@@ -87,6 +100,7 @@ enum class BabyDanger(
         R.string.danger_radiator_title,
         R.string.danger_radiator_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_radiator_link,
     ),
     LIGHTBULB(
@@ -94,6 +108,7 @@ enum class BabyDanger(
         R.string.danger_lightbulb_title,
         R.string.danger_lightbulb_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_lightbulb_link,
     ),
     DOOR_PINCH(
@@ -101,6 +116,7 @@ enum class BabyDanger(
         R.string.danger_door_pinch_title,
         R.string.danger_door_pinch_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_door_pinch_link,
     ),
     DOOR_PINCHBACK(
@@ -108,6 +124,7 @@ enum class BabyDanger(
         R.string.danger_door_pinchback_title,
         R.string.danger_door_pinchback_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_door_pinchback_link,
     ),
     DOOR_LOCKOUT(
@@ -115,6 +132,7 @@ enum class BabyDanger(
         R.string.danger_door_lockout_title,
         R.string.danger_door_lockout_text,
         R.drawable.ic_general_danger,
+        R.string.danger_link_global,
         R.string.danger_door_lockout_link,
     ),
     WINDOW(
@@ -122,6 +140,7 @@ enum class BabyDanger(
         R.string.danger_window_title,
         R.string.danger_window_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_window_link,
     ),
     STAIRS(
@@ -129,6 +148,7 @@ enum class BabyDanger(
         R.string.danger_stairs_title,
         R.string.danger_stairs_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_stairs_link,
     ),
     HOT_WATER(
@@ -136,6 +156,7 @@ enum class BabyDanger(
         R.string.danger_hotwater_title,
         R.string.danger_hotwater_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_hotwater_link,
     ),
     BOILER(
@@ -143,6 +164,7 @@ enum class BabyDanger(
         R.string.danger_boiler_title,
         R.string.danger_boiler_text,
         R.drawable.ic_poison,
+        R.string.danger_link_global,
         R.string.danger_boiler_link,
     ),
     SUPPLIES(
@@ -150,6 +172,7 @@ enum class BabyDanger(
         R.string.danger_cleaning_supplies_title,
         R.string.danger_cleaning_supplies_text,
         R.drawable.ic_poison,
+        R.string.danger_link_global,
         R.string.danger_cleaning_supplies_link,
     ),
     SOFA(
@@ -157,6 +180,7 @@ enum class BabyDanger(
         R.string.danger_sofa_title,
         R.string.danger_sofa_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_sofa_link,
     ),
     OVEN(
@@ -164,6 +188,7 @@ enum class BabyDanger(
         R.string.danger_oven_title,
         R.string.danger_oven_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_oven_link,
     ),
     OVENSWITCH(
@@ -171,6 +196,7 @@ enum class BabyDanger(
         R.string.danger_ovenswitch_title,
         R.string.danger_ovenswitch_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_ovenswitch_link,
     ),
     ROPES(
@@ -179,12 +205,14 @@ enum class BabyDanger(
         R.string.danger_ropes_text,
         R.drawable.ic_suffocation,
         null,
+        null,
     ),
     CANDLE(
         listOf(254, 292, 485),
         R.string.danger_candle_title,
         R.string.danger_candle_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_candle_link,
     ),
     HAIR(
@@ -193,6 +221,7 @@ enum class BabyDanger(
         R.string.danger_hair_text,
         R.drawable.ic_hurt,
         null,
+        null,
     ),
     RAILING(
         listOf(),
@@ -200,12 +229,14 @@ enum class BabyDanger(
         R.string.danger_railing_text,
         R.drawable.ic_suffocation,
         null,
+        null,
     ),
     DISHWASHER(
         listOf(607),
         R.string.danger_dishwasher_title,
         R.string.danger_dishwasher_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_dishwasher_link,
     ),
     CABLE(
@@ -213,6 +244,7 @@ enum class BabyDanger(
         R.string.danger_cable_title,
         R.string.danger_cable_text,
         R.drawable.ic_electric_shock,
+        R.string.danger_link_global,
         R.string.danger_cable_link,
     ),
     POOL(
@@ -220,6 +252,7 @@ enum class BabyDanger(
         R.string.danger_pool_title,
         R.string.danger_pool_text,
         R.drawable.ic_drown,
+        R.string.danger_link_global,
         R.string.danger_pool_link,
     ),
     KNIFE(
@@ -227,6 +260,7 @@ enum class BabyDanger(
         R.string.danger_knife_title,
         R.string.danger_knife_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_knife_link,
     ),
     BAG(
@@ -235,12 +269,14 @@ enum class BabyDanger(
         R.string.danger_bag_text,
         R.drawable.ic_suffocation,
         null,
+        null,
     ),
     TOY(
         listOf(22, 331),
         R.string.danger_toy_title,
         R.string.danger_toy_text,
         R.drawable.ic_general_danger,
+        null,
         null,
     ),
     SMALL_ITEMS(
@@ -249,12 +285,14 @@ enum class BabyDanger(
         R.string.danger_smallitems_text,
         R.drawable.ic_suffocation,
         null,
+        null,
     ),
     WEAPONS(
         listOf(85, 386, 394, 398, 435, 470, 487, 565),
         R.string.danger_weapons_title,
         R.string.danger_weapons_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_weapons_link,
     ),
     BATTERY(
@@ -263,12 +301,14 @@ enum class BabyDanger(
         R.string.danger_battery_text,
         R.drawable.ic_poison,
         null,
+        null,
     ),
     CUTLERY(
         listOf(59, 320, 356, 504, 531),
         R.string.danger_cutlery_title,
         R.string.danger_cutlery_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_cutlery_link,
     ),
     COVER(
@@ -277,12 +317,14 @@ enum class BabyDanger(
         R.string.danger_cover_text,
         R.drawable.ic_suffocation,
         null,
+        null,
     ),
     MIRROR(
         listOf(348),
         R.string.danger_mirror_title,
         R.string.danger_mirror_text,
         R.drawable.ic_hurt,
+        R.string.danger_link_global,
         R.string.danger_mirror_link,
     ),
     FIREPLACE(
@@ -290,6 +332,7 @@ enum class BabyDanger(
         R.string.danger_fireplace_title,
         R.string.danger_fireplace_text,
         R.drawable.ic_burn,
+        R.string.danger_link_global,
         R.string.danger_fireplace_link,
     );
 
@@ -339,7 +382,7 @@ enum class BabyDanger(
     }
 
 
-    fun getShareIntent(context: Context, babyName: String) = Intent().apply {
+    fun getShareIntent(context: Context, babyName: String, shoppingNetwork: ShoppingNetwork) = Intent().apply {
         action = Intent.ACTION_SEND
         type = "text/plain"
 
@@ -348,9 +391,24 @@ enum class BabyDanger(
         putExtra(Intent.EXTRA_SUBJECT, subject)
         var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
         shareText += context.getString(description, babyName) + System.lineSeparator()
-        link?.let { shareText += context.getString(it) + System.lineSeparator() }
+        getLink(context, shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
         shareText += System.lineSeparator()
         shareText += context.getString(R.string.share_brought_to_you_by)
         putExtra(Intent.EXTRA_TEXT, shareText)
+    }
+
+    fun getLink(context: Context, shoppingNetwork: ShoppingNetwork): Uri? {
+
+        val localLink: Int? = when(shoppingNetwork) {
+            ShoppingNetwork.AMAZON_DE -> linkAmazonDE
+            ShoppingNetwork.ALIEXPRESS -> linkGlobal
+        }
+
+        return try {
+            Uri.parse(localLink?.let { context.getString(it) })
+        } catch (e: NullPointerException) {
+            Log.w("shopLink", "Failed parsing uri for shopLink. \n$e")
+            null
+        }
     }
 }

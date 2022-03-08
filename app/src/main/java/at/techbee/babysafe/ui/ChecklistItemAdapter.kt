@@ -2,8 +2,6 @@ package at.techbee.babysafe.ui
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -41,13 +39,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         holder.title.text = context.getString(curBabyDanger.title)
         holder.description.text = context.getString(curBabyDanger.description, model.babyName)
 
-        val babyDangerUri = try {
-            Uri.parse(curBabyDanger.link?.let { context.getString(it) })
-        } catch (e: NullPointerException) {
-            Log.w("shopLink", "Failed parsing uri for shopLink. \n$e")
-            null
-        }
-
+        val babyDangerUri = curBabyDanger.getLink(context, model.shoppingNetwork)
         if(babyDangerUri != null) {
             holder.shoplinkButton.setOnClickListener {
                 val intent = Intent(Intent.ACTION_VIEW, babyDangerUri)
@@ -60,7 +52,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         }
 
         holder.shareButton.setOnClickListener {
-            context.startActivity(curBabyDanger.getShareIntent(context, model.babyName))
+            context.startActivity(curBabyDanger.getShareIntent(context, model.babyName, model.shoppingNetwork))
         }
 
         holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
@@ -86,7 +78,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
         }
 
-        curBabyDanger.image?.let { holder.checkboxImage.setImageResource(it) }
+        holder.checkboxImage.setImageResource(curBabyDanger.image)
 
         holder.setIsRecyclable(false)
     }

@@ -21,6 +21,12 @@
         android:title="@string/menu_main_bottombar_disclaimer" />
 
     <item
+        android:id="@+id/menu_main_bottombar_shops"
+        android:orderInCategory="100"
+        app:showAsAction="never"
+        android:title="@string/menu_main_bottombar_shops" />
+
+    <item
         android:id="@+id/menu_main_bottombar_support"
         android:orderInCategory="100"
         app:showAsAction="never"
