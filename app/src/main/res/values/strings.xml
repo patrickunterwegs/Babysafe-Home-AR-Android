@@ -5,6 +5,8 @@
     <string name="first_fragment_label">First Fragment</string>
 
     <string name="close">Close</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
     <string name="share">Share</string>
     <string name="open_link">Open link</string>
     <string name="start_ar_view">Start AR view</string>
@@ -86,6 +88,9 @@
     <string name="dialog_camera_permission_denied_return_button">Return</string>
     <string name="dialog_first_time_title">Get started</string>
     <string name="dialog_first_time_message">Point your camera to objects in your home. Make sure that the camera covers whole objects without cutting off parts of it and avoid pointing to multiple objects at once!</string>
+    <string name="dialog_shop_select_title">Your shopping platform</string>
+    <string name="dialog_shop_select_message">Babysafe gives you reocmmendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative:</string>
+
 
 
     <string name="menu_main_bottombar_about">About</string>
@@ -93,6 +98,7 @@
     <string name="menu_main_bottombar_support">Support</string>
     <string name="menu_main_bottombar_disclaimer">Disclaimer</string>
     <string name="menu_main_bottombar_recommend">Recommend</string>
+    <string name="menu_main_bottombar_shops">Change shop</string>
 
     <string name="menu_about_bottombar_back">Go back</string>
 

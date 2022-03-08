@@ -6,6 +6,8 @@
 
     <string name="close">Schließen</string>
     <string name="share">Teilen</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Schließen</string>
     <string name="open_link">Link öffnen</string>
     <string name="start_ar_view">AR Ansicht starten</string>
     <string name="about_app_all_rights_reserved">Alle Rechte vorbehalten</string>
@@ -83,6 +85,8 @@
     <string name="dialog_camera_permission_denied_return_button">Zurück</string>
     <string name="dialog_first_time_title">So geht\'s</string>
     <string name="dialog_first_time_message">Richte deine Kamera auf Objekte in deinem Zuhause. Stelle dabei sicher, dass das Bild ganze Objekte umfasst ohne Teile davon abzuschneiden und vermeide mehrere Objekte auf einmal im Bild!</string>
+    <string name="dialog_shop_select_title">Deine Shopping-Platform</string>
+    <string name="dialog_shop_select_message">Babysafe gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:</string>
 
 
     <string name="menu_main_bottombar_about">Über</string>
@@ -90,7 +94,10 @@
     <string name="menu_main_bottombar_support">Hilfe/Support</string>
     <string name="menu_main_bottombar_disclaimer">Haftungsausschluss</string>
     <string name="menu_main_bottombar_recommend">Weitersagen</string>
+    <string name="menu_main_bottombar_shops">Shop ändern</string>
+
     <string name="menu_about_bottombar_back">Zurück</string>
+
 
     <string name="articles_notification_channel_name">Artikel Notification Channel</string>
     <string name="articles_notification_channel_description">Artikel Notification Channel für regelmäßige Updates zu Artikel.</string>
