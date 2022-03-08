@@ -1,5 +1,6 @@
 package at.techbee.babysafe.ui
 
+import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
@@ -9,6 +10,7 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -16,6 +18,7 @@ import androidx.preference.PreferenceManager
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.FragmentIntroBinding
 import at.techbee.babysafe.model.BabysafeModel
+
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
@@ -68,11 +71,20 @@ class IntroFragment : Fragment() {
             }
             override fun afterTextChanged(p0: Editable?) {  }
         })
-        binding.introNameEdittext.setOnFocusChangeListener { _, _ ->
+        binding.introNameEdittext.setOnFocusChangeListener { _, hasFocus ->
             if(model.babyName.isBlank()) {
                 model.babyName = getString(R.string.intro_default_baby_name)
                 binding.introNameEdittext.setText(R.string.intro_default_baby_name)
             }
+            if(hasFocus)
+                binding.introNameSave.visibility = View.VISIBLE
+            else
+                binding.introNameSave.visibility = View.GONE
+        }
+        binding.introNameSave.setOnClickListener {
+            binding.introNameEdittext.clearFocus()
+            val imm = activity?.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            imm?.hideSoftInputFromWindow(requireView().windowToken, 0)
         }
 
         binding.introNameEdittext.setText(model.babyName)
