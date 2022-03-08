@@ -10,6 +10,7 @@ import androidx.preference.PreferenceManager
 import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
+import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.ui.MainActivity
 import at.techbee.babysafe.data.WPPost
 import com.android.volley.toolbox.JsonArrayRequest
@@ -42,6 +43,8 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
             PreferenceManager.getDefaultSharedPreferences(getApplication()).edit().putString(MainActivity.SETTING_BABY_NAME, value).apply()
             field = value
         }
+    private val shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
+    val shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) } ?: ShoppingNetwork.setDefaultShoppingNetwork(getApplication())
 
     companion object {
         const val PREFS_MODEL = "prefsBabysafeModel"
