@@ -3,8 +3,6 @@ package at.techbee.babysafe.data
 import android.content.Context
 import android.content.pm.PackageManager
 import android.telephony.TelephonyManager
-import androidx.preference.PreferenceManager
-import at.techbee.babysafe.ui.MainActivity
 import java.util.*
 
 enum class ShoppingNetwork(val displayName: String) {
@@ -21,7 +19,7 @@ enum class ShoppingNetwork(val displayName: String) {
             return displayNames
         }
 
-        fun setDefaultShoppingNetwork(context: Context): ShoppingNetwork {
+        fun getDefaultShoppingNetwork(context: Context): ShoppingNetwork {
 
             var shopCountry = ""
             if(context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) {
@@ -38,7 +36,6 @@ enum class ShoppingNetwork(val displayName: String) {
                 "CH" -> AMAZON_DE
                 else -> ALIEXPRESS
             }
-            PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, shoppingNetwork.name).apply()
             return shoppingNetwork
         }
     }

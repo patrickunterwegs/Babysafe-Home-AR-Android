@@ -53,7 +53,7 @@ class ChecklistFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        model.loadDangersFromPrefs()
+        model.loadFromPrefs()
         checklistItemAdapter.submitList(model.babyDangersUnlocked)
         checklistItemAdapter.notifyDataSetChanged()
 

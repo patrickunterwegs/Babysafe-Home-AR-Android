@@ -72,7 +72,7 @@ class ScoreFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        model.loadDangersFromPrefs()
+        model.loadFromPrefs()
         if(lastProgress != model.getProgress() && model.getProgress() != 0) {
             progressTimer.start()
             binding?.scoreFireworks?.playAnimation()

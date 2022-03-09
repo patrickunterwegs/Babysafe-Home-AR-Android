@@ -149,7 +149,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         handleIntentExtras()
 
-        model.loadDangersFromPrefs()
+        model.loadFromPrefs()
         model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
         model.newArticleAvailable.postValue(model.newArticleAvailable.value)
     }
@@ -215,7 +215,7 @@ class MainActivity : AppCompatActivity() {
         val dialogShopSelectBinding = DialogShopSelectBinding.inflate(layoutInflater, null, false)
         val arrayAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, ShoppingNetwork.getAllDisplayNames())
         dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapter
-        dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(ShoppingNetwork.values().indexOf(model.shoppingNetwork))
+        dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(ShoppingNetwork.values().indexOf(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(this)))
 
         MaterialAlertDialogBuilder(this)
             .setView(dialogShopSelectBinding.root)
@@ -223,7 +223,7 @@ class MainActivity : AppCompatActivity() {
                 val newIndex = dialogShopSelectBinding.dialogShopSelectSpinner.selectedItemPosition
                 val newShoppingNetwork = ShoppingNetwork.values()[newIndex]
                 PreferenceManager.getDefaultSharedPreferences(this).edit().putString(SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
-                startActivity(Intent(this, MainActivity::class.java))
+                model.shoppingNetwork = newShoppingNetwork
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

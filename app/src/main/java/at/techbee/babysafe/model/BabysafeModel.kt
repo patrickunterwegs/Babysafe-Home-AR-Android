@@ -43,8 +43,8 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
             PreferenceManager.getDefaultSharedPreferences(getApplication()).edit().putString(MainActivity.SETTING_BABY_NAME, value).apply()
             field = value
         }
-    private val shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
-    val shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) } ?: ShoppingNetwork.setDefaultShoppingNetwork(getApplication())
+    private var shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
+    var shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
 
     companion object {
         const val PREFS_MODEL = "prefsBabysafeModel"
@@ -59,7 +59,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     }
 
     init {
-        loadDangersFromPrefs()
+        loadFromPrefs()
 
         // load Blog posts and status
         articlesUnlocked = prefs.getInt(PREFS_MODEL_ARTICLES_UNLOCKED, 0)
@@ -67,7 +67,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         loadBlogPosts()
     }
 
-    fun loadDangersFromPrefs() {
+    fun loadFromPrefs() {
         // load Danger status
         babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
         babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
@@ -77,6 +77,10 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         // move banned to the end
         babyDangersUnlocked.removeAll(babyDangersBanned)
         babyDangersUnlocked.addAll(babyDangersBanned)
+
+        // Shopping Network
+        shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
+        shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
     }
 
     /**
@@ -172,7 +176,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     fun resetAll() {
         prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED).apply()
         prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_BANNED).apply()
-        loadDangersFromPrefs()
+        loadFromPrefs()
 
         prefs.edit().remove(PREFS_MODEL_ARTICLE_UNLOCK_TIME).apply()
         prefs.edit().remove(PREFS_MODEL_ARTICLES_UNLOCKED).apply()

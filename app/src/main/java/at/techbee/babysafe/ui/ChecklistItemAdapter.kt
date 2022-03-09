@@ -6,15 +6,19 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.R
+import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.DialogFirstBannedBinding
+import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -39,11 +43,10 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         holder.title.text = context.getString(curBabyDanger.title)
         holder.description.text = context.getString(curBabyDanger.description, model.babyName)
 
-        val babyDangerUri = curBabyDanger.getLink(context, model.shoppingNetwork)
+        val babyDangerUri = curBabyDanger.getLink(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
         if(babyDangerUri != null) {
             holder.shoplinkButton.setOnClickListener {
-                val intent = Intent(Intent.ACTION_VIEW, babyDangerUri)
-                context.startActivity(intent)
+                openLinkOrChangeShopDialog(curBabyDanger)
             }
             holder.shoplinkButton.visibility = View.VISIBLE
         }
@@ -52,7 +55,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         }
 
         holder.shareButton.setOnClickListener {
-            context.startActivity(curBabyDanger.getShareIntent(context, model.babyName, model.shoppingNetwork))
+            context.startActivity(curBabyDanger.getShareIntent(context, model.babyName, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
         }
 
         holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
@@ -110,5 +113,33 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             .setView(dialogBinding.root)
             .setPositiveButton(R.string.close) { _, _ -> return@setPositiveButton  }
             .show()
+    }
+
+    private fun openLinkOrChangeShopDialog(babyDanger: BabyDanger) {
+
+        if(model.shoppingNetwork != null) {
+            val intent = Intent(Intent.ACTION_VIEW, babyDanger.getLink(context, model.shoppingNetwork!!))
+            context.startActivity(intent)
+        }
+        else {
+            val dialogShopSelectBinding = DialogShopSelectBinding.inflate(LayoutInflater.from(context), null, false)
+            val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, ShoppingNetwork.getAllDisplayNames())
+            dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapter
+            dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(ShoppingNetwork.values().indexOf(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
+
+            MaterialAlertDialogBuilder(context)
+                .setView(dialogShopSelectBinding.root)
+                .setPositiveButton(R.string.save) { _, _ ->
+                    val newIndex = dialogShopSelectBinding.dialogShopSelectSpinner.selectedItemPosition
+                    val newShoppingNetwork = ShoppingNetwork.values()[newIndex]
+                    PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
+                    model.shoppingNetwork = newShoppingNetwork
+
+                    val intent = Intent(Intent.ACTION_VIEW, babyDanger.getLink(context, model.shoppingNetwork!!))
+                    context.startActivity(intent)
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
     }
 }
