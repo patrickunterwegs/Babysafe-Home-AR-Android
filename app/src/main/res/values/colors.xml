@@ -234,7 +234,7 @@
 
 
     <!-- Contrast Theme colors -->
-    <color name="md_theme_light_primary_contrast">#1B1B1B</color>
+    <color name="md_theme_light_primary_contrast">#333333</color>
     <color name="md_theme_light_onPrimary_contrast">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer_contrast">#FFFFFF</color>
     <color name="md_theme_light_onPrimaryContainer_contrast">#222222</color>
@@ -262,7 +262,7 @@
     <color name="md_theme_light_inversePrimary_contrast">#DDDDDD</color>
     <color name="md_theme_light_shadow_contrast">#000000</color>
     <color name="md_theme_light_primaryInverse_contrast">#D8D8D8</color>
-    <color name="md_theme_dark_primary_contrast">#EFEFEF</color>
+    <color name="md_theme_dark_primary_contrast">#CDCDCD</color>
     <color name="md_theme_dark_onPrimary_contrast">#DADADA</color>
     <color name="md_theme_dark_primaryContainer_contrast">#4E4E4E</color>
     <color name="md_theme_dark_onPrimaryContainer_contrast">#FFFFFF</color>
