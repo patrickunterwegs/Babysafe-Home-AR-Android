@@ -1,213 +1,183 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE resources [
-    <!ENTITY appname "Babysafe Home AR ">
-    ]>
-
-
 <resources>
-    <string name="app_name" translatable="false">&appname;</string>
-    <string name="action_settings">Settings</string>
+    <string name="action_settings">"Settings"</string>
+
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-
-    <string name="close">Close</string>
-    <string name="save">Save</string>
-    <string name="cancel">Cancel</string>
-    <string name="share">Share</string>
-    <string name="info">Info</string>
-    <string name="open_link">Open link</string>
-    <string name="start_ar_view">Start AR view</string>
-
-    <string name="link_techbee" translatable="false">https://techbee.at</string>
-    <string name="link_congeso" translatable="false">http://www.congeso.at/</string>
-    <string name="link_test_amazon" translatable="false">https://www.amazon.at</string>
-
-
-    <string name="main_tab_intro">Intro</string>
-    <string name="main_tab_checklist">Checklist</string>
-    <string name="main_tab_score">Score</string>
-    <string name="main_tab_articles">Articles</string>
-
-    <string name="about_tab_app">App</string>
-    <string name="about_tab_libraries">Libraries</string>
-    <string name="about_tab_attributions">Attributions</string>
-    <string name="about_tab_thanks">Thanks</string>
-
-    <string name="ar_drag_handle">Drag up/down</string>
-    <string name="ar_found_dangers">Found dangers</string>
-    <string name="ar_ignore_banned">Ignore banned dangers</string>
-    <string name="ar_toast_new_dangers_unlocked">New dangers unlocked!</string>
-
-    <string name="share_subject" translatable="false">&appname;: %1$s</string>
-    <string name="share_brought_to_you_by">Brought to you by &appname;:\nhttps://babysafe.techbee.at</string>
-
-    <string name="share_app_subject">Check out &appname;!</string>
-    <string name="share_app_text">Look what great app I have found: *&appname;*!\nIt hepls you to make your home a safer place for your Baby.\nCheck it out here:\nhttps://babysafe.techbee.at</string>
-
-    <string name="about_app_terms">Terms &amp; Conditions</string>
-    <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
-    <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
-    <string name="about_app_all_rights_reserved">All rights reserved</string>
-    <string name="about_app_in_collab_with">in collaboration with</string>
-    <string name="about_app_version">Version: %1$s (%2$d)</string>
-    <string name="about_app_codename">Codename: "%1$s"</string>
-
-    <string name="intro_info_header">Welcome to &appname;</string>
-    <string name="intro_info_text">Your little helper to make your home a safer place for your baby!</string>
-    <string name="intro_howto_header">How it works</string>
-    <string name="intro_howto_text">Open the camera view below and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock the super secure award :-)</string>
-    <string name="intro_tell_us_baby_name">Please tell us the name of your little toddler</string>
-    <string name="intro_default_baby_name">Your baby</string>
-
-    <string name="score_badge_unlocked">Detection Detective</string>
-    <string name="score_badge_banned">Mitigation Master</string>
-    <string name="score_badge_articles">Responsible Reader</string>
-    <string name="score_score_header">Score</string>
-    <string name="score_nothing_unlocked_header">Ready, set, go!</string>
-    <string name="score_nothing_unlocked_text">The first step is done, you have installed &appname; and earned your first 10 points! Go on and start the camera view to unlock possile dangers for %2$s and earn more points!</string>
-    <string name="score_first_unlocked_header">Good start!</string>
-    <string name="score_first_unlocked_text">You have unlocked some possible dangers for %2$s and reached a score of %1$d! Keep going, unlock and ban all the possible dangers!</string>
-    <string name="score_half_unlocked_header">Well done!</string>
-    <string name="score_half_unlocked_text">You have unlocked more than half of the possible dangers for %2$s and reached a score of %1$d! Continue searching for more potential dangers to unlock the Detection Detective badge!</string>
-    <string name="score_all_unlocked_header">Super!</string>
-    <string name="score_all_unlocked_text">You have unlocked all of the possible dangers for %2$s that you can find with this app and reached a score of %1$d! Now go through the dangers and check how you can mitigate them!</string>
-    <string name="score_half_banned_header">Super!</string>
-    <string name="score_half_banned_text">You have banned more than half of the possible dangers for %2$s and reached a score of %1$d! Keep up that good work and ban all possible dangers to unlock the Mitigation Master badge!</string>
-    <string name="score_all_banned_header">Congratulations!</string>
-    <string name="score_all_banned_text">You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! You have earned the Mitigation Master badge! However, an app can only guide you to find possible dangers for babyies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s! </string>
-
-    <string name="checklist_header">Unlock baby security checks by finding potential security risk for your baby in your place!</string>
-    <string name="checklist_unlock_info">You have unlocked a great deal of all dangers that you can find with this app. You have now the option to unlock the remaining ones at once!</string>
-    <string name="checklist_all_unlocked">Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!</string>
-    <string name="checklist_all_banned">Awesome! You have marked all dangers as banned! You are a real &appname; hero! Check out the articles section for more tips and advice!</string>
-    <string name="checklist_item_buy">Buy</string>
-    <string name="checklist_unlock_button">Unlock</string>
-    <string name="checklist_dialog_first_banned_title">First danger banned!</string>
-    <string name="checklist_dialog_first_banned_message">Super! You have banned the first baby danger for %1$s from your home! Continue like this, unlock and ban all dangers you can find in your home!\nBy the way, some dangers can be banned with specific tools! Some of the dangers have a shop-link that bring you directly to a tool to ban the danger!</string>
-    <string name="checklist_banned_icon_content_desc">Danger banned</string>
-
-    <string name="dialog_disclaimer_title">Disclaimer</string>
-    <string name="dialog_disclaimer_message">&appname; can give you advice and raise awareness for the safety of your baby. Even though you might have marked all dangers of this app as banned, we cannot give a guarantee that nothing can happen. Watch out, every home has individual dangers for the little ones and it is your responsibility to make your home a safe place for your baby!</string>
-    <string name="dialog_ignore_banned_message">By setting this option the info with possible dangers will not pop up anymore if all dangers for the detected object are banned.</string>
-    <string name="dialog_camera_permission_denied_title">Camera permission required</string>
-    <string name="dialog_camera_permission_denied_message">This app is using augmented reality to detect objects in your house. In order to use this feature please grant access to your camera.</string>
-    <string name="dialog_camera_permission_denied_permissions_button">Permissions</string>
-    <string name="dialog_camera_permission_denied_return_button">Return</string>
-    <string name="dialog_first_time_title">Get started</string>
-    <string name="dialog_first_time_message">Point your camera to objects in your home. Make sure that the camera covers whole objects without cutting off parts of it and avoid pointing to multiple objects at once!</string>
-    <string name="dialog_shop_select_title">Your shopping platform</string>
-    <string name="dialog_shop_select_message">&appname; gives you recommendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative:</string>
-    <string name="dialog_shop_select_message2">If products are not available in your preferred shopping platform, we might recommend products in other stores.</string>
-
-
-    <string name="menu_main_bottombar_about">About</string>
-    <string name="menu_main_bottombar_settings">Settings</string>
-    <string name="menu_main_bottombar_support">Support</string>
-    <string name="menu_main_bottombar_disclaimer">Disclaimer</string>
-    <string name="menu_main_bottombar_recommend">Recommend</string>
-    <string name="menu_main_bottombar_shops">Change shop</string>
-
-    <string name="menu_about_bottombar_back">Go back</string>
-
-
-    <string name="articles_notification_channel_name">Articles Notification Channel</string>
-    <string name="articles_notification_channel_description">Articles Notification Channel for regular updates on new articles.</string>
-    <string name="articles_notification_title">New article unlocked!</string>
-    <string name="articles_notification_firstreminder_title">An unlocked article is waiting for you!</string>
-    <string name="articles_notification_secondreminder_title">Don\'t miss your unlocked article!</string>
-    <string name="articles_header_info">Come back daily to unlock new articles!</string>
-
-    <string name="thanks_header">Special thanks</string>
-    <string name="thanks_text">Thanks to Sophie-Katharina for your cheerful smiles, random requests to speak and your inspiration for this app! :-)</string>
-    <string name="attributions_header">Attributions</string>
-    <string name="attributions_text">This app is using free and licensed images/animations. On this page we would like to give credit to the artists that provided materials for this app.</string>
-    <string name="attributions_lottie_animations" translatable="false">Lottie animations</string>
-    <string name="attributions_lottie_animations_text">This app is using publicly available animations from the amazing Lottie Library.</string>
-    <string name="attributions_lottie_animations_startblast" translatable="false">Star Blast (Selva Kumar S S)\nhttps://lottiefiles.com/61280-star-blast</string>
-    <string name="attributions_lottie_animations_sparkleanimation" translatable="false">Sparkle Animation (Ishaan Potnis)\nhttps://lottiefiles.com/58771-sparkle-animation</string>
-    <string name="attributions_lottie_animations_confetti" translatable="false">Confetti (Emas Didik Prasetyo)\nhttps://lottiefiles.com/74694-confetti</string>
-    <string name="attributions_graphics">Graphics</string>
-    <string name="attributions_graphics_text">This app is using licensed images from freepik and the amazing graphics by @catalyststuff\nhttps://www.freepik.com/catalyststuff</string>
-
-
-    <string name="danger_power_title">Steckdosensicherungen anbringen</string>
-    <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose. Daher besteht eine besonder Gefahr eines tötlichen Stromschlags. Verwende Steckdosensicherungen, die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesicherten Steckdosen bei euch Zuhause.</string>
-    <string name="danger_toiletwater_title">WC-Deckel verschließen</string>
-    <string name="danger_toiletwater_text">Kinder können selbst in sehr niedrigem Wasser ertrinken und gerade bunte WC-Steine animieren die Mäuse diese zu probieren. Beides kannst du mit einer WC-Deckel-Sicherung verhindern. So kann %1$s weder reinfallen noch den giftigen WC-Stein essen. </string>
-    <string name="danger_furniture_tipover_title">Attach anti-tilt for furniture</string>
-    <string name="danger_furniture_tipover_text">When little ones become mobile, they try to hold on to everything and climb up. Furniture can tip over and fall on %1$s as a result. An anti-tip device for furniture can prevent the worst from happening. Large appliances, such as a TV, could also tip over and fall onto %1$s. Try to secure them with the help of the anti-tip device as well.</string>
-    <string name="danger_furniture_fallingof_title">Remove tablecloths</string>
-    <string name="danger_furniture_fallingof_text">During their first attempts at walking, %1$s will hold on to anything that is not nailed down. Tablecloths in particular are very dangerous, as the little ones can not only injure themselves on the falling objects, but can also scald themselves with the hot soup, for example. Therefore, do not use tablecloths and check which objects %1$s could hurt when falling down.</string>
-    <string name="danger_furniture_edges_title">Protect corners and edges</string>
-    <string name="danger_furniture_edges_text">The little gym mice can quickly hit their heads on corners and edges when learning to walk or playing. To prevent injuries, use a corner and/or edge protector.</string>
-    <string name="danger_furniture_drawer_title">Lock drawers</string>
-    <string name="danger_furniture_drawer_text">Drawers can bring several dangers at once: on the one hand, of course, they are a climbing aid for %1$s, but also interesting and dangerous. Small children\'s fingers can quickly become trapped in the drawer. That hurts! Smart remedies are magnetic locks.</string>
-    <string name="danger_plant_poison_title">giftige Pflanzen entfernen</string>
-    <string name="danger_plant_poison_text">Manche Planzen sind giftig. Es können Früchte, Blätter und Blüten beim Verzehr zu Vergiftgungen führen. Andere Pflanzen sondern Flüssigkeit ab, welche für  %1$s  gefährlich sein können. Wenn du dir unsicher bist, schlage in einem Ratgeber für Pflanzen nach, frage bei der Gärtnerei deines Vertrauens oder nutze eigene Pflanzenerkennungsapps. Am sichersten ist es, wenn du die Pflanzen entfernst. </string>
-    <string name="danger_plant_sting_title">stachelige Pflanzen außer Reichweite</string>
-    <string name="danger_plant_sting_text">Manche Pflanzen haben Stacheln oder Dornen. Damit sich die kleinen Zwerge nicht in den Finger stechen, stelle diese am besten unerreichbar für %1$s  auf. </string>
-    <string name="danger_plant_soil_title">Pflanzenerde unzugänglich machen</string>
-    <string name="danger_plant_soil_text">Blumentopferde oder Granulate enthalten meistens Dünger und sind daher schädlich für %1$s. Spanne ein Pfllanzenschutznetz über den Topf und die Erde und schütze kleine Pflanzenerforscher vor Vergiftungen.</string>
-    <string name="danger_washingmachine_title">Waschmaschine versperren</string>
-    <string name="danger_washingmachine_text">Die Waschmaschine oder Wäschetrockner werden von Kindern gerne als Versteck verwendet. Besonders gefährlich ist es, wenn die Tür hinter %1$s ins Schloss fällt. Mit einer Universalsicherung bleibt die Türe geschlossen und bietet kein Versteck.</string>
-    <string name="danger_radiator_title">heiße Heizkörper absichern</string>
-    <string name="danger_radiator_text">Achtung heiß! Heizkörper und -rohre werden sehr heiß und können zu Verbrennungen führen. Rohre könnten isoliert werden. Vielleicht kannst du auch den Heizkörper für %1$s unzugänglich machen.</string>
-    <string name="danger_lightbulb_title">heiße Leuchtkörper eliminieren</string>
-    <string name="danger_lightbulb_text">Herkömliche Glühbirnen oder Halogenlampen werden heiß. Schütze die Finger von deinem Kind und tu auch für die Umwelt was Gutes: LED Lampen werden nicht heiß und sind darüber hinaus auch noch energiesparend.</string>
-    <string name="danger_door_pinch_title">Einklemmen bei Türe verhindern</string>
-    <string name="danger_door_pinch_text">Eingeklemmte Finger in Türen gehören zu häufigen Verletzungen. Mit einem Türstopper aus Schaumstoff kannst du verhindern, dass %1$s sich die Finger in der Türe einklemmen. Achte darauf keine schweren Türstopper für den Boden zu verwenden, da sich die kleinen damit verletzen könnten. Die Schaumstofftürstopper sind speziell für Kinder designed. </string>
-    <string name="danger_door_pinchback_title">Einquetschen bei Türscharnieren verhindern</string>
-    <string name="danger_door_pinchback_text">Auch an der Scharnierseite einer Tür besteht die Gefahr, dass man die kleinen Kinderfinger einquetscht. Ein Klemmschutz kann dieses Risiko reduzieren.</string>
-    <string name="danger_door_lockout_title">Haustüre sicher verschließen</string>
-    <string name="danger_door_lockout_text">Vor allem bei Haustüren besteht zudem die Gefahr, dass sich die Kleinen Mäuse unbemerkt aussperren. Eine Türsicherung kann verhindern, dass %1$s die Türe öffnen kann.</string>
-    <string name="danger_window_title">Fenstersturz verhindern</string>
-    <string name="danger_window_text">Stürze aus dem Fenster sind lebensgefährlich. Dies kannst du durch Fenster- und Balkontürsicherungen verhindern. Achte zudem darauf, dass die Kleinen nicht auf die Fensterbank krabbeln können.</string>
-    <string name="danger_stairs_title">Treppensturz verhindern</string>
-    <string name="danger_stairs_text">Wenn die kleinen Weltentdecker mobil werden, dann werden sie von Treppen magisch angezogen. Um zu verhindern, dass %1$s die Treppe runter fällt, kann ein Treppengitter helfen diese Gefahr zu bannen. Es kann aber auch helfen die Kleinen von anderen Gefahren fern zu halten. </string>
-    <string name="danger_hotwater_title">Verbrühungen durch heißes Wasser vermeiden</string>
-    <string name="danger_hotwater_text">Durch heißes Wasser kann %1$s sich schwere Verbrühungen zuziehen. Abhilfe schafft ein Wasserhahn mit integrierter Mischwasserabsperrung und Sicherheitssperre. Auch die Heiztemperatur deines Warmwasserboilers kannst du senken, um schwere Verbrühungen zu vermeiden.</string>
-    <string name="danger_boiler_title">Sauberes Trinkwasser sicherstellen</string>
-    <string name="danger_boiler_text">Senkst du die Aufheiztemperatur um Verbrühungen zu vermeiden, kann dies zur Bildung von Bakterien, wie zum Beispiel Legionellen führen, welche dir und deiner Familie schaden können. Aber auch alte Leitungen können das Trinkwasser verunreinigen. Durch regelmäßige Wassertests kannst du die Qualität deines Trinkwassers prüfen.</string>
-    <string name="danger_cleaning_supplies_title">Chemikalien sicher versperren</string>
-    <string name="danger_cleaning_supplies_text">Wasch-, Putz- und Reinigungsmittel, aber auch Kosmetikartikeln enthalten Chemikalien, die für %1$s ungeeigent oder sorgar gefährlich sind, vor allem wenn diese in Auge oder Mund gelangen. Manchmal besitzen die Behälter einen Sicherheitsverschluss, aber besser ist es diese ausserhalb der Reichweite der Kleinen zu verstauen. Ist das nicht möglich, kannst du die Schränke auch mit einer Magnetsicherung absperren.</string>
-    <string name="danger_sofa_title">Sofa-/Bettsturz verhindern</string>
-    <string name="danger_sofa_text">Damit %1$s sich nicht durch einen Sturz von Bett oder Sofa verletzt, solltest du %1$s nicht unbeaufsichtigt lassen. Um zu verhindern, dass %1$s aus dem Bett fällt, kannst du ein höhenverstellbares Gitter verwenden. Achte aber darauf, dass größere Kinder häufig auch über das Gitter krabbeln und dadurch die Sturzhöhe und somit auch die Verletzungsgefahr höher ist. Also Bettgitter nur so lange verwenden, solange es sinnvoll ist.</string>
-    <string name="danger_oven_title">Herd absichern</string>
-    <string name="danger_oven_text">Auf der heißen Herdplatte kann sich %1$s ganz schnell verbrennen und erwischt %1$s gar den Stiel eines Kochtopfs. Es besteht die Gefahr sich mit heißem Inhalt schwer zu verbrühen. Um das zu verhindern, kann ein Sicherheitsgitter für den Herd hilfreich sein. Möchtest du kein Gitter verwenden, dann versuche den Stiel deiner Töpfe und Pfannen immer unerreichbar nach hinten zu drehen.</string>
-    <string name="danger_ovenswitch_title">Herdknöpfe absichern</string>
-    <string name="danger_ovenswitch_text">Mit den Drehknöpfen am Herd wird von den kleinen Küchenhelfern gerne gespielt. Wird aber unbemerkt die Herdplatte eingeschaltet, steht schnell die gesamte Küche in Brand. Die passenden Sicherungen können verhindern, dass %1$s daran herum drehen kann. </string>
-    <string name="danger_ropes_title">Gardinenkordeln und andere Seile entfernen</string>
-    <string name="danger_ropes_text">Seile, Kordeln, Ketten, Kabeln aber auch Vorhänge, die länger als 22cm sind, stellt eine Gefahr für %1$s dar. Die kleinen wickeln sich diese Dinge gerne um den Kopf oder Hals und können sich dabei strangulieren. Achte daher darauf diese Dinge bei euch Zuhause gut zu sichern. </string>
-    <string name="danger_candle_title">Kerzen und Duftöle vermeiden</string>
-    <string name="danger_candle_text">Kerzen und Feuer stellen natürlich immer eine Gefahr dar. Da sich %1$s daran verbrennen kann, solltest du diese unerreichbar aufbewahren. Durftkerzen und Duftöle solltest du bei Babys immer nur mit Vorsicht verwenden, da die kleinen Näschen sehr empfindlich sind. Möchtest du darauf nicht verzichten, so wähle biologische Öle oder verwende einen biologischen Raumspray stattdessen.</string>
-    <string name="danger_hair_title">Tourniquet-Syndrom vermeiden</string>
-    <string name="danger_hair_text">Lange Haare können sich um Finger oder Zehen deines Babys wicklen und die Blutzufuhr unterbrechen und somit können Finger oder Zehen absterben. In der Fachsprache nennt sich das Tourniquet-Syndrom.  Kontrolliere immer wieder die Finger und Zehen deines Schatzes.</string>
-    <string name="danger_railing_title">Geländer mit Stäben mit Plexiglas sichern</string>
-    <string name="danger_railing_text">Bei einem Gitter oder Geländer solltest du darauf achten, dass die Stäbe  allerhöchstens 65 mm von einander entfernt sind. So kannst du sicher sein dass, der Kopf deines Kindes nicht stecken bleibt und %1$s nicht erstickt. Du könntest Plexiglas anbringen (lassen) falls der Abstand größer ist. </string>
-    <string name="danger_dishwasher_title">Geschirrspüler sichern</string>
-    <string name="danger_dishwasher_text">Die kleinen Küchenhelfer können sich durch das Öffnen der Tür des Geschirrspüles mit heißem Dampf verbrühen. Hat dein Geschirrspüler keine Abschaltautomatik, kann das heiße Wasser auch zu Verbrühungen führen. Hier kannst du dir mit Universalverschlüssen helfen, damit %1$s den Geschirrspüler nicht einfach so öffenen kann.  </string>
-    <string name="danger_cable_title">Kabel außer Reichweite</string>
-    <string name="danger_cable_text">Die kleinen Weltentdecker nehmen gerne alles in den Mund und kauen auch gerne darauf herum - gerade wenn sie zahnen. Dabei sind auch Kabeln nicht vor Ihren Mündern sicher. Diese sind aber nicht nur gefährlich, weil sich die Kleinen damit strangulieren können - auch beim anbeißen eines Kabels kann %1$s einen tötlichen Stromschlag erleiden. Kabelschläuche können helfen die Kabel sicher zu verpacken.</string>
-    <string name="danger_pool_title">Pool und Planschbecken absichern</string>
-    <string name="danger_pool_text">Pools und Planschbecken sind für die kleinen Nicht-Schwimmer besonders gefährlich. Kleine Kinder können schon in nur wenige Zentimeter tiefem Wasser ertrinken. Achte daher darauf Pools und auch Planschbecken für %1$s unzugänglich zu machen.</string>
-    <string name="danger_knife_title">scharfe und spitze Gegenstände weg räumen</string>
-    <string name="danger_knife_text">Mit scharfen und spitzen Gegenständen kann sich %1$s natürlich verletzen, wenn es ohne deine Aufsicht damit hantiert. Lass daher Messer, Gabeln, Scheren, Werkzeuge und andere scharfe oder spitze Gegenstände nicht bei euch Zuhause offen liegen, sondern bewahre diese sicher auf. </string>
-    <string name="danger_bag_title">Plastiktaschen außer Reichweite</string>
-    <string name="danger_bag_text">Plastiktaschen sind nicht nur für unsere Umwelt schädlich, sondern können auch für unsere kleinen Kinder gefährlich werden. Wenn sich %1$s eine Plastiktasche über den Kopf zieht, kann %1$s daran leicht ersticken. Daher bewahre Taschen aus Plastik außer Reichweite auf oder verwendet Stofftaschen stattdessen.</string>
-    <string name="danger_toy_title">Spielsachen auf Schadstoffe prüfen</string>
-    <string name="danger_toy_text">Ja, auch Kinderspielsachen können für %1$s gefährlich sein. Zum einen wenn sie nicht für das Alter deines Kindes geeigent sind, zum anderen wenn sie gefährliche Schadstoffe und weichmacher enthalten, die für %1$s langfristig gefährlich sind. Schau also beim Spielzeugkauf genau hin aus welchen Materialien das Spielzeug besteht und versuche natürliche Materialen zu bevorzugen.</string>
-    <string name="danger_smallitems_title">Kleinteile unerreichbar aufbewahren</string>
-    <string name="danger_smallitems_text">Die kleinen Weltentdecker prüfen ihre Umgebung zuerst mit dem Mund, daher wandert jeder Fund zuerst genau dort hin. Im schlimmsten Fall verstopft das Stück die Atemwege und %1$s kann daran ersticken. Verschluckt %1$s die Gegenstände kommen sie im besten Fall nach einiger Zeit wieder zu Tage, können aber im Körper einigen Schaden anrichten. Versuche daher alle kleinen, rundlichen Gegenstände außer Reichweite deines Lieblings aufzubewahren.  </string>
-    <string name="danger_weapons_title">Waffen versperren</string>
-    <string name="danger_weapons_text">Dass Waffen nichts für Kinder sind, ist wohl unbestritten. Versperr Schuss- und Stichwafen, aber auch Schlagstöcke und Ähnliches gut vor deinem keinen Schatz. Schließlich willst du nicht, dass %1$s damit spielt und sich oder andere verletzt oder gar tötet.</string>
-    <string name="danger_battery_title">Batterien außer Reichweite</string>
-    <string name="danger_battery_text">Batterien, und hierbei vor allem Knopfbatterien, solltest du ganz sicher vor deinem Kind aufbewahren. Denn wenn %1$s diese verschluckt, handelt es sich um einen Notfall und du musst sofort ins Krankenhaus. Knopfzellen können zu schweren Schäden in der Speiseröhre deines Lieblings führen.</string>
-    <string name="danger_cutlery_title">Kinderbesteck verwenden</string>
-    <string name="danger_cutlery_text">"Messer, Gabel, Schere, Licht sind für kleine Kinder nicht!" - sagt schon ein altes Sprichwort. Die Gefahr beim Besteck besteht hauptsächlich durch die Spitzen der Gabel und auch mit scharfen Messern kann sich %1$s verletzen. Die meinsten Kleinen wollen jedoch gerne so wie die Großen Besteck verwenden. Daher eignet sich spezielles Kinderbesteck mit abgerundeten Spitzen und stumpfen Messern. </string>
-    <string name="danger_cover_title">Pölster- und deckenfreie Schlafumgebung schaffen</string>
-    <string name="danger_cover_text">Für Babys stellen auch Decken und Pölster eine gewisse Gefahr dar, da sie sich selbst nicht befreien können, wenn der Polster und die Decke auf ihrem Gesicht landet. Ist %1$s also noch sehr klein, so vermeide Pölster und Decken beim Schlafen und wenn %1$s unbeaufsichtigt ist.</string>
-    <string name="danger_mirror_title">Spiegel und Glas vor Bruch schützen</string>
-    <string name="danger_mirror_text">Spiegeln oder Glasplatten stellen vor allem dann eine große Gefahr dar, wenn diese brechen. Damit sich %1$s nicht an den Splitern verletzt, kannst du beim Kauf schon darauf achten, dass du bruchsichere Spiegel kaufst. Vor allem für das Kinderzimmer sind diese besser geeignet. Wenn du auf Nummer sicher gehen willst, kannst du auch bestehende Spiegeln oder Glasflächen mit einer speziellen Folie überziehen.</string>
-    <string name="danger_fireplace_title">Feuerstellen absichern</string>
-    <string name="danger_fireplace_text">Um %1$s vor Verbrennungen duch einen Kamin oder eine andere Feuerstelle in deinem Zuhause zu schützen, ist ein Gitter sicher sehr hilfreich. "Normale" Gitter sind dafür leider nicht geeignet, da diese häufig aus Holz oder Plastik sind. Ein hitzeresistendes Schutzgitter schützt die kleinen neugierigen Kinder vor gefährlichen Verbrennungen an Kaminen. </string>
+    <string name="first_fragment_label">"First Fragment"</string>
+    <string name="close">"Close"</string>
+    <string name="save">"Save"</string>
+    <string name="cancel">"Cancel"</string>
+    <string name="share">"Share"</string>
+    <string name="info">"Info"</string>
+    <string name="open_link">"Open link"</string>
+    <string name="start_ar_view">"Start camera"</string>
+    <string name="main_tab_intro">"Intro"</string>
+    <string name="main_tab_checklist">"Checklist"</string>
+    <string name="main_tab_score">"Score"</string>
+    <string name="main_tab_articles">"Articles"</string>
+    <string name="about_tab_app">"App"</string>
+    <string name="about_tab_libraries">"Libraries"</string>
+    <string name="about_tab_attributions">"Attributions"</string>
+    <string name="about_tab_thanks">"Thanks"</string>
+    <string name="ar_drag_handle">"Drag up/down"</string>
+    <string name="ar_found_dangers">"Found dangers"</string>
+    <string name="ar_ignore_banned">"Ignore banned dangers"</string>
+    <string name="ar_toast_new_dangers_unlocked">"New dangers unlocked!"</string>
+    <string name="share_brought_to_you_by">"Brought to you by &amp;appname;:
+https://babysafe.techbee.at"</string>
+    <string name="share_app_subject">"Check out &amp;appname;!"</string>
+    <string name="share_app_text">"Look what great app I have found: *&amp;appname;*!
+It hepls you to make your home a safer place for your Baby.
+Check it out here:
+https://babysafe.techbee.at"</string>
+    <string name="about_app_terms">"Terms &amp; Conditions"</string>
+    <string name="about_app_all_rights_reserved">"All rights reserved"</string>
+    <string name="about_app_in_collab_with">"in collaboration with"</string>
+    <string name="about_app_version">"Version: %1$s (%2$d)"</string>
+    <string name="about_app_codename">"Codename: %1$s"</string>
+    <string name="intro_info_header">"Welcome to &amp;appname;"</string>
+    <string name="intro_info_text">"Your little helper to make your home a safer place for your baby!"</string>
+    <string name="intro_howto_header">"How it works"</string>
+    <string name="intro_howto_text">"Open the camera view below and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock the super secure award :-)"</string>
+    <string name="intro_tell_us_baby_name">"Please tell us the name of your little toddler"</string>
+    <string name="intro_default_baby_name">"Your baby"</string>
+    <string name="score_badge_unlocked">"Detection Detective"</string>
+    <string name="score_badge_banned">"Mitigation Master"</string>
+    <string name="score_badge_articles">"Responsible Reader"</string>
+    <string name="score_score_header">"Score"</string>
+    <string name="score_nothing_unlocked_header">"Ready, set, go!"</string>
+    <string name="score_nothing_unlocked_text">"The first step is done, you have installed &amp;appname; and earned your first 10 points! Go on and start the camera view to unlock possile dangers for %2$s and earn more points!"</string>
+    <string name="score_first_unlocked_header">"Good start!"</string>
+    <string name="score_first_unlocked_text">"You have unlocked some possible dangers for %2$s and reached a score of %1$d! Keep going, unlock and ban all the possible dangers!"</string>
+    <string name="score_half_unlocked_header">"Well done!"</string>
+    <string name="score_half_unlocked_text">"You have unlocked more than half of the possible dangers for %2$s and reached a score of %1$d! Continue searching for more potential dangers to unlock the Detection Detective badge!"</string>
+    <string name="score_all_unlocked_header">"Super!"</string>
+    <string name="score_all_unlocked_text">"You have unlocked all of the possible dangers for %2$s that you can find with this app and reached a score of %1$d! Now go through the dangers and check how you can mitigate them!"</string>
+    <string name="score_half_banned_header">"Super!"</string>
+    <string name="score_half_banned_text">"You have banned more than half of the possible dangers for %2$s and reached a score of %1$d! Keep up that good work and ban all possible dangers to unlock the Mitigation Master badge!"</string>
+    <string name="score_all_banned_header">"Congratulations!"</string>
+    <string name="score_all_banned_text">"You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! You have earned the Mitigation Master badge! However, an app can only guide you to find possible dangers for babyies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s!"</string>
+    <string name="checklist_header">"Unlock baby security checks by finding potential security risk for your baby in your place!"</string>
+    <string name="checklist_unlock_info">"You have unlocked a great deal of all dangers that you can find with this app. You have now the option to unlock the remaining ones at once!"</string>
+    <string name="checklist_all_unlocked">"Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!"</string>
+    <string name="checklist_all_banned">"Awesome! You have marked all dangers as banned! You are a real &amp;appname; hero! Check out the articles section for more tips and advice!"</string>
+    <string name="checklist_item_buy">"Buy"</string>
+    <string name="checklist_unlock_button">"Unlock"</string>
+    <string name="checklist_dialog_first_banned_title">"First danger banned!"</string>
+    <string name="checklist_dialog_first_banned_message">"Super! You have banned the first baby danger for %1$s from your home! Continue like this, unlock and ban all dangers you can find in your home!
+By the way, some dangers can be banned with specific tools! Some of the dangers have a shop-link that bring you directly to a tool to ban the danger!"</string>
+    <string name="checklist_banned_icon_content_desc">"Danger banned"</string>
+    <string name="dialog_disclaimer_title">"Disclaimer"</string>
+    <string name="dialog_disclaimer_message">"&amp;appname; can give you advice and raise awareness for the safety of your baby. Even though you might have marked all dangers of this app as banned, we cannot give a guarantee that nothing can happen. Watch out, every home has individual dangers for the little ones and it is your responsibility to make your home a safe place for your baby!"</string>
+    <string name="dialog_ignore_banned_message">"By setting this option the info with possible dangers will not pop up anymore if all dangers for the detected object are banned."</string>
+    <string name="dialog_camera_permission_denied_title">"Camera permission required"</string>
+    <string name="dialog_camera_permission_denied_message">"This app is using augmented reality to detect objects in your house. In order to use this feature please grant access to your camera."</string>
+    <string name="dialog_camera_permission_denied_permissions_button">"Permissions"</string>
+    <string name="dialog_camera_permission_denied_return_button">"Return"</string>
+    <string name="dialog_first_time_title">"Get started"</string>
+    <string name="dialog_first_time_message">"Point your camera to objects in your home. Make sure that the camera covers whole objects without cutting off parts of it and avoid pointing to multiple objects at once!"</string>
+    <string name="dialog_shop_select_title">"Your shopping platform"</string>
+    <string name="dialog_shop_select_message">"&amp;appname; gives you recommendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative:"</string>
+    <string name="dialog_shop_select_message2">"If products are not available in your preferred shopping platform, we might recommend products in other stores."</string>
+    <string name="menu_main_bottombar_about">"About"</string>
+    <string name="menu_main_bottombar_settings">"Settings"</string>
+    <string name="menu_main_bottombar_support">"Support"</string>
+    <string name="menu_main_bottombar_disclaimer">"Disclaimer"</string>
+    <string name="menu_main_bottombar_recommend">"Recommend"</string>
+    <string name="menu_main_bottombar_shops">"Change shop"</string>
+    <string name="menu_about_bottombar_back">"Go back"</string>
+    <string name="articles_notification_channel_name">"Articles Notification Channel"</string>
+    <string name="articles_notification_channel_description">"Articles Notification Channel for regular updates on new articles."</string>
+    <string name="articles_notification_title">"New article unlocked!"</string>
+    <string name="articles_notification_firstreminder_title">"An unlocked article is waiting for you!"</string>
+    <string name="articles_notification_secondreminder_title">"Don't miss your unlocked article!"</string>
+    <string name="articles_header_info">"Come back daily to unlock new articles!"</string>
+    <string name="thanks_header">"Special thanks"</string>
+    <string name="thanks_text">"Thanks to Sophie-Katharina for your cheerful smiles, random requests to speak and your inspiration for this app! :-)"</string>
+    <string name="attributions_header">"Attributions"</string>
+    <string name="attributions_text">"This app is using free and licensed images/animations. On this page we would like to give credit to the artists that provided materials for this app."</string>
+    <string name="attributions_lottie_animations_text">"This app is using publicly available animations from the amazing Lottie Library."</string>
+    <string name="attributions_graphics">"Graphics"</string>
+    <string name="attributions_graphics_text">"This app is using licensed images from freepik and the amazing graphics by @catalyststuff
+https://www.freepik.com/catalyststuff"</string>
+    <string name="danger_power_title">"Installing socket fuses"</string>
+    <string name="danger_power_text">"Baby and child fingers fit exactly into the holes of the socket. Therefore, there is a particular risk of fatal electric shock. Use socket protectors that can prevent this. Little crawlers are sure to immediately find the unsecured sockets in your home."</string>
+    <string name="danger_toiletwater_title">"Close WC lid"</string>
+    <string name="danger_toiletwater_text">"Children can drown even in very low water and especially colorful toilet stones animate mice to try them. You can prevent both with a toilet lid safety device. So %1$s can neither fall in nor eat the poisonous toilet stone."</string>
+    <string name="danger_furniture_tipover_title">"Attach anti-tilt device for furniture"</string>
+    <string name="danger_furniture_tipover_text">"When little ones become mobile, they try to hold on to everything and climb up. Furniture can tip over and fall on %1$s as a result. An anti-tip device for furniture can prevent the worst from happening. Large appliances, such as a TV, could also tip over and fall onto %1$s. Try to secure them with the help of the anti-tip device as well."</string>
+    <string name="danger_furniture_fallingof_title">"Remove tablecloths"</string>
+    <string name="danger_furniture_fallingof_text">"During their first attempts at walking, %1$s will hold on to anything that is not nailed down. Tablecloths in particular are very dangerous, as the little ones can not only injure themselves on the falling objects, but can also scald themselves with the hot soup, for example. Therefore, do not use tablecloths and check which objects %1$s could hurt when falling down."</string>
+    <string name="danger_furniture_edges_title">"Protect corners and edges"</string>
+    <string name="danger_furniture_edges_text">"The little gym mice can quickly hit their heads on corners and edges when learning to walk or when playing. To prevent injuries, use a corner and/or edge protector."</string>
+    <string name="danger_furniture_drawer_title">"Lock drawers"</string>
+    <string name="danger_furniture_drawer_text">"Drawers can bring several dangers at once: on the one hand, of course, they are a climbing aid for %1$s, but also interesting and dangerous. Small children's fingers can quickly become trapped in the drawer. That hurts! Smart remedies are magnetic locks."</string>
+    <string name="danger_plant_poison_title">"Remove poisonous plants"</string>
+    <string name="danger_plant_poison_text">"Some plants are poisonous. Fruits, leaves and flowers can cause poisoning if eaten. Other plants secrete liquid, which can be dangerous to %1$s. If you are unsure, consult a plant guide, ask at your local nursery, or use your own plant identification apps. The safest thing to do is to remove the plants."</string>
+    <string name="danger_plant_sting_title">"prickly plants out of reach"</string>
+    <string name="danger_plant_sting_text">"Some plants have thorns or spines. To prevent the little gnomes from pricking their fingers, it is best to place them out of reach of %1$s."</string>
+    <string name="danger_plant_soil_title">"Make plant soil inaccessible"</string>
+    <string name="danger_plant_soil_text">"Potting soil or granules usually contain fertilizers and are therefore harmful to %1$s. Stretch a plant protection net over the pot and the soil and protect small plant explorers from poisoning."</string>
+    <string name="danger_washingmachine_title">"Lock washing machine"</string>
+    <string name="danger_washingmachine_text">"The washing machine or clothes dryer are often used by children as a hiding place. It is especially dangerous when the door falls into the lock behind %1$s. With a universal lock, the door remains closed and does not provide a hiding place."</string>
+    <string name="danger_radiator_title">"Protect hot radiators"</string>
+    <string name="danger_radiator_text">"Attention hot! Radiators and pipes become very hot and can cause burns. Pipes could be insulated. Maybe you can also make the radiator inaccessible for %1$s."</string>
+    <string name="danger_lightbulb_title">"Eliminate hot light fixtures"</string>
+    <string name="danger_lightbulb_text">"Conventional light bulbs or halogen lamps get hot. Protect your child's fingers and do something good for the environment: LED lamps do not get hot and are also energy-saving."</string>
+    <string name="danger_door_pinch_title">"Prevent jamming at door"</string>
+    <string name="danger_door_pinch_text">"Trapped fingers in doors are one of the most common injuries. You can use a foam doorstop to prevent %1$s from getting their fingers caught in the door. Be careful not to use heavy door stops for the floor, as little ones could get hurt with them. The foam doorstops are specially designed for children."</string>
+    <string name="danger_door_pinchback_title">"Preventing pinching on door hinges"</string>
+    <string name="danger_door_pinchback_text">"There is also a risk of pinching little children's fingers on the hinge side of a door. A pinch guard can reduce this risk."</string>
+    <string name="danger_door_lockout_title">"Securely lock front door"</string>
+    <string name="danger_door_lockout_text">"Especially in the case of front doors, there is also the danger that the little mice lock themselves out unnoticed. A door lock can prevent %1$s from opening the door."</string>
+    <string name="danger_window_title">"Fenstersturz verhindern"</string>
+    <string name="danger_window_text">"Falls from the window are life-threatening. You can prevent this with window and balcony door safety devices. Also make sure that the little ones cannot crawl onto the windowsill."</string>
+    <string name="danger_stairs_title">"Prevent fall on stairs"</string>
+    <string name="danger_stairs_text">"When the little world explorers become mobile, they are magically attracted to stairs. To prevent %1$s falling down the stairs, a stair gate can help banish this danger. But it can also help to keep the little ones away from other dangers."</string>
+    <string name="danger_hotwater_title">"Avoid scalding by hot water"</string>
+    <string name="danger_hotwater_text">"Hot water can %1$s cause severe scalding. A remedy is a faucet with integrated mixed water shut-off and safety lock. You can also lower the heating temperature of your hot water boiler to prevent severe scalding."</string>
+    <string name="danger_boiler_title">"Ensure clean drinking water"</string>
+    <string name="danger_boiler_text">"If you lower the heating temperature to avoid scalding, this can lead to the formation of bacteria such as legionella, which can harm you and your family. But also old pipes can contaminate the drinking water. You can check the quality of your drinking water by regular water tests."</string>
+    <string name="danger_cleaning_supplies_title">"Safely lock chemicals"</string>
+    <string name="danger_cleaning_supplies_text">"Detergents, cleaning products, and cosmetics contain chemicals that are unproper or dangerous for %1$s, especially if they get into the eyes or mouth. Sometimes the containers have a safety cap, but it is better to store them out of reach of the little ones. If this is not possible, you can also lock the cabinets with a magnetic lock."</string>
+    <string name="danger_sofa_title">"Prevent sofa / bed fall"</string>
+    <string name="danger_sofa_text">"To prevent %1$s from injuring themselves by falling off the bed or sofa, you should not leave %1$s unattended. To prevent %1$s from falling off the bed, you can use a height-adjustable grate. However, keep in mind that older children often crawl over the grille as well, increasing the height at which they fall and the risk of injury. So use bed rails only as long as it makes sense."</string>
+    <string name="danger_oven_title">"Secure stove"</string>
+    <string name="danger_oven_text">"On the hot stove top, %1$s can burn themselves very quickly and even catch %1$s the handle of a cooking pot. There is a risk of severe scalding with hot contents. To prevent this, a safety grid for the stove can be helpful. If you don't want to use a grid, try to always turn the handle of your pots and pans backwards out of reach."</string>
+    <string name="danger_ovenswitch_title">"Secure stove knobs"</string>
+    <string name="danger_ovenswitch_text">"The little kitchen helpers like to play with the knobs on the stove. But if the hotplate is turned on unnoticed, the entire kitchen can quickly catch fire. The appropriate fuses can prevent %1$s from turning it."</string>
+    <string name="danger_ropes_title">"Remove curtain cords and other ropes"</string>
+    <string name="danger_ropes_text">"Ropes, cords, chains, cables but also curtains longer than 22cm is a danger for %1$s. The little ones like to wrap these things around their head or neck and can strangle themselves. Therefore, make sure to secure these things well in your home."</string>
+    <string name="danger_candle_title">"Avoid candles and scented oils"</string>
+    <string name="danger_candle_text">"Candles and fire are always a danger, of course. Since %1$s can get burned by them, you should keep them out of reach. You should always use candles and scented oils with babies only with caution, because the little noses are very sensitive. If you do not want to do without them, choose organic oils or use an organic room spray instead."</string>
+    <string name="danger_hair_title">"Avoid Tourniquet Syndrome"</string>
+    <string name="danger_hair_text">"Long hairs can wrap around your baby's fingers or toes and cut off the blood supply, causing fingers or toes to die. In technical terms, this is called Tourniquet syndrome. Keep checking your baby's fingers and toes."</string>
+    <string name="danger_railing_title">"Secure railing with bars with plexiglass"</string>
+    <string name="danger_railing_text">"When using a grille or railing, make sure that the bars are no more than 65 mm apart. This way you can be sure that your child's head will not get stuck and %1$s will not suffocate. You can use plexiglass if the distance is greater."</string>
+    <string name="danger_dishwasher_title">"Secure dishwasher"</string>
+    <string name="danger_dishwasher_text">"The little kitchen helpers can get scalded by hot steam when the dishwasher door is opened. If your dishwasher doesn't have an automatic shut-off, the hot water can also cause scalding. Here you can help yourself with universal latches, so %1$s can not open the dishwasher just like that."</string>
+    <string name="danger_cable_title">"Cable out of range"</string>
+    <string name="danger_cable_text">"The little explorers of the world like to put everything in their mouths and chew on it - especially when they are teething. Even cables are not safe from their mouths. These are not only dangerous because the little ones can strangle themselves with them - even when biting on a cable %1$s can suffer a fatal electric shock. Cable hoses can help keep the cables safely wrapped."</string>
+    <string name="danger_pool_title">"Secure pool and paddling pool"</string>
+    <string name="danger_pool_text">"Pools and wading pools are particularly dangerous for little non-swimmers. Small children can drown in water that is only a few centimeters deep. Therefore, make sure that pools and paddling pools are inaccessible for %1$s."</string>
+    <string name="danger_knife_title">"Clear away sharp and pointed objects"</string>
+    <string name="danger_knife_text">"Sharp and pointed objects can %1$s naturally hurt themselves if they handle them without your supervision. Therefore, do not leave knives, forks, scissors, tools and other sharp or pointed objects in your home, but keep them safe."</string>
+    <string name="danger_bag_title">"Plastic bags out of reach"</string>
+    <string name="danger_bag_text">"Plastic bags are not only harmful to our environment, but can also be dangerous to our young children. If %1$s put a plastic bag over their head, %1$s can easily choke on it. Therefore, keep plastic bags out of reach or use cloth bags instead."</string>
+    <string name="danger_toy_title">"Check toys for harmful substances"</string>
+    <string name="danger_toy_text">"Yes, even children's toys can be dangerous for %1$s. On the one hand, if they are not suitable for the age of your child, on the other hand, if they contain dangerous pollutants and plasticizers that are dangerous for %1$s in the long term. So when buying toys, look carefully at what materials the toy is made of and try to prefer natural materials."</string>
+    <string name="danger_smallitems_title">"Store small parts out of reach"</string>
+    <string name="danger_smallitems_text">"The little world explorers first check their surroundings with their mouths, so any find goes right there first. In the worst case, the item clogs the airways and %1$s can choke on it. If %1$s swallows the objects, in the best case they come to light again after some time, but can cause some damage in the body. Therefore, try to keep all small, round objects out of reach of your pet."</string>
+    <string name="danger_weapons_title">"Lock weapons"</string>
+    <string name="danger_weapons_text">"It is undisputed that weapons are not for children. Lock up firearms and stabbing weapons, but also batons and the like well in front of your no treasure. After all, you don't want %1$s to play with them and hurt or even kill themselves or others."</string>
+    <string name="danger_battery_title">"Batteries out of range"</string>
+    <string name="danger_battery_text">"Batteries, especially button batteries, should be kept safe from your child. Because if %1$s swallows them, it's an emergency and you need to go to the hospital immediately. Button cells can cause serious damage to your favorite's esophagus."</string>
+    <string name="danger_cutlery_title">"Use children's cutlery"</string>
+    <string name="danger_cutlery_text">"Knife, fork, scissors, light are not for small children! - says already an old proverb. The danger with cutlery is mainly the tips of the fork and even with sharp knives can %1$s hurt. However, the youngest children like to use cutlery like the grown-ups. Therefore, special children's cutlery with rounded tips and blunt knives is suitable."</string>
+    <string name="danger_cover_title">"Create pad and blanket free sleeping environment"</string>
+    <string name="danger_cover_text">"For babies, blankets and bolsters also pose some danger, as they cannot free themselves if the bolster and blanket lands on their face. So if %1$s is still very small, avoid cushions and blankets when sleeping and when %1$s is unattended."</string>
+    <string name="danger_mirror_title">"Protect mirrors and glass from breakage"</string>
+    <string name="danger_mirror_text">"Mirrors or glass plates pose a great danger, especially if they break. So that %1$s do not hurt themselves on the splinters, you can already make sure when buying that you buy shatterproof mirrors. Especially for the children's room, these are more suitable. If you want to be on the safe side, you can also cover existing mirrors or glass surfaces with a special film."</string>
+    <string name="danger_fireplace_title">"Secure fireplaces"</string>
+    <string name="danger_fireplace_text">"To %1$s protect against burns from a fireplace or other fireplace in your home, a grate is certainly very helpful. Unfortunately, normal grates are not suitable for this purpose, as they are often made of wood or plastic. A heat resistant safety grate will protect little curious kids from dangerous burns from fireplaces."</string>
 </resources>
