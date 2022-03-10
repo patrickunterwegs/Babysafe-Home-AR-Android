@@ -1,4 +1,11 @@
 <resources>
+
+    <string name="link_techbee" translatable="false">https://techbee.at</string>
+    <string name="link_congeso" translatable="false">http://www.congeso.at/</string>
+    <string name="link_test_amazon" translatable="false">https://www.amazon.at</string>
+    <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
+    <string name="about_app_copyright" translatable="false">https://babysafe.techbee.at/privacy-policy</string>
+
     <string name="danger_link_global" translatable="false">https://www.orf.at</string>
 
 

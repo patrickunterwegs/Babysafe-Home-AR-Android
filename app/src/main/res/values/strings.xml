@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+    <!ENTITY appname "Babysafe Home AR ">
+    ]>
+
 <resources>
+    <string name="app_name" translatable="false">&appname;</string>
     <string name="action_settings">"Settings"</string>
 
     <!-- Strings used for fragments for navigation -->
@@ -25,6 +30,7 @@
     <string name="ar_toast_new_dangers_unlocked">"New dangers unlocked!"</string>
     <string name="share_brought_to_you_by">"Brought to you by &amp;appname;:
 https://babysafe.techbee.at"</string>
+    <string name="share_subject" translatable="false">"&amp;appname;: %1$s"</string>
     <string name="share_app_subject">"Check out &amp;appname;!"</string>
     <string name="share_app_text">"Look what great app I have found: *&amp;appname;*!
 It hepls you to make your home a safer place for your Baby.
@@ -100,6 +106,10 @@ By the way, some dangers can be banned with specific tools! Some of the dangers 
     <string name="attributions_graphics">"Graphics"</string>
     <string name="attributions_graphics_text">"This app is using licensed images from freepik and the amazing graphics by @catalyststuff
 https://www.freepik.com/catalyststuff"</string>
+    <string name="attributions_lottie_animations" translatable="false">Lottie animations</string>
+    <string name="attributions_lottie_animations_startblast" translatable="false">Star Blast (Selva Kumar S S)\nhttps://lottiefiles.com/61280-star-blast</string>
+    <string name="attributions_lottie_animations_sparkleanimation" translatable="false">Sparkle Animation (Ishaan Potnis)\nhttps://lottiefiles.com/58771-sparkle-animation</string>
+    <string name="attributions_lottie_animations_confetti" translatable="false">Confetti (Emas Didik Prasetyo)\nhttps://lottiefiles.com/74694-confetti</string>
     <string name="danger_power_title">"Installing socket fuses"</string>
     <string name="danger_power_text">"Baby and child fingers fit exactly into the holes of the socket. Therefore, there is a particular risk of fatal electric shock. Use socket protectors that can prevent this. Little crawlers are sure to immediately find the unsecured sockets in your home."</string>
     <string name="danger_toiletwater_title">"Close WC lid"</string>

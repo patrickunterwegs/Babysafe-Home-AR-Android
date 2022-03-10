@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+    <!ENTITY appname "Babysafe Home AR ">
+    ]>
+
 <resources>
-    <string name="app_name" translatable="false"></string>
     <string name="action_settings">"Einstellungen"</string>
 
     <!-- Strings used for fragments for navigation -->
@@ -11,10 +14,7 @@
     <string name="share">"Teilen"</string>
     <string name="info">"Info"</string>
     <string name="open_link">"Link öffnen"</string>
-    <string name="start_ar_view">"AR Ansicht starten"</string>
-    <string name="link_techbee" translatable="false"></string>
-    <string name="link_congeso" translatable="false"></string>
-    <string name="link_test_amazon" translatable="false"></string>
+    <string name="start_ar_view">"Kamera starten"</string>
     <string name="main_tab_intro">"Intro"</string>
     <string name="main_tab_checklist">"Checkliste"</string>
     <string name="main_tab_score">"Punkte"</string>
@@ -27,7 +27,6 @@
     <string name="ar_found_dangers">"Gefundene Gefahren"</string>
     <string name="ar_ignore_banned">"Gebannte Gefahren ignorieren"</string>
     <string name="ar_toast_new_dangers_unlocked">"Neue Gefahren freigeschaltet!"</string>
-    <string name="share_subject" translatable="false">"&amp;appname;: %1$s"</string>
     <string name="share_brought_to_you_by">"Bereitgestellt von &amp;appname;:
 https://babysafe.techbee.at"</string>
     <string name="share_app_subject">"Probiere mal &amp;appname;!"</string>
@@ -36,8 +35,6 @@ Sie kann dir dabei helfen dein Zuahause sicherer für dein Baby zu machen!
 Hier der Link:
 https://babysafe.techbee.at"</string>
     <string name="about_app_terms">"AGBs"</string>
-    <string name="about_app_terms_link" translatable="false"></string>
-    <string name="about_app_copyright" translatable="false"></string>
     <string name="about_app_all_rights_reserved">"Alle Rechte vorbehalten"</string>
     <string name="about_app_in_collab_with">"in Zusammenarbeit mit"</string>
     <string name="about_app_version">"Version: %1$s (%2$d)"</string>
@@ -103,11 +100,8 @@ https://babysafe.techbee.at"</string>
     <string name="thanks_text">"Danke Sophie-Katharina für dein süßes Lachen, deine spontanen Wortmeldungen und die Inspiration für diese App! :-)"</string>
     <string name="attributions_header">"Zuschreibungen/Nennungen"</string>
     <string name="attributions_text">"Diese App verwendet freie und lizenzierte Grafiken/Animationen. Auf dieser Seite wollen wir die Künstler hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden."</string>
-    <string name="attributions_lottie_animations" translatable="false"></string>
     <string name="attributions_lottie_animations_text">"Diese App verwendet öffentlich verfügbare Animationen aus der Lottie Library."</string>
-    <string name="attributions_lottie_animations_startblast" translatable="false"></string>
-    <string name="attributions_lottie_animations_sparkleanimation" translatable="false"></string>
-    <string name="attributions_lottie_animations_confetti" translatable="false"></string>
+
     <string name="attributions_graphics">"Grafiken"</string>
     <string name="attributions_graphics_text">"Diese App verwendet lizenzierte Grafiken von freepik und den tollen Grafiken von @catalyststuff
 https://www.freepik.com/catalyststuff"</string>
