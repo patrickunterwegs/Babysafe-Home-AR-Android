@@ -88,6 +88,7 @@
     <string name="dialog_first_time_message">Richte deine Kamera auf Objekte in deinem Zuhause. Stelle dabei sicher, dass das Bild ganze Objekte umfasst ohne Teile davon abzuschneiden und vermeide mehrere Objekte auf einmal im Bild!</string>
     <string name="dialog_shop_select_title">Deine Shopping-Platform</string>
     <string name="dialog_shop_select_message">Babysafe gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:</string>
+    <string name="dialog_shop_select_message2">Falls Produkte in deinem bevorzugten Shop nicht verfügbar sind, empfehlen wir eventuell Produkte aus anderen Stores.</string>
 
 
     <string name="menu_main_bottombar_about">Über</string>

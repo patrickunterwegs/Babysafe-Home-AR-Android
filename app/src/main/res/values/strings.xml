@@ -81,7 +81,7 @@
     <string name="checklist_banned_icon_content_desc">Danger banned</string>
 
     <string name="dialog_disclaimer_title">Disclaimer</string>
-    <string name="dialog_disclaimer_message">Babysafe gcan give you advice and raise awareness for the safety of your baby. Even though you might have marked all dangers of this app as banned, we cannot give a guarantee that nothing can happen. Watch out, every home has individual dangers for the little ones and it is your responsibility to make your home a safe place for your baby!</string>
+    <string name="dialog_disclaimer_message">Babysafe can give you advice and raise awareness for the safety of your baby. Even though you might have marked all dangers of this app as banned, we cannot give a guarantee that nothing can happen. Watch out, every home has individual dangers for the little ones and it is your responsibility to make your home a safe place for your baby!</string>
     <string name="dialog_ignore_banned_message">By setting this option the info with possible dangers will not pop up anymore if all dangers for the detected object are banned.</string>
     <string name="dialog_camera_permission_denied_title">Camera permission required</string>
     <string name="dialog_camera_permission_denied_message">This app is using augmented reality to detect objects in your house. In order to use this feature please grant access to your camera.</string>
@@ -90,7 +90,8 @@
     <string name="dialog_first_time_title">Get started</string>
     <string name="dialog_first_time_message">Point your camera to objects in your home. Make sure that the camera covers whole objects without cutting off parts of it and avoid pointing to multiple objects at once!</string>
     <string name="dialog_shop_select_title">Your shopping platform</string>
-    <string name="dialog_shop_select_message">Babysafe gives you reocmmendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative:</string>
+    <string name="dialog_shop_select_message">Babysafe gives you recommendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative:</string>
+    <string name="dialog_shop_select_message2">If products are not available in your preferred shopping platform, we might recommend products in other stores.</string>
 
 
     <string name="menu_main_bottombar_about">About</string>

@@ -402,6 +402,7 @@ enum class BabyDanger(
         val localLink: Int? = when(shoppingNetwork) {
             ShoppingNetwork.AMAZON_DE -> linkAmazonDE
             ShoppingNetwork.ALIEXPRESS -> linkGlobal
+            else -> linkGlobal
         }
 
         return try {

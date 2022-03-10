@@ -7,6 +7,9 @@ import java.util.*
 
 enum class ShoppingNetwork(val displayName: String) {
     AMAZON_DE("Amazon.de"),
+    BABY_WALZ_AT("Baby-Walz.at"),
+    BABY_WALZ_DE("Baby-Walz.de"),
+    BABY_WALZ_CH("Baby-Walz.ch"),
     ALIEXPRESS("AliExpress");
 
     companion object {
