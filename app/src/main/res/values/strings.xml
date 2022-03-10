@@ -93,7 +93,6 @@
     <string name="dialog_shop_select_message">Babysafe gives you reocmmendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative:</string>
 
 
-
     <string name="menu_main_bottombar_about">About</string>
     <string name="menu_main_bottombar_settings">Settings</string>
     <string name="menu_main_bottombar_support">Support</string>
@@ -128,14 +127,14 @@
     <string name="danger_power_text">Baby- und Kinderfinger passen genau in die Löcher der Steckdose. Daher besteht eine besonder Gefahr eines tötlichen Stromschlags. Verwende Steckdosensicherungen, die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesicherten Steckdosen bei euch Zuhause.</string>
     <string name="danger_toiletwater_title">WC-Deckel verschließen</string>
     <string name="danger_toiletwater_text">Kinder können selbst in sehr niedrigem Wasser ertrinken und gerade bunte WC-Steine animieren die Mäuse diese zu probieren. Beides kannst du mit einer WC-Deckel-Sicherung verhindern. So kann %1$s weder reinfallen noch den giftigen WC-Stein essen. </string>
-    <string name="danger_furniture_tipover_title">Kippsicherung für Möbelstücke anbringen</string>
-    <string name="danger_furniture_tipover_text">Wenn die Kleinen mobil werden, versuchen sie sich überall fest zu halten und rauf zu klettern. Möbelstücke können dadurch umkippen und auf %1$s fallen. Eine Kippsicherung für Möbel kann das Schlimmste verhindern. Auch große Geräte, wie z.B. ein TV-Gerät könnte umkimmen und auf %1$s fallen. Versuche auch diese mithilfe des Kippschutzes zu sichern.</string>
-    <string name="danger_furniture_fallingof_title">Tischdecken entfernen</string>
-    <string name="danger_furniture_fallingof_text">Bei den ersten Gehversuchen wird %1$s sich an allem festhalten was nicht niet- und nagelfest ist. Gerade Tischdecken sind sehr gefährlich, da die Kleinen sich nicht nur an den herunterfallenden Gegenständen verletzen können, sondern sich beispielsweise auch mit der heißen Suppe verbrühen können. Verzichte daher auf Tischdecken und kontrolliere welche Gegenstände %1$s beim herunterfallen verletzen könnten.</string>
-    <string name="danger_furniture_edges_title">Ecken und Kanten schützen</string>
-    <string name="danger_furniture_edges_text">Die kleinen Turnmäuse können sich beim Gehenlernen oder beim Spielen schnell den Kopf an Ecken und Kanten anstoßen. Damit es zu keiner Verletzung kommt, verwendet einen Ecken- und/oder Kantenschutz.</string>
-    <string name="danger_furniture_drawer_title">Schubladen versperren</string>
-    <string name="danger_furniture_drawer_text">Schubladen können gleich mehrere Gefahren mit sich bringen: zum einen sind sie natürlich für %1$s eine Kletterhilfe, aber auch interessant und  gefährlich. Schnell können kleine Kinderfinger in der Lade eingeklemmt werden. Das tut weh! Smarte Abhilfe schaffen magnetische Schlösser.</string>
+    <string name="danger_furniture_tipover_title">Attach anti-tilt for furniture</string>
+    <string name="danger_furniture_tipover_text">When little ones become mobile, they try to hold on to everything and climb up. Furniture can tip over and fall on %1$s as a result. An anti-tip device for furniture can prevent the worst from happening. Large appliances, such as a TV, could also tip over and fall onto %1$s. Try to secure them with the help of the anti-tip device as well.</string>
+    <string name="danger_furniture_fallingof_title">Remove tablecloths</string>
+    <string name="danger_furniture_fallingof_text">During their first attempts at walking, %1$s will hold on to anything that is not nailed down. Tablecloths in particular are very dangerous, as the little ones can not only injure themselves on the falling objects, but can also scald themselves with the hot soup, for example. Therefore, do not use tablecloths and check which objects %1$s could hurt when falling down.</string>
+    <string name="danger_furniture_edges_title">Protect corners and edges</string>
+    <string name="danger_furniture_edges_text">The little gym mice can quickly hit their heads on corners and edges when learning to walk or playing. To prevent injuries, use a corner and/or edge protector.</string>
+    <string name="danger_furniture_drawer_title">Lock drawers</string>
+    <string name="danger_furniture_drawer_text">Drawers can bring several dangers at once: on the one hand, of course, they are a climbing aid for %1$s, but also interesting and dangerous. Small children\'s fingers can quickly become trapped in the drawer. That hurts! Smart remedies are magnetic locks.</string>
     <string name="danger_plant_poison_title">giftige Pflanzen entfernen</string>
     <string name="danger_plant_poison_text">Manche Planzen sind giftig. Es können Früchte, Blätter und Blüten beim Verzehr zu Vergiftgungen führen. Andere Pflanzen sondern Flüssigkeit ab, welche für  %1$s  gefährlich sein können. Wenn du dir unsicher bist, schlage in einem Ratgeber für Pflanzen nach, frage bei der Gärtnerei deines Vertrauens oder nutze eigene Pflanzenerkennungsapps. Am sichersten ist es, wenn du die Pflanzen entfernst. </string>
     <string name="danger_plant_sting_title">stachelige Pflanzen außer Reichweite</string>
