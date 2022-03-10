@@ -73,7 +73,7 @@
 
 
     <string name="checklist_header">Entsperre Sicherheits-Tipps indem du Gefahren in deinem Zuhause findest!</string>
-    <string name="checklist_unlock_info">Du hast 70 % der Tipps entsperrt, die du mit dieser App finden kannst. Du kannst jetzt die restlichen Tipps entsperren ohne sie in deinem Zuhause zu finden.</string>
+    <string name="checklist_unlock_info">Du hast einen Großteil der entsperrt, die du mit dieser App finden kannst. Du hast jetzt die Möglichkeit, die restlichen Gefahren auf einmal freizuschalten!</string>
     <string name="checklist_all_unlocked">Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!</string>
     <string name="checklist_all_banned">Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter &appname;-Superheld! Schaue in den Artikel-Tab für weitere Tipps und Empfehlungen!</string>
     <string name="checklist_item_buy">Kaufen</string>
