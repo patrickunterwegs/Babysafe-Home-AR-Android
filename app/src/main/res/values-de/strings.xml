@@ -27,10 +27,10 @@
     <string name="ar_found_dangers">"Gefundene Gefahren"</string>
     <string name="ar_ignore_banned">"Gebannte Gefahren ignorieren"</string>
     <string name="ar_toast_new_dangers_unlocked">"Neue Gefahren freigeschaltet!"</string>
-    <string name="share_brought_to_you_by">"Bereitgestellt von &amp;appname;:
+    <string name="share_brought_to_you_by">"Bereitgestellt von &appname;:
 https://babysafe.techbee.at"</string>
-    <string name="share_app_subject">"Probiere mal &amp;appname;!"</string>
-    <string name="share_app_text">"Schau mal, welche App ich gefunden habe: *&amp;appname;*!
+    <string name="share_app_subject">"Probiere mal &appname;!"</string>
+    <string name="share_app_text">"Schau mal, welche App ich gefunden habe: *&appname;*!
 Sie kann dir dabei helfen dein Zuahause sicherer für dein Baby zu machen!
 Hier der Link:
 https://babysafe.techbee.at"</string>
@@ -39,7 +39,7 @@ https://babysafe.techbee.at"</string>
     <string name="about_app_in_collab_with">"in Zusammenarbeit mit"</string>
     <string name="about_app_version">"Version: %1$s (%2$d)"</string>
     <string name="about_app_codename">"Codename: %1$s"</string>
-    <string name="intro_info_header">"Willkommen bei &amp;appname;"</string>
+    <string name="intro_info_header">"Willkommen bei &appname;"</string>
     <string name="intro_info_text">"Euer kleiner Helfer um euer Zuhause für kleine Wonneproppen sicherer zu machen!"</string>
     <string name="intro_howto_header">"Was muss ich tun?"</string>
     <string name="intro_howto_text">"Öffne die Kamera über den Button unten und richte sie auf verschiedene Objekte in deinem Zuhause. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Checkliste hinzugefügt. Finde so viele Gefahren wie möglich um alle Badges zu erhalten!"</string>
@@ -50,7 +50,7 @@ https://babysafe.techbee.at"</string>
     <string name="score_badge_articles">"Responsible Reader"</string>
     <string name="score_score_header">"Punkte"</string>
     <string name="score_nothing_unlocked_header">"Auf geht's!"</string>
-    <string name="score_nothing_unlocked_text">"Der erste Schritt ist getan, du hast &amp;appname; installiert und damit die ersten 10 Punkte verdient! Starte die Kameraansicht, schalte alle möglichen Gefahren für %2$s frei um weiter Punkte zu erzielen!"</string>
+    <string name="score_nothing_unlocked_text">"Der erste Schritt ist getan, du hast &appname; installiert und damit die ersten 10 Punkte verdient! Starte die Kameraansicht, schalte alle möglichen Gefahren für %2$s frei um weiter Punkte zu erzielen!"</string>
     <string name="score_first_unlocked_header">"Toller Start!"</string>
     <string name="score_first_unlocked_text">"Du hast einige mögliche Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!"</string>
     <string name="score_half_unlocked_header">"Gut gemacht!"</string>
@@ -64,7 +64,7 @@ https://babysafe.techbee.at"</string>
     <string name="checklist_header">"Entsperre Sicherheits-Tipps indem du Gefahren in deinem Zuhause findest!"</string>
     <string name="checklist_unlock_info">"Du hast einen Großteil der entsperrt, die du mit dieser App finden kannst. Du hast jetzt die Möglichkeit, die restlichen Gefahren auf einmal freizuschalten!"</string>
     <string name="checklist_all_unlocked">"Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!"</string>
-    <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter &amp;appname;-Superheld! Schaue in den Artikel-Tab für weitere Tipps und Empfehlungen!"</string>
+    <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter &appname;-Superheld! Schaue in den Artikel-Tab für weitere Tipps und Empfehlungen!"</string>
     <string name="checklist_item_buy">"Kaufen"</string>
     <string name="checklist_unlock_button">"Freischalten"</string>
     <string name="checklist_dialog_first_banned_title">"Erste Gefahr gebannt!"</string>
@@ -72,7 +72,7 @@ https://babysafe.techbee.at"</string>
 Übrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!"</string>
     <string name="checklist_banned_icon_content_desc">"Gefahr gebannt"</string>
     <string name="dialog_disclaimer_title">"Haftungsausschluss"</string>
-    <string name="dialog_disclaimer_message">"&amp;appname; kann Tipps geben und das Bewusstsein für Sicherheit von Babys stärken. Auch wenn Gefahren in dieser App als gebannt markiert werden, kann keine Garantie gegeben werden, dass nicht trotzdem etwas passieren kann. Halte die Augen offen, jedes Zuhause hat auch individuelle Gefahren für kleine Wonneproppen und es ist deine Aufgabe dein Zuhause zu einem sicheren Ort für dein Baby zu machen!"</string>
+    <string name="dialog_disclaimer_message">"&appname; kann Tipps geben und das Bewusstsein für Sicherheit von Babys stärken. Auch wenn Gefahren in dieser App als gebannt markiert werden, kann keine Garantie gegeben werden, dass nicht trotzdem etwas passieren kann. Halte die Augen offen, jedes Zuhause hat auch individuelle Gefahren für kleine Wonneproppen und es ist deine Aufgabe dein Zuhause zu einem sicheren Ort für dein Baby zu machen!"</string>
     <string name="dialog_ignore_banned_message">"Wenn du diese Option aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, deren Gefahren bereits als gebannt markiert wurden."</string>
     <string name="dialog_camera_permission_denied_title">"Kamera-Berechtigung erforderlich"</string>
     <string name="dialog_camera_permission_denied_message">"Diese App nutzt Augmented Reality um Objekte in deinem Haus zu erkennen. Um dieses Feature zu nutzen, vergib bitte die Zugriffsberechtigung auf deine Kamera."</string>
@@ -81,7 +81,7 @@ https://babysafe.techbee.at"</string>
     <string name="dialog_first_time_title">"So geht's"</string>
     <string name="dialog_first_time_message">"Richte deine Kamera auf Objekte in deinem Zuhause. Stelle dabei sicher, dass das Bild ganze Objekte umfasst ohne Teile davon abzuschneiden und vermeide mehrere Objekte auf einmal im Bild!"</string>
     <string name="dialog_shop_select_title">"Deine Shopping-Platform"</string>
-    <string name="dialog_shop_select_message">"&amp;appname; gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:"</string>
+    <string name="dialog_shop_select_message">"&appname; gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:"</string>
     <string name="dialog_shop_select_message2">"Falls Produkte in deinem bevorzugten Shop nicht verfügbar sind, empfehlen wir eventuell Produkte aus anderen Stores."</string>
     <string name="menu_main_bottombar_about">"Über"</string>
     <string name="menu_main_bottombar_settings">"Einstellungen"</string>
