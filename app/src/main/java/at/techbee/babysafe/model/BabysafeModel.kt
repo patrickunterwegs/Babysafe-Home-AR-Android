@@ -10,9 +10,10 @@ import androidx.preference.PreferenceManager
 import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
+import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.data.ShoppingNetwork
-import at.techbee.babysafe.ui.MainActivity
 import at.techbee.babysafe.data.WPPost
+import at.techbee.babysafe.ui.MainActivity
 import com.android.volley.toolbox.JsonArrayRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONArray
@@ -25,18 +26,17 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     private val prefs: SharedPreferences = application.getSharedPreferences(PREFS_MODEL, Context.MODE_PRIVATE)
 
-    var articleList = mutableListOf<WPPost>()
-    private val articleCache: String?
-    private var articlesUnlocked: Int
-    val articleListUnlocked = MutableLiveData<MutableList<WPPost>>(mutableListOf())
-
     var numDangersNotBanned = MutableLiveData(0)
-
-    var newArticleAvailable = MutableLiveData(prefs.getBoolean(PREFS_MODEL_ARTICLE_NEW_AVAILABLE, false))
 
     var babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
     var babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
     val babyDangersCurrentlyDisplayed = MutableLiveData<MutableList<BabyDanger>>(mutableListOf())
+
+    var safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
+    var newSafetyTip = MutableLiveData(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
+
+    var articleList = MutableLiveData(mutableListOf<WPPost>())
+    private val articleCache: String? = prefs.getString(PREFS_MODEL_ARTICLES_CACHE, null)
 
     var babyName: String = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_BABY_NAME, null) ?: application.getString(R.string.intro_default_baby_name)
         set(value) {
@@ -50,21 +50,17 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         const val PREFS_MODEL = "prefsBabysafeModel"
         const val PREFS_MODEL_CHECKLIST_DANGERS_BANNED = "prefsBabysafeModelChecklistDangersBanned"
         const val PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED = "prefsBabysafeModelChecklistDangersUnlocked"
-        const val PREFS_MODEL_ARTICLES_UNLOCKED = "prefsBabysafeModelArticlesUnlocked"
+        const val PREFS_MODEL_SAFETYTIP_UNLOCK_TIME = "prefsBabysafeModelArticleUnlockTime"
+        const val PREFS_MODEL_SAFETYTIPS_UNLOCKED = "prefsBabysafeModelSafetyTipsUnlocked"
+        const val PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW = "prefsBabysafeModelSafetyTipsUnlockedNew"
         const val PREFS_MODEL_ARTICLES_CACHE = "prefsBabysafeModelArticleCache"
-        const val PREFS_MODEL_ARTICLE_UNLOCK_TIME = "prefsBabysafeModelArticleUnlockTime"
-        const val PREFS_MODEL_ARTICLE_NEW_AVAILABLE = "prefsBabysafeModelArticleIsNewAvailable"
 
         const val MAX_SCORE = 100
     }
 
     init {
         loadFromPrefs()
-
-        // load Blog posts and status
-        articlesUnlocked = prefs.getInt(PREFS_MODEL_ARTICLES_UNLOCKED, 0)
-        articleCache = prefs.getString(PREFS_MODEL_ARTICLES_CACHE, null)
-        loadBlogPosts()
+        loadWPPosts()
     }
 
     fun loadFromPrefs() {
@@ -72,7 +68,9 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
         babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
         numDangersNotBanned.postValue(getNumDangersNotBanned())
-        newArticleAvailable.postValue(prefs.getBoolean(PREFS_MODEL_ARTICLE_NEW_AVAILABLE, false))
+
+        safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
+        newSafetyTip.postValue(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
 
         // move banned to the end
         babyDangersUnlocked.removeAll(babyDangersBanned)
@@ -82,6 +80,31 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
         shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
     }
+
+
+    /**
+     * This method first checks if blog posts are present. If not, it loads them from the cache.
+     * Additionally the blog posts are refreshed from the server and the cache is updated.
+     */
+    private fun loadWPPosts() {
+
+        if (articleCache?.isNotEmpty() == true && articleList.value?.isNullOrEmpty() == true)
+            articleList.postValue(WPPost.getFromResponse(JSONArray(articleCache)))
+
+        val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=100&_fields=id,title,content,_links.wp:featuredmedia,_embedded.wp:featuredmedia&order=asc"
+        val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
+            Method.GET, urlWPPost, null,
+            { response ->
+                articleList.postValue(WPPost.getFromResponse(response))
+                prefs.edit().putString(PREFS_MODEL_ARTICLES_CACHE, response.toString()).apply()
+            },
+            { error ->
+                Log.d("jsonResponse", error.toString())
+            }) {
+        }
+        Volley.newRequestQueue(getApplication()).add(wpPostRequest)
+    }
+
 
     /**
      * @return A weighted score based on babyDangersBanned, babyDangersUnlocked and articlesUnlocked
@@ -95,35 +118,9 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         return (startScore +
                 getUnlockedProgress()*maxScoreUnlocked +
                 getBannedProgress()*maxScoreBanned +
-                getArticlesProgress()*maxScoreArticles
+                getSafetyTipsProgress()*maxScoreArticles
                 ).toInt()
     }
-
-    /**
-     * This method first checks if blog posts are present. If not, it loads them from the cache.
-     * Additionally the blog posts are refreshed from the server and the cache is updated.
-     */
-    private fun loadBlogPosts() {
-
-        if (articleCache?.isNotEmpty() == true && articleList.isNullOrEmpty()) {
-            articleList = WPPost.getFromResponse(JSONArray(articleCache))
-            updateUnlockedArticleList()
-        }
-
-        val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=100&_fields=id,title,content,_links.wp:featuredmedia,_embedded.wp:featuredmedia&order=asc"
-        val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
-            Method.GET, urlWPPost, null,
-            { response ->
-                articleList = WPPost.getFromResponse(response)
-                prefs.edit().putString(PREFS_MODEL_ARTICLES_CACHE, response.toString()).apply()
-            },
-            { error ->
-                Log.d("jsonResponse", error.toString())
-            }) {
-        }
-        Volley.newRequestQueue(getApplication()).add(wpPostRequest)
-    }
-
 
     fun udpateDangerBanned(babyDanger: BabyDanger, isAdded: Boolean) {
         if (isAdded && !babyDangersBanned.contains(babyDanger))
@@ -145,9 +142,13 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * @return true if a new article was unlocked, else false
      */
     fun unlockArticleIfApplicable(): Boolean {
-        if (prefs.getLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L) < System.currentTimeMillis() && articleListUnlocked.value?.size?:0 < articleList.size) {
-            articlesUnlocked++
-            prefs.edit().putInt(PREFS_MODEL_ARTICLES_UNLOCKED, articlesUnlocked).apply()
+        if (prefs.getLong(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME, 0L) < System.currentTimeMillis() && safetyTipsUnlocked.size < SafetyTip.values().size) {
+
+            val next = getNextSafetyTipToUnlock()
+            if(next != null && !safetyTipsUnlocked.contains(next)) {
+                safetyTipsUnlocked.add(next)
+                prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(safetyTipsUnlocked)).apply()
+            }
 
             val nextUnlockTime = if (BuildConfig.DEBUG)
                 System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1)
@@ -156,50 +157,41 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
                 val tomorrow = ZonedDateTime.of(now.year, now.monthValue, now.dayOfMonth, 0, 0, 0, 0, ZoneId.systemDefault())
                 tomorrow.plusDays(1).toInstant().toEpochMilli()
             }
-            prefs.edit().putLong(PREFS_MODEL_ARTICLE_UNLOCK_TIME, nextUnlockTime).apply()
-            updateUnlockedArticleList()
+            prefs.edit().putLong(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME, nextUnlockTime).apply()
             return true
         }
         return false
     }
 
-    private fun updateUnlockedArticleList() {
-        articleListUnlocked.postValue(articleList.subList(articleList.size - articlesUnlocked, articleList.size).toMutableList())
+    fun getNextSafetyTipToUnlock(): SafetyTip? {
+        val remaining = SafetyTip.values().toMutableList()
+        remaining.removeAll(safetyTipsUnlocked)
+        return remaining.firstOrNull()
     }
-
-    fun getNextArticleToUnlock() =
-        if(articlesUnlocked < articleList.size)
-            articleList[articleList.size - articlesUnlocked - 1]
-        else
-            null
 
     fun resetAll() {
         prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED).apply()
         prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_BANNED).apply()
+        prefs.edit().remove(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME).apply()
+        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED).apply()
         loadFromPrefs()
-
-        prefs.edit().remove(PREFS_MODEL_ARTICLE_UNLOCK_TIME).apply()
-        prefs.edit().remove(PREFS_MODEL_ARTICLES_UNLOCKED).apply()
-        articlesUnlocked = 0
-        articleListUnlocked.postValue(mutableListOf())
-        loadBlogPosts()
         unlockArticleIfApplicable()
     }
 
-    fun unlockAllArticles() {
-        articlesUnlocked = articleList.size
-        prefs.edit().putInt(PREFS_MODEL_ARTICLES_UNLOCKED, articlesUnlocked).apply()
-        updateUnlockedArticleList()
+    fun unlockAllSafetyTips() {
+        safetyTipsUnlocked = SafetyTip.values().toMutableList()
+        prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(safetyTipsUnlocked)).apply()
+        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW).apply()
     }
 
-    fun updateNewArticleAvailable(isAvailable: Boolean) {
-        newArticleAvailable.postValue(isAvailable)
-        prefs.edit().putBoolean(PREFS_MODEL_ARTICLE_NEW_AVAILABLE, isAvailable).apply()
+    fun updateNewSafetyTipRead() {
+        newSafetyTip.postValue(null)
+        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW).apply()
     }
 
     fun getUnlockedProgress() = babyDangersUnlocked.size.toFloat() / BabyDanger.values().size
     fun getBannedProgress() = babyDangersBanned.size.toFloat() / BabyDanger.values().size
-    fun getArticlesProgress() = articlesUnlocked.toFloat() / articleList.size
+    fun getSafetyTipsProgress() = safetyTipsUnlocked.size.toFloat() / SafetyTip.values().size
 
     fun getNumDangersNotBanned() = babyDangersUnlocked.size - babyDangersBanned.size
 }

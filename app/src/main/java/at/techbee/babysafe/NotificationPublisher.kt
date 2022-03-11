@@ -13,38 +13,38 @@ import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.model.BabysafeModel
-import at.techbee.babysafe.data.WPPost
-import org.json.JSONArray
 
 
 class NotificationPublisher : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val notification = intent.getParcelableExtra<Notification>(NOTIFICATION)
+        val notification = intent.getParcelableExtra<Notification>(SAFETYTIP_NOTIFICATION)
         notification?.`when` = System.currentTimeMillis()                               // overwriting the creation time to show the current trigger time when the notification is shown
-        val postId = intent.getIntExtra(NOTIFICATION_ID, 0)
+        val safetyTipId = intent.getIntExtra(SAFETYTIP_ID, -1)
 
-        // get the unlocked articles just to check if it was
-        val prefs = context.getSharedPreferences(BabysafeModel.PREFS_MODEL, Context.MODE_PRIVATE)
-        //val nextArticleUnlockTime = prefs.getLong(BabysafeModel.PREFS_MODEL_ARTICLE_UNLOCK_TIME, 0L)
-        val articlesUnlocked = prefs.getInt(BabysafeModel.PREFS_MODEL_ARTICLES_UNLOCKED, 0)
-        val articleCache = prefs.getString(BabysafeModel.PREFS_MODEL_ARTICLES_CACHE, null)
-        val articleList = WPPost.getFromResponse(JSONArray(articleCache))
-        val articleListUnlocked = articleList.subList(articleList.size - articlesUnlocked, articleList.size)
+        if(safetyTipId < 0 || safetyTipId > SafetyTip.values().size) {
+            notificationManager.cancel(safetyTipId)
+        } else {
+            val curSafetyTip = SafetyTip.values()[safetyTipId]
 
-        prefs.edit().putBoolean(BabysafeModel.PREFS_MODEL_ARTICLE_NEW_AVAILABLE, true).apply()
+            // get the unlocked articles to doublecheck if it is already there
+            val prefs = context.getSharedPreferences(BabysafeModel.PREFS_MODEL, Context.MODE_PRIVATE)
+            val safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(BabysafeModel.PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
 
-        if(articleListUnlocked.find {
-            it.id == postId
-            } != null)
-            notificationManager.cancel(postId)
-        else
-            notificationManager.notify(postId, notification)
+            if(safetyTipsUnlocked.contains(curSafetyTip))
+                notificationManager.cancel(safetyTipId)
+            else {
+                notificationManager.notify(safetyTipId, notification)
+                prefs.edit().putString(BabysafeModel.PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, curSafetyTip.name).apply()
+
+            }
+        }
     }
 
     companion object {
-        var NOTIFICATION_ID = "notification-id"   // identifier behind the value for alarmId
-        var NOTIFICATION = "articleNotification"
+        var SAFETYTIP_ID = "safetytip-id"   // identifier behind the value for alarmId
+        var SAFETYTIP_NOTIFICATION = "safetyTipNotification"
     }
 }

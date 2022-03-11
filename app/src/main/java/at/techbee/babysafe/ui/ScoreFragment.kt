@@ -89,7 +89,7 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeBanned?.visibility = View.VISIBLE
         }
         ClipDrawable(binding?.scoreBadgeArticles?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
-            level = (model.getArticlesProgress() * 10000).toInt()
+            level = (model.getSafetyTipsProgress() * 10000).toInt()
             binding?.scoreBadgeArticles?.setImageDrawable(this)
             binding?.scoreBadgeArticles?.visibility = View.VISIBLE
         }
@@ -98,7 +98,7 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
         if(model.babyDangersBanned.size == BabyDanger.values().size)
             binding?.scoreBadgeBannedSparkle?.playAnimation()
-        if(model.articleListUnlocked.value?.size ?:0 >= 10 && model.articleList.isNotEmpty())
+        if(model.safetyTipsUnlocked.size >= 10)
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
         if(model.getProgress() == BabysafeModel.MAX_SCORE)
             binding?.scoreStarblast?.playAnimation()
@@ -182,7 +182,7 @@ class ScoreFragment : Fragment() {
             if(cheatUnlockAllArticlesCount < 10)
                 cheatUnlockAllArticlesCount++
             else {
-                model.unlockAllArticles()
+                model.unlockAllSafetyTips()
                 Toast.makeText(context, "Cheater!", Toast.LENGTH_SHORT).show()
             }
         }
