@@ -13,6 +13,7 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_baby1.xml" value="0.4415" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_baby2.xml" value="0.3145" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_baby3.xml" value="0.5435" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_baby_circle.xml" value="0.2515" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_baby_heart.xml" value="0.4095" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_badge2.xml" value="0.5435" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_badge3.xml" value="0.5435" />
@@ -34,13 +35,16 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_contrast.xml" value="0.2555" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_dog_find.xml" value="0.314" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_drag_handle.xml" value="0.364" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_drown.xml" value="0.251" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_edit.xml" value="0.5435" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_emergency.xml" value="0.2515" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_fire.xml" value="0.364" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_fire_checkbox_checked.xml" value="0.435" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_fire_checkbox_unchecked.xml" value="0.314" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_flash_alert_outline.xml" value="0.544" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_flower_outline.xml" value="0.544" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_hospital.xml" value="0.364" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_hurt.xml" value="0.251" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_image.xml" value="0.544" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_image_broken.xml" value="0.364" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_info.xml" value="0.544" />
@@ -56,6 +60,7 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_panda_viking.xml" value="0.314" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_penguin_badge.xml" value="0.2555" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_penguin_sleeping.xml" value="0.4165" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_plaster.xml" value="0.2515" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_poison.xml" value="0.544" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_radiator_off.xml" value="0.314" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/drawable/ic_reward.xml" value="0.314" />

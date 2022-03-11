@@ -33,7 +33,7 @@ https://babysafe.techbee.at"</string>
     <string name="share_subject" translatable="false">"&appname;: %1$s"</string>
     <string name="share_app_subject">"Check out &appname;!"</string>
     <string name="share_app_text">"Look what great app I have found: *&appname;*!
-It hepls you to make your home a safer place for your Baby.
+It helps you to make your home a safer place for your Baby.
 Check it out here:
 https://babysafe.techbee.at"</string>
     <string name="about_app_terms">"Terms &amp; Conditions"</string>
@@ -52,7 +52,7 @@ https://babysafe.techbee.at"</string>
     <string name="score_badge_articles">"Responsible Reader"</string>
     <string name="score_score_header">"Score"</string>
     <string name="score_nothing_unlocked_header">"Ready, set, go!"</string>
-    <string name="score_nothing_unlocked_text">"The first step is done, you have installed &appname; and earned your first 10 points! Go on and start the camera view to unlock possile dangers for %2$s and earn more points!"</string>
+    <string name="score_nothing_unlocked_text">"The first step is done, you have installed &appname; and earned your first 10 points! Go on and start the camera view to unlock possible dangers for %2$s and earn more points!"</string>
     <string name="score_first_unlocked_header">"Good start!"</string>
     <string name="score_first_unlocked_text">"You have unlocked some possible dangers for %2$s and reached a score of %1$d! Keep going, unlock and ban all the possible dangers!"</string>
     <string name="score_half_unlocked_header">"Well done!"</string>
@@ -62,7 +62,7 @@ https://babysafe.techbee.at"</string>
     <string name="score_half_banned_header">"Super!"</string>
     <string name="score_half_banned_text">"You have banned more than half of the possible dangers for %2$s and reached a score of %1$d! Keep up that good work and ban all possible dangers to unlock the Mitigation Master badge!"</string>
     <string name="score_all_banned_header">"Congratulations!"</string>
-    <string name="score_all_banned_text">"You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! You have earned the Mitigation Master badge! However, an app can only guide you to find possible dangers for babyies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s!"</string>
+    <string name="score_all_banned_text">"You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! You have earned the Mitigation Master badge! However, an app can only guide you to find possible dangers for babies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s!"</string>
     <string name="checklist_header">"Unlock baby security checks by finding potential security risk for your baby in your place!"</string>
     <string name="checklist_unlock_info">"You have unlocked a great deal of all dangers that you can find with this app. You have now the option to unlock the remaining ones at once!"</string>
     <string name="checklist_all_unlocked">"Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!"</string>
