@@ -84,6 +84,7 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/card_checklist_item.xml" value="0.536" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/card_news_item.xml" value="0.18110236220472442" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/card_risk.xml" value="0.25052083333333336" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/card_safetytip_item.xml" value="0.36302083333333335" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/content_main.xml" value="0.5505208333333333" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/dialog_ar_first_time.xml" value="0.25" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/dialog_camera_denied.xml" value="0.25" />
@@ -98,6 +99,7 @@
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/fragment_first.xml" value="0.264" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/fragment_intro.xml" value="0.264" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/fragment_news.xml" value="0.17477592829705504" />
+        <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/fragment_safetytip.xml" value="0.22777777777777777" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/fragment_score.xml" value="0.264" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/fragment_second.xml" value="0.5505208333333333" />
         <entry key="..\:/Users/patri/StudioProjects/Babysafe/app/src/main/res/layout/fragment_thanks.xml" value="0.25" />

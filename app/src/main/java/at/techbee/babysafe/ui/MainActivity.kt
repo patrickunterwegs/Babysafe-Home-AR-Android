@@ -44,7 +44,8 @@ class MainActivity : AppCompatActivity() {
         const val TAB_INDEX_INTRO = 0
         const val TAB_INDEX_CHECKLIST = 1
         const val TAB_INDEX_SCORE = 2
-        const val TAB_INDEX_ARTICLES = 3
+        const val TAB_INDEX_TIPS = 3
+        const val TAB_INDEX_NEWS = 4
 
         const val SETTING_SHOPPING_NETWORK = "setting_shop_network"
         const val SETTING_BABY_NAME = "setting_baby_name"
@@ -81,14 +82,15 @@ class MainActivity : AppCompatActivity() {
         //setupActionBarWithNavController(navController, appBarConfiguration)
         
         binding.mainPager.adapter = object : FragmentStateAdapter(this) {
-            override fun getItemCount(): Int = 4
+            override fun getItemCount(): Int = 5
 
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
                     TAB_INDEX_INTRO -> IntroFragment()
                     TAB_INDEX_CHECKLIST -> ChecklistFragment()
                     TAB_INDEX_SCORE -> ScoreFragment()
-                    TAB_INDEX_ARTICLES -> NewsFragment()
+                    TAB_INDEX_TIPS -> SafetytipFragment()
+                    TAB_INDEX_NEWS -> NewsFragment()
                     else -> IntroFragment()
                 }
             }
@@ -108,8 +110,12 @@ class MainActivity : AppCompatActivity() {
                     tab.text = getString(R.string.main_tab_score)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_trophy)
                 }
-                TAB_INDEX_ARTICLES -> {
-                    tab.text = getString(R.string.main_tab_articles)
+                TAB_INDEX_TIPS -> {
+                    tab.text = getString(R.string.main_tab_tips)
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_tips)
+                }
+                TAB_INDEX_NEWS -> {
+                    tab.text = getString(R.string.main_tab_news)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_newspaper)
                 }
             }
@@ -137,11 +143,11 @@ class MainActivity : AppCompatActivity() {
                 binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.orCreateBadge?.number = it
         }
 
-        model.newArticleAvailable.observe(this) {
-            if(it)
-                binding.mainToolbarTabs.getTabAt(TAB_INDEX_ARTICLES)?.orCreateBadge
+        model.newSafetyTip.observe(this) {
+            if(it.isNullOrEmpty())
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_TIPS)?.removeBadge()
             else
-                binding.mainToolbarTabs.getTabAt(TAB_INDEX_ARTICLES)?.removeBadge()
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_TIPS)?.orCreateBadge
         }
     }
 
@@ -151,7 +157,7 @@ class MainActivity : AppCompatActivity() {
 
         model.loadFromPrefs()
         model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
-        model.newArticleAvailable.postValue(model.newArticleAvailable.value)
+        model.newSafetyTip.postValue(model.newSafetyTip.value)
     }
 
     /*
@@ -197,7 +203,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleIntentExtras() {
         if(intent.extras?.getBoolean("fromArticleNotification", false) == true) {
-            binding.mainPager.currentItem = TAB_INDEX_ARTICLES
+            binding.mainPager.currentItem = TAB_INDEX_TIPS
         }
     }
 

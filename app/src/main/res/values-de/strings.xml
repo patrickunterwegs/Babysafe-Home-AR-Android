@@ -18,7 +18,8 @@
     <string name="main_tab_intro">"Intro"</string>
     <string name="main_tab_checklist">"Checkliste"</string>
     <string name="main_tab_score">"Punkte"</string>
-    <string name="main_tab_articles">"Artikel"</string>
+    <string name="main_tab_tips">"Tipps"</string>
+    <string name="main_tab_news">"News"</string>
     <string name="about_tab_app">"App"</string>
     <string name="about_tab_libraries">"Libraries"</string>
     <string name="about_tab_attributions">"Nennungen"</string>
