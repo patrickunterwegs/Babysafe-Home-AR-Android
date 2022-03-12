@@ -5,6 +5,7 @@
 
 <resources>
     <string name="app_name" translatable="false">&appname;</string>
+    <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
     <string name="action_settings">"Settings"</string>
 
     <!-- Strings used for fragments for navigation -->
