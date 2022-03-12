@@ -81,7 +81,8 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
         }
 
-        holder.checkboxImage.setImageResource(curBabyDanger.image)
+        //holder.checkboxImage.setImageResource(curBabyDanger.image)
+        holder.checkboxImage.setImageResource(R.drawable.ic_hurt)
 
         holder.setIsRecyclable(false)
     }
