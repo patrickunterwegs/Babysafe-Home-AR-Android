@@ -65,7 +65,7 @@ https://babysafe.techbee.at"</string>
     <string name="checklist_header">"Entsperre Sicherheits-Tipps indem du Gefahren in deinem Zuhause findest!"</string>
     <string name="checklist_unlock_info">"Du hast einen Großteil der entsperrt, die du mit dieser App finden kannst. Du hast jetzt die Möglichkeit, die restlichen Gefahren auf einmal freizuschalten!"</string>
     <string name="checklist_all_unlocked">"Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!"</string>
-    <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter &appname;-Superheld! Schaue in den Artikel-Tab für weitere Tipps und Empfehlungen!"</string>
+    <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter &appname;-Superheld! Schaue in den Tipps-Tab für weitere Empfehlungen!"</string>
     <string name="checklist_item_buy">"Kaufen"</string>
     <string name="checklist_unlock_button">"Freischalten"</string>
     <string name="checklist_dialog_first_banned_title">"Erste Gefahr gebannt!"</string>
@@ -91,12 +91,12 @@ https://babysafe.techbee.at"</string>
     <string name="menu_main_bottombar_recommend">"Weitersagen"</string>
     <string name="menu_main_bottombar_shops">"Shop ändern"</string>
     <string name="menu_about_bottombar_back">"Zurück"</string>
-    <string name="articles_notification_channel_name">"Artikel Notification Channel"</string>
-    <string name="articles_notification_channel_description">"Artikel Notification Channel für regelmäßige Updates zu Artikel."</string>
-    <string name="articles_notification_title">"Neuer Artikel verfügbar!"</string>
-    <string name="articles_notification_firstreminder_title">"Ein neuer Artikel wartet auf dich!"</string>
-    <string name="articles_notification_secondreminder_title">"Verpasse nicht den neuesten Artikel!"</string>
-    <string name="articles_header_info">"Schau jeden Tag vorbei um neue Artikel zu entsperren!"</string>
+    <string name="articles_notification_channel_name">"Tipps Notification Channel"</string>
+    <string name="articles_notification_channel_description">"Tipps Notification Channel für regelmäßige Updates zu Tipps."</string>
+    <string name="articles_notification_title">"Neuer Tipp verfügbar!"</string>
+    <string name="articles_notification_firstreminder_title">"Ein neuer Tipp wartet auf dich!"</string>
+    <string name="articles_notification_secondreminder_title">"Verpasse nicht den neuesten Tipp!"</string>
+    <string name="articles_header_info">"Schau jeden Tag vorbei um neue Tipps freizuschalten!"</string>
     <string name="thanks_header">"Dankeschön"</string>
     <string name="thanks_text">"Danke Sophie-Katharina für dein süßes Lachen, deine spontanen Wortmeldungen und die Inspiration für diese App! :-)"</string>
     <string name="attributions_header">"Zuschreibungen/Nennungen"</string>

@@ -68,7 +68,7 @@ https://babysafe.techbee.at"</string>
     <string name="checklist_header">"Unlock baby security checks by finding potential security risk for your baby in your place!"</string>
     <string name="checklist_unlock_info">"You have unlocked a great deal of all dangers that you can find with this app. You have now the option to unlock the remaining ones at once!"</string>
     <string name="checklist_all_unlocked">"Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!"</string>
-    <string name="checklist_all_banned">"Awesome! You have marked all dangers as banned! You are a real &appname; hero! Check out the articles section for more tips and advice!"</string>
+    <string name="checklist_all_banned">"Awesome! You have marked all dangers as banned! You are a real &appname; hero! Check out the tips section for more advice and recommendations!"</string>
     <string name="checklist_item_buy">"Buy"</string>
     <string name="checklist_unlock_button">"Unlock"</string>
     <string name="checklist_dialog_first_banned_title">"First danger banned!"</string>
@@ -94,12 +94,12 @@ By the way, some dangers can be banned with specific tools! Some of the dangers 
     <string name="menu_main_bottombar_recommend">"Recommend"</string>
     <string name="menu_main_bottombar_shops">"Change shop"</string>
     <string name="menu_about_bottombar_back">"Go back"</string>
-    <string name="articles_notification_channel_name">"Articles Notification Channel"</string>
-    <string name="articles_notification_channel_description">"Articles Notification Channel for regular updates on new articles."</string>
-    <string name="articles_notification_title">"New article unlocked!"</string>
-    <string name="articles_notification_firstreminder_title">"An unlocked article is waiting for you!"</string>
-    <string name="articles_notification_secondreminder_title">"Don't miss your unlocked article!"</string>
-    <string name="articles_header_info">"Come back daily to unlock new articles!"</string>
+    <string name="articles_notification_channel_name">"Tips Notification Channel"</string>
+    <string name="articles_notification_channel_description">"Tips Notification Channel for regular updates on new tip."</string>
+    <string name="articles_notification_title">"New tip unlocked!"</string>
+    <string name="articles_notification_firstreminder_title">"An unlocked tip is waiting for you!"</string>
+    <string name="articles_notification_secondreminder_title">"Don't miss your unlocked tip!"</string>
+    <string name="articles_header_info">"Come back daily to unlock further tips!"</string>
     <string name="thanks_header">"Special thanks"</string>
     <string name="thanks_text">"Thanks to Sophie-Katharina for your cheerful smiles, random requests to speak and your inspiration for this app! :-)"</string>
     <string name="attributions_header">"Attributions"</string>
