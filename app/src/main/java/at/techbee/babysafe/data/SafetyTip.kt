@@ -2,6 +2,8 @@ package at.techbee.babysafe.data
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.util.Log
 import at.techbee.babysafe.R
 
 
@@ -9,43 +11,43 @@ enum class SafetyTip(
     val title: Int,
     val description: Int,
     val image: Int?,
-    private val linkGlobal: List<Int>,
-    private val linkAmazonDE: List<Int>
+    private val linkGlobal: Int?,
+    private val linkAmazonDE: Int?
 ) {
     WHATEVER(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        listOf(R.string.danger_link_global),
-        listOf(R.string.danger_power_link),
+        R.string.danger_link_global,
+        R.string.danger_power_link,
     ),
     WHATEVER2(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        listOf(R.string.danger_link_global),
-        listOf(R.string.danger_power_link),
+        R.string.danger_link_global,
+        R.string.danger_power_link,
     ),
     WHATEVER3(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        listOf(R.string.danger_link_global),
-        listOf(R.string.danger_power_link),
+        R.string.danger_link_global,
+        R.string.danger_power_link,
     ),
     WHATEVER4(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        listOf(R.string.danger_link_global),
-        listOf(R.string.danger_power_link),
+        R.string.danger_link_global,
+        R.string.danger_power_link,
     ),
     WHATEVER5(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        listOf(R.string.danger_link_global),
-        listOf(R.string.danger_power_link),
+        R.string.danger_link_global,
+        R.string.danger_power_link,
     );
 
     companion object {
@@ -97,7 +99,7 @@ enum class SafetyTip(
         putExtra(Intent.EXTRA_TEXT, shareText)
     }
 
-    /*
+
     fun getLink(context: Context, shoppingNetwork: ShoppingNetwork): Uri? {
 
         val localLink: Int? = when(shoppingNetwork) {
@@ -113,6 +115,4 @@ enum class SafetyTip(
             null
         }
     }
-
-     */
 }
