@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_marginBottom="8dp" >
+        android:layout_marginBottom="8dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -23,13 +23,13 @@
                 android:id="@+id/safetytip_item_feature_image"
                 android:layout_width="0dp"
                 android:layout_height="70dp"
+                android:importantForAccessibility="no"
                 android:scaleType="centerCrop"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:srcCompat="@tools:sample/backgrounds/scenic"
                 tools:ignore="ContentDescription"
-                android:importantForAccessibility="no" />
+                tools:srcCompat="@tools:sample/backgrounds/scenic" />
 
             <TextView
                 android:id="@+id/safetytip_item_title"
@@ -51,13 +51,13 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
                 android:autoLink="all"
+                android:ellipsize="end"
+                android:maxLines="3"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/safetytip_item_title"
-                tools:text="@string/tip_electricity_text"
-                android:maxLines="3"
-                android:ellipsize="end"/>
+                tools:text="@string/tip_electricity_text" />
 
 
             <com.google.android.material.chip.ChipGroup
@@ -67,36 +67,17 @@
                 android:layout_marginEnd="8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/safetytip_item_content"
-                >
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/safetytip_item_link1"
-                    style="@style/Widget.Material3.Chip.Assist.Elevated"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="14sp"
-                    android:text="@string/checklist_item_buy"
-                    app:chipIcon="@drawable/ic_cart_heart" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/safetytip_item_link2"
-                    style="@style/Widget.Material3.Chip.Assist.Elevated"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="14sp"
-                    android:text="@string/checklist_item_buy"
-                    app:chipIcon="@drawable/ic_cart_heart" />
+                app:layout_constraintTop_toBottomOf="@+id/safetytip_item_content">
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/safetytip_item_share"
                     style="@style/Widget.Material3.Chip.Assist.Elevated"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
-                    android:layout_marginEnd="8dp"
                     android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
                     android:text="@string/share"
+                    android:textSize="14sp"
                     app:chipIcon="@drawable/ic_share" />
 
             </com.google.android.material.chip.ChipGroup>

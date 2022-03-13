@@ -19,6 +19,7 @@ import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.squareup.picasso.Picasso
 
@@ -62,22 +63,11 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             holder.featureImage.visibility = View.VISIBLE
         }
 
-        val safetyTipUri1 = curTip.getLink1(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
-        if(safetyTipUri1 != null) {
-            holder.link1.setOnClickListener { openLinkOrChangeShopDialog1(curTip) }
-            holder.link1.visibility = View.VISIBLE
-        }
-        else {
-            holder.link1.visibility = View.GONE
-        }
-
-        val safetyTipUri2 = curTip.getLink1(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
-        if(safetyTipUri2 != null) {
-            holder.link2.setOnClickListener { openLinkOrChangeShopDialog2(curTip) }
-            holder.link2.visibility = View.VISIBLE
-        }
-        else {
-            holder.link2.visibility = View.GONE
+        val links = curTip.getLinks(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
+        for (i in links.indices)  {
+            val chip = LayoutInflater.from(context).inflate(R.layout.chip_shoplink, holder.chipgroup, false) as Chip
+            chip.setOnClickListener { openLinkOrChangeShopDialog(curTip, i) }
+            holder.chipgroup.addView(chip, 0)
         }
 
         holder.share.setOnClickListener {
@@ -101,8 +91,7 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
         var featureImage: ImageView = itemView.findViewById(R.id.safetytip_item_feature_image)
         var title: TextView = itemView.findViewById(R.id.safetytip_item_title)
         var content: TextView = itemView.findViewById(R.id.safetytip_item_content)
-        var link1: Chip = itemView.findViewById(R.id.safetytip_item_link1)
-        var link2: Chip = itemView.findViewById(R.id.safetytip_item_link2)
+        var chipgroup: ChipGroup = itemView.findViewById(R.id.safetytip_chipgroup)
         var share: Chip = itemView.findViewById(R.id.safetytip_item_share)
 
         //var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
@@ -114,10 +103,10 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
     }
 
 
-    private fun openLinkOrChangeShopDialog1(safetyTip: SafetyTip) {
+    private fun openLinkOrChangeShopDialog(safetyTip: SafetyTip, pos: Int) {
 
         if(model.shoppingNetwork != null) {
-            val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink1(context, model.shoppingNetwork!!))
+            val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, model.shoppingNetwork!!, pos))
             context.startActivity(intent)
         }
         else {
@@ -134,36 +123,7 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
                     PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
                     model.shoppingNetwork = newShoppingNetwork
 
-                    val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink1(context, model.shoppingNetwork!!))
-                    context.startActivity(intent)
-                }
-                .setNegativeButton(R.string.cancel, null)
-                .show()
-        }
-    }
-
-
-    private fun openLinkOrChangeShopDialog2(safetyTip: SafetyTip) {
-
-        if(model.shoppingNetwork != null) {
-            val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink2(context, model.shoppingNetwork!!))
-            context.startActivity(intent)
-        }
-        else {
-            val dialogShopSelectBinding = DialogShopSelectBinding.inflate(LayoutInflater.from(context), null, false)
-            val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, ShoppingNetwork.getAllDisplayNames())
-            dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapter
-            dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(ShoppingNetwork.values().indexOf(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
-
-            MaterialAlertDialogBuilder(context)
-                .setView(dialogShopSelectBinding.root)
-                .setPositiveButton(R.string.save) { _, _ ->
-                    val newIndex = dialogShopSelectBinding.dialogShopSelectSpinner.selectedItemPosition
-                    val newShoppingNetwork = ShoppingNetwork.values()[newIndex]
-                    PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
-                    model.shoppingNetwork = newShoppingNetwork
-
-                    val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink2(context, model.shoppingNetwork!!))
+                    val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, model.shoppingNetwork!!, pos))
                     context.startActivity(intent)
                 }
                 .setNegativeButton(R.string.cancel, null)
