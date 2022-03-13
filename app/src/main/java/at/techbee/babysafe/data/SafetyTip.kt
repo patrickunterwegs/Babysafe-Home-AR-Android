@@ -48,6 +48,41 @@ enum class SafetyTip(
         null,
         R.string.danger_link_global,
         R.string.danger_power_link,
+    ),
+    WHATEVER6(
+        R.string.danger_power_title,
+        R.string.danger_power_text,
+        null,
+        R.string.danger_link_global,
+        R.string.danger_power_link,
+    ),
+    WHATEVER7(
+        R.string.danger_power_title,
+        R.string.danger_power_text,
+        null,
+        R.string.danger_link_global,
+        R.string.danger_power_link,
+    ),
+    WHATEVER8(
+        R.string.danger_power_title,
+        R.string.danger_power_text,
+        null,
+        R.string.danger_link_global,
+        R.string.danger_power_link,
+    ),
+    WHATEVER9(
+        R.string.danger_power_title,
+        R.string.danger_power_text,
+        null,
+        R.string.danger_link_global,
+        R.string.danger_power_link,
+    ),
+    WHATEVER10(
+        R.string.danger_power_title,
+        R.string.danger_power_text,
+        null,
+        R.string.danger_link_global,
+        R.string.danger_power_link,
     );
 
     companion object {
@@ -93,7 +128,7 @@ enum class SafetyTip(
         var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
         shareText += context.getString(description, babyName) + System.lineSeparator()
         //TODO
-        //getLink(context, shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
+        getLink(context, shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
         shareText += System.lineSeparator()
         shareText += context.getString(R.string.share_brought_to_you_by)
         putExtra(Intent.EXTRA_TEXT, shareText)

@@ -94,14 +94,32 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeArticles?.visibility = View.VISIBLE
         }
 
+        // add some randomness to not sparkle synchronously
+        binding?.scoreBadgeUnlockedSparkle?.speed = 0.95F
+        binding?.scoreBadgeBannedSparkle?.speed = 1F
+        binding?.scoreBadgeArticlesSparkle?.speed = 0.9F
+
+        binding?.scoreBadgeUnlockedSparkle?.progress = 0F
+        binding?.scoreBadgeBannedSparkle?.progress = 0F
+        binding?.scoreBadgeArticlesSparkle?.progress = 0F
+        binding?.scoreStarblast?.progress = 0F
+
         if(model.babyDangersUnlocked.size == BabyDanger.values().size)
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
+        else
+            binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
         if(model.babyDangersBanned.size == BabyDanger.values().size)
             binding?.scoreBadgeBannedSparkle?.playAnimation()
+        else
+            binding?.scoreBadgeBannedSparkle?.cancelAnimation()
         if(model.safetyTipsUnlocked.size >= 10)
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
+        else
+            binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
         if(model.getProgress() == BabysafeModel.MAX_SCORE)
             binding?.scoreStarblast?.playAnimation()
+        else
+            binding?.scoreStarblast?.cancelAnimation()
 
 
         binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
