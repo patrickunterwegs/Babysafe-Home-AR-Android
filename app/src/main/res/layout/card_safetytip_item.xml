@@ -77,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
                     android:text="@string/checklist_item_buy"
-                    app:chipIcon="@drawable/ic_link" />
+                    app:chipIcon="@drawable/ic_cart_heart" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/safetytip_item_link2"
@@ -86,7 +86,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
                     android:text="@string/checklist_item_buy"
-                    app:chipIcon="@drawable/ic_link" />
+                    app:chipIcon="@drawable/ic_cart_heart" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/safetytip_item_share"
