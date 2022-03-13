@@ -18,6 +18,7 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
+import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.ActivityMainBinding
@@ -82,7 +83,7 @@ class MainActivity : AppCompatActivity() {
         //setupActionBarWithNavController(navController, appBarConfiguration)
         
         binding.mainPager.adapter = object : FragmentStateAdapter(this) {
-            override fun getItemCount(): Int = 5
+            override fun getItemCount(): Int = if(BuildConfig.DEBUG) 5 else 4                   // ATTENTION: NewsFragment is only shown in DEBUG Build!
 
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
