@@ -94,31 +94,36 @@
                 app:layout_constraintTop_toBottomOf="@+id/checklist_item_title"
                 tools:text="Sharp edges of tables and furnitures can cause injuries. Use rubber edges to reduce the danger of getting hurt." />
 
-
-            <Button
-                android:id="@+id/checklist_item_share_button"
-                style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/checklist_chipgroup"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:text="@string/share"
-                app:icon="@drawable/ic_share"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/checklist_item_shoplink_button"
-                app:layout_constraintTop_toBottomOf="@+id/checklist_item_description" />
-
-
-            <Button
-                android:id="@+id/checklist_item_shoplink_button"
-                style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@string/checklist_item_buy"
-                app:icon="@drawable/ic_cart_heart"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/checklist_item_description" />
+                app:layout_constraintTop_toBottomOf="@+id/checklist_item_description"
+                >
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/checklist_item_share_button"
+                    style="@style/Widget.Material3.Chip.Assist.Elevated"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/share"
+                    android:textSize="14sp"
+                    app:chipIcon="@drawable/ic_share" />
+
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/checklist_item_shoplink_button"
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:text="@string/checklist_item_buy"
+                app:chipIcon="@drawable/ic_cart_heart" />
+
+            </com.google.android.material.chip.ChipGroup>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>

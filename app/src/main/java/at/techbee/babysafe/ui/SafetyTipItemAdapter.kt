@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.preference.PreferenceManager
@@ -18,6 +17,7 @@ import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
+import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.squareup.picasso.Picasso
 
@@ -85,8 +85,8 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
         var featureImage: ImageView = itemView.findViewById(R.id.safetytip_item_feature_image)
         var title: TextView = itemView.findViewById(R.id.safetytip_item_title)
         var content: TextView = itemView.findViewById(R.id.safetytip_item_content)
-        var link: Button = itemView.findViewById(R.id.safetytip_item_link)
-        var share: Button = itemView.findViewById(R.id.safetytip_item_share)
+        var link: Chip = itemView.findViewById(R.id.safetytip_item_link)
+        var share: Chip = itemView.findViewById(R.id.safetytip_item_share)
 
         //var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
     }

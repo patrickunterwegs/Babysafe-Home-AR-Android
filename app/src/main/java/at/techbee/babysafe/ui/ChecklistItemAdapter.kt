@@ -7,20 +7,20 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.R
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.DialogFirstBannedBinding
 import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
@@ -94,8 +94,8 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         var checkboxImage: ImageView = itemView.findViewById(R.id.checklist_item_checkbox_image)
         var thumbsup: ImageView = itemView.findViewById(R.id.checklist_item_checkbox_checked)
         //var shoplinkChip: Chip = itemView.findViewById(R.id.checklist_item_shoplink)
-        var shoplinkButton: Button = itemView.findViewById(R.id.checklist_item_shoplink_button)
-        var shareButton: Button = itemView.findViewById(R.id.checklist_item_share_button)
+        var shoplinkButton: Chip = itemView.findViewById(R.id.checklist_item_shoplink_button)
+        var shareButton: Chip = itemView.findViewById(R.id.checklist_item_share_button)
         var card: MaterialCardView = itemView.findViewById(R.id.checklist_item_card)
     }
 
