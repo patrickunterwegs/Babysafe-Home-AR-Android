@@ -22,7 +22,7 @@
             <ImageView
                 android:id="@+id/safetytip_item_feature_image"
                 android:layout_width="0dp"
-                android:layout_height="200dp"
+                android:layout_height="70dp"
                 android:scaleType="centerCrop"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -41,7 +41,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/safetytip_item_feature_image"
-                tools:text="Here comes the title" />
+                tools:text="@string/tip_electricity_title" />
 
 
             <TextView
@@ -55,7 +55,9 @@
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/safetytip_item_title"
-                tools:text="Here comes the content" />
+                tools:text="@string/tip_electricity_text"
+                android:maxLines="3"
+                android:ellipsize="end"/>
 
 
             <com.google.android.material.chip.ChipGroup
@@ -69,16 +71,22 @@
                 >
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/safetytip_item_link"
+                    android:id="@+id/safetytip_item_link1"
                     style="@style/Widget.Material3.Chip.Assist.Elevated"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
                     android:text="@string/checklist_item_buy"
-                    app:chipIcon="@drawable/ic_link"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/safetytip_item_share"
-                    app:layout_constraintTop_toBottomOf="@+id/safetytip_item_content" />
+                    app:chipIcon="@drawable/ic_link" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/safetytip_item_link2"
+                    style="@style/Widget.Material3.Chip.Assist.Elevated"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:text="@string/checklist_item_buy"
+                    app:chipIcon="@drawable/ic_link" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/safetytip_item_share"

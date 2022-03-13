@@ -17,6 +17,7 @@ import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.squareup.picasso.Picasso
@@ -61,19 +62,33 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             holder.featureImage.visibility = View.VISIBLE
         }
 
-        val safetyTipUri = curTip.getLink(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
-        if(safetyTipUri != null) {
-            holder.link.setOnClickListener { openLinkOrChangeShopDialog(curTip) }
-            holder.link.visibility = View.VISIBLE
+        val safetyTipUri1 = curTip.getLink1(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
+        if(safetyTipUri1 != null) {
+            holder.link1.setOnClickListener { openLinkOrChangeShopDialog1(curTip) }
+            holder.link1.visibility = View.VISIBLE
         }
         else {
-            holder.link.visibility = View.GONE
+            holder.link1.visibility = View.GONE
         }
 
-
+        val safetyTipUri2 = curTip.getLink1(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
+        if(safetyTipUri2 != null) {
+            holder.link2.setOnClickListener { openLinkOrChangeShopDialog2(curTip) }
+            holder.link2.visibility = View.VISIBLE
+        }
+        else {
+            holder.link2.visibility = View.GONE
+        }
 
         holder.share.setOnClickListener {
             context.startActivity(curTip.getShareIntent(context, model.babyName, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
+        }
+
+        holder.card.setOnClickListener {
+            if(holder.content.maxLines == 3)
+                holder.content.maxLines = 1000
+            else
+                holder.content.maxLines = 3
         }
 
         //scrolling is much smoother when isRecyclable is set to false
@@ -82,10 +97,12 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
 
     class SafetyTipItemHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
+        var card: MaterialCardView = itemView.findViewById(R.id.safetytip_item_card)
         var featureImage: ImageView = itemView.findViewById(R.id.safetytip_item_feature_image)
         var title: TextView = itemView.findViewById(R.id.safetytip_item_title)
         var content: TextView = itemView.findViewById(R.id.safetytip_item_content)
-        var link: Chip = itemView.findViewById(R.id.safetytip_item_link)
+        var link1: Chip = itemView.findViewById(R.id.safetytip_item_link1)
+        var link2: Chip = itemView.findViewById(R.id.safetytip_item_link2)
         var share: Chip = itemView.findViewById(R.id.safetytip_item_share)
 
         //var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
@@ -97,10 +114,10 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
     }
 
 
-    private fun openLinkOrChangeShopDialog(safetyTip: SafetyTip) {
+    private fun openLinkOrChangeShopDialog1(safetyTip: SafetyTip) {
 
         if(model.shoppingNetwork != null) {
-            val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, model.shoppingNetwork!!))
+            val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink1(context, model.shoppingNetwork!!))
             context.startActivity(intent)
         }
         else {
@@ -117,7 +134,36 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
                     PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
                     model.shoppingNetwork = newShoppingNetwork
 
-                    val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, model.shoppingNetwork!!))
+                    val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink1(context, model.shoppingNetwork!!))
+                    context.startActivity(intent)
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+    }
+
+
+    private fun openLinkOrChangeShopDialog2(safetyTip: SafetyTip) {
+
+        if(model.shoppingNetwork != null) {
+            val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink2(context, model.shoppingNetwork!!))
+            context.startActivity(intent)
+        }
+        else {
+            val dialogShopSelectBinding = DialogShopSelectBinding.inflate(LayoutInflater.from(context), null, false)
+            val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, ShoppingNetwork.getAllDisplayNames())
+            dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapter
+            dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(ShoppingNetwork.values().indexOf(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
+
+            MaterialAlertDialogBuilder(context)
+                .setView(dialogShopSelectBinding.root)
+                .setPositiveButton(R.string.save) { _, _ ->
+                    val newIndex = dialogShopSelectBinding.dialogShopSelectSpinner.selectedItemPosition
+                    val newShoppingNetwork = ShoppingNetwork.values()[newIndex]
+                    PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
+                    model.shoppingNetwork = newShoppingNetwork
+
+                    val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink2(context, model.shoppingNetwork!!))
                     context.startActivity(intent)
                 }
                 .setNegativeButton(R.string.cancel, null)

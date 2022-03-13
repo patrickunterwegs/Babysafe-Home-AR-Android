@@ -10,79 +10,101 @@ import at.techbee.babysafe.R
 enum class SafetyTip(
     val title: Int,
     val description: Int,
-    val image: Int?,
-    private val linkGlobal: Int?,
-    private val linkAmazonDE: Int?
+    val image: String?,
+    private val linkGlobal1: Int?,
+    private val linkGlobal2: Int?,
+    private val linkAmazonDE1: Int?,
+    private val linkAmazonDE2: Int?
 ) {
-    WHATEVER(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
-        null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+    ELECTRICITY(
+        R.string.tip_electricity_title,
+        R.string.tip_electricity_text,
+        "https://babysafe.techbee.at/wp-content/uploads/2022/03/phone_mockup_babysafe3.png",
+        R.string.tip_electricit_link1,
+        R.string.tip_electricit_link2,
+        R.string.tip_electricit_link1,
+        R.string.tip_electricit_link2
     ),
     WHATEVER2(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER3(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER4(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER5(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER6(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER7(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER8(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER9(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     ),
     WHATEVER10(
         R.string.danger_power_title,
         R.string.danger_power_text,
         null,
-        R.string.danger_link_global,
-        R.string.danger_power_link,
+        null,
+        null,
+        null,
+        null
     );
 
     companion object {
@@ -127,20 +149,36 @@ enum class SafetyTip(
         putExtra(Intent.EXTRA_SUBJECT, subject)
         var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
         shareText += context.getString(description, babyName) + System.lineSeparator()
-        //TODO
-        getLink(context, shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
+        getLink1(context, shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
+        getLink2(context, shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
         shareText += System.lineSeparator()
         shareText += context.getString(R.string.share_brought_to_you_by)
         putExtra(Intent.EXTRA_TEXT, shareText)
     }
 
 
-    fun getLink(context: Context, shoppingNetwork: ShoppingNetwork): Uri? {
+    fun getLink1(context: Context, shoppingNetwork: ShoppingNetwork): Uri? {
 
         val localLink: Int? = when(shoppingNetwork) {
-            ShoppingNetwork.AMAZON_DE -> linkAmazonDE
-            ShoppingNetwork.ALIEXPRESS -> linkGlobal
-            else -> linkGlobal
+            ShoppingNetwork.AMAZON_DE -> linkAmazonDE1
+            ShoppingNetwork.ALIEXPRESS -> linkGlobal1
+            else -> linkGlobal1
+        }
+
+        return try {
+            Uri.parse(localLink?.let { context.getString(it) })
+        } catch (e: NullPointerException) {
+            Log.w("shopLink", "Failed parsing uri for shopLink. \n$e")
+            null
+        }
+    }
+
+    fun getLink2(context: Context, shoppingNetwork: ShoppingNetwork): Uri? {
+
+        val localLink: Int? = when(shoppingNetwork) {
+            ShoppingNetwork.AMAZON_DE -> linkAmazonDE2
+            ShoppingNetwork.ALIEXPRESS -> linkGlobal2
+            else -> linkGlobal2
         }
 
         return try {
