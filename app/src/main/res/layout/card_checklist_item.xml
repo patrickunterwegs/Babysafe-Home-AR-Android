@@ -104,16 +104,6 @@
                 app:layout_constraintTop_toBottomOf="@+id/checklist_item_description"
                 >
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/checklist_item_share_button"
-                    style="@style/Widget.Material3.Chip.Assist.Elevated"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/share"
-                    android:textSize="14sp"
-                    app:chipIcon="@drawable/ic_share" />
-
-
             <com.google.android.material.chip.Chip
                 android:id="@+id/checklist_item_shoplink_button"
                 style="@style/Widget.Material3.Chip.Assist.Elevated"
@@ -122,6 +112,15 @@
                 android:textSize="14sp"
                 android:text="@string/checklist_item_buy"
                 app:chipIcon="@drawable/ic_cart_heart" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/checklist_item_share_button"
+                    style="@style/Widget.Material3.Chip.Assist.Elevated"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/share"
+                    android:textSize="14sp"
+                    app:chipIcon="@drawable/ic_share" />
 
             </com.google.android.material.chip.ChipGroup>
 
