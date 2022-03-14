@@ -8,6 +8,8 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.DialogFragment
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -75,11 +77,17 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
         }
 
         holder.card.setOnClickListener {
+            openSafetyTipDialog(curTip)
+        }
+        /*
+        holder.card.setOnClickListener {
             if(holder.content.maxLines == 3)
                 holder.content.maxLines = 1000
             else
                 holder.content.maxLines = 3
         }
+
+         */
 
         //scrolling is much smoother when isRecyclable is set to false
         holder.setIsRecyclable(false)
@@ -129,5 +137,46 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
                 .setNegativeButton(R.string.cancel, null)
                 .show()
         }
+    }
+
+    private fun openSafetyTipDialog(safetyTip: SafetyTip) {
+
+
+        val safetyTipDialogFragment = SafetyTipDialogFragment(safetyTip)
+        safetyTipDialogFragment.setStyle(DialogFragment.STYLE_NORMAL, R.style.Theme_Babysafe)
+
+        val activity = context as AppCompatActivity
+//        SafetyTipDialogFragment(safetyTip).show(activity.supportFragmentManager, null)
+
+
+        val transaction = activity.supportFragmentManager.beginTransaction()
+        transaction.apply {
+            add(0, safetyTipDialogFragment)
+            commit()
+        }
+
+        /*
+        val dialogSafetytipBinding = DialogSafetytipBinding.inflate(LayoutInflater.from(context), null, false)
+        dialogSafetytipBinding.dialogSafetytipItemTitle.setText(safetyTip.title)
+        dialogSafetytipBinding.dialogSafetytipItemContent.setText(safetyTip.description)
+
+        if(safetyTip.image == null)
+            dialogSafetytipBinding.dialogSafetytipItemFeatureImage.visibility = View.GONE
+        else {
+            Picasso.get()
+                .load(safetyTip.image)
+                .placeholder(R.drawable.ic_image)
+                .error(R.drawable.ic_image_broken)
+                .into(dialogSafetytipBinding.dialogSafetytipItemFeatureImage)
+            dialogSafetytipBinding.dialogSafetytipItemFeatureImage.visibility = View.VISIBLE
+        }
+
+
+        MaterialAlertDialogBuilder(context)
+            .setView(dialogSafetytipBinding.root)
+            .setPositiveButton(R.string.close, null)
+            .show()
+
+         */
     }
 }
