@@ -192,6 +192,12 @@ class ARActivity :
                         binding.arDragUp.visibility = View.VISIBLE
                         binding.arDragUpText.visibility = View.VISIBLE
                     }
+                    BottomSheetBehavior.STATE_HALF_EXPANDED -> {
+                        binding.arDragUp.visibility = View.VISIBLE
+                        binding.arDragUpText.visibility = View.VISIBLE
+                        binding.arDragUp.visibility = View.VISIBLE
+                        binding.arDragUpText.visibility = View.VISIBLE
+                    }
                     else -> {
                         binding.arDragUp.visibility = View.VISIBLE
                         binding.arDragUpText.visibility = View.VISIBLE
