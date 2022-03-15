@@ -34,9 +34,9 @@
             android:id="@+id/ar_top_bg"
             android:layout_width="0dp"
             android:layout_height="60dp"
-            android:minHeight="60dp"
             android:alpha="0.7"
             android:background="?attr/colorPrimary"
+            android:minHeight="60dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -100,26 +100,80 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:behavior_hideable="true"
-        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
-        app:behavior_peekHeight="65dp" >
+        app:behavior_peekHeight="65dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <LinearLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center|center_horizontal"
-                android:orientation="vertical">
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/ar_drag_up"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintEnd_toStartOf="@+id/ar_drag_handle"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/ar_drag_up_text"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_swipe_up" />
+
+                <TextView
+                    android:id="@+id/ar_drag_up_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:labelFor="@id/ar_drag_up"
+                    android:text="@string/more"
+                    android:textAlignment="viewStart"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ar_drag_up"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/ar_drag_up" />
 
 
                 <ImageView
+                    android:id="@+id/ar_drag_handle"
                     android:layout_width="60dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="@string/ar_drag_handle"
                     android:scaleType="fitXY"
-                    app:srcCompat="@drawable/ic_drag_handle"
-                    android:contentDescription="@string/ar_drag_handle" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_drag_handle" />
+
+                <ImageView
+                    android:id="@+id/ar_drag_down"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="16dp"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_swipe_down" />
+
+                <TextView
+                    android:id="@+id/ar_drag_down_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:labelFor="@id/ar_drag_down"
+                    android:text="@string/cont1nue"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="@+id/ar_drag_down"
+                    app:layout_constraintEnd_toStartOf="@+id/ar_drag_down"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toEndOf="@+id/ar_drag_handle"
+                    app:layout_constraintTop_toTopOf="@+id/ar_drag_down" />
 
                 <TextView
                     android:id="@+id/ar_found_objects"
@@ -129,7 +183,10 @@
                     android:text="@string/ar_found_dangers"
                     android:textAlignment="center"
                     android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ar_drag_handle" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/ar_checklist_recycler"
@@ -137,14 +194,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
+                    android:layoutAnimation="@anim/layout_animation"
                     android:orientation="vertical"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    android:layoutAnimation="@anim/layout_animation"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ar_found_objects"
                     tools:listitem="@layout/card_checklist_item" />
 
-            </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
-
     </FrameLayout>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

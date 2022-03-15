@@ -178,6 +178,27 @@ class ARActivity :
                     startCameraXSource()
                 else
                     cameraXSource?.stop()
+
+                when(newState) {
+                    BottomSheetBehavior.STATE_EXPANDED -> {
+                        binding.arDragUp.visibility = View.GONE
+                        binding.arDragUpText.visibility = View.GONE
+                        binding.arDragDown.visibility = View.VISIBLE
+                        binding.arDragDownText.visibility = View.VISIBLE
+                    }
+                    BottomSheetBehavior.STATE_COLLAPSED -> {
+                        binding.arDragDown.visibility = View.GONE
+                        binding.arDragDownText.visibility = View.GONE
+                        binding.arDragUp.visibility = View.VISIBLE
+                        binding.arDragUpText.visibility = View.VISIBLE
+                    }
+                    else -> {
+                        binding.arDragUp.visibility = View.VISIBLE
+                        binding.arDragUpText.visibility = View.VISIBLE
+                        binding.arDragUp.visibility = View.VISIBLE
+                        binding.arDragUpText.visibility = View.VISIBLE
+                    }
+                }
             }
             override fun onSlide(bottomSheet: View, slideOffset: Float) {  }
 
