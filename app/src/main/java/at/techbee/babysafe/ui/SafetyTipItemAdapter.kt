@@ -6,22 +6,18 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.data.ShoppingNetwork
-import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.squareup.picasso.Picasso
 
 
@@ -112,29 +108,8 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
 
     private fun openLinkOrChangeShopDialog(safetyTip: SafetyTip, pos: Int) {
 
-        if(model.shoppingNetwork != null) {
-            val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, model.shoppingNetwork!!, pos))
-            context.startActivity(intent)
-        }
-        else {
-            val dialogShopSelectBinding = DialogShopSelectBinding.inflate(LayoutInflater.from(context), null, false)
-            val arrayAdapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, ShoppingNetwork.getAllDisplayNames())
-            dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapter
-            dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(ShoppingNetwork.values().indexOf(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
-
-            MaterialAlertDialogBuilder(context)
-                .setView(dialogShopSelectBinding.root)
-                .setPositiveButton(R.string.save) { _, _ ->
-                    val newIndex = dialogShopSelectBinding.dialogShopSelectSpinner.selectedItemPosition
-                    val newShoppingNetwork = ShoppingNetwork.values()[newIndex]
-                    PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
-                    model.shoppingNetwork = newShoppingNetwork
-
-                    val intent = Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, model.shoppingNetwork!!, pos))
-                    context.startActivity(intent)
-                }
-                .setNegativeButton(R.string.cancel, null)
-                .show()
-        }
+        model.shoppingNetwork?.let { shoppingNetwork ->
+            context.startActivity(Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, shoppingNetwork, pos)))
+        } ?: ShoppingNetwork.openChangeShopDialog(context, model, safetyTip, pos)
     }
 }

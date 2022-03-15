@@ -43,6 +43,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
             PreferenceManager.getDefaultSharedPreferences(getApplication()).edit().putString(MainActivity.SETTING_BABY_NAME, value).apply()
             field = value
         }
+    var shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
     private var shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
     var shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
 
@@ -77,6 +78,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         babyDangersUnlocked.addAll(babyDangersBanned)
 
         // Shopping Network
+        shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
         shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
         shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
     }

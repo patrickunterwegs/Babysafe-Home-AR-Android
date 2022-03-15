@@ -45,6 +45,44 @@
         app:layout_constraintTop_toBottomOf="@+id/dialog_shop_select_title"
         android:text="@string/dialog_shop_select_message" />
 
+    <TextView
+        android:id="@+id/dialog_shop_country_select_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:textAlignment="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dialog_shop_select_text"
+        android:text="@string/dialog_shop_select_country" />
+
+    <Spinner
+        android:id="@+id/dialog_shop_country_select_spinner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:minHeight="48dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dialog_shop_country_select_text" />
+
+    <TextView
+        android:id="@+id/dialog_shop_shop_select_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:textAlignment="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dialog_shop_country_select_spinner"
+        android:text="@string/dialog_shop_select_shop" />
+
     <Spinner
         android:id="@+id/dialog_shop_select_spinner"
         android:layout_width="0dp"
@@ -55,7 +93,7 @@
         android:minHeight="48dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/dialog_shop_select_text" />
+        app:layout_constraintTop_toBottomOf="@+id/dialog_shop_shop_select_text" />
 
     <TextView
         android:id="@+id/dialog_shop_select_text2"

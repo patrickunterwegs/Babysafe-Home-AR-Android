@@ -86,6 +86,9 @@ https://babysafe.techbee.at"</string>
     <string name="dialog_shop_select_title">"Deine Shopping-Platform"</string>
     <string name="dialog_shop_select_message">"&appname; gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:"</string>
     <string name="dialog_shop_select_message2">"Falls Produkte in deinem bevorzugten Shop nicht verfügbar sind, empfehlen wir eventuell Produkte aus anderen Stores."</string>
+    <string name="dialog_shop_select_country">"Land:"</string>
+    <string name="dialog_shop_select_shop">"Shop:"</string>
+    <string name="dialog_shop_country_world">"Welt"</string>
     <string name="menu_main_bottombar_about">"Über"</string>
     <string name="menu_main_bottombar_settings">"Einstellungen"</string>
     <string name="menu_main_bottombar_support">"Hilfe/Support"</string>

@@ -8,7 +8,6 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -22,7 +21,6 @@ import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.ActivityMainBinding
-import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -49,6 +47,7 @@ class MainActivity : AppCompatActivity() {
         const val TAB_INDEX_NEWS = 4
 
         const val SETTING_SHOPPING_NETWORK = "setting_shop_network"
+        const val SETTING_SHOPPING_COUNTRY = "setting_shop_country"
         const val SETTING_BABY_NAME = "setting_baby_name"
         const val SETTING_THEME = "setting_theme"
         const val THEME_DEFAULT = 0
@@ -132,7 +131,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.menu_main_bottombar_disclaimer -> openDisclaimerDialog()
                 R.id.menu_main_bottombar_support -> this.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://babysafe.techbee.at/support")))
                 R.id.menu_main_bottombar_recommend -> startRecommendIntent()
-                R.id.menu_main_bottombar_shops -> openChangeShopDialog()
+                R.id.menu_main_bottombar_shops -> ShoppingNetwork.openChangeShopDialog(this, model)
             }
             true
         }
@@ -217,24 +216,6 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun openChangeShopDialog() {
-
-        val dialogShopSelectBinding = DialogShopSelectBinding.inflate(layoutInflater, null, false)
-        val arrayAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, ShoppingNetwork.getAllDisplayNames())
-        dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapter
-        dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(ShoppingNetwork.values().indexOf(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(this)))
-
-        MaterialAlertDialogBuilder(this)
-            .setView(dialogShopSelectBinding.root)
-            .setPositiveButton(R.string.save) { _, _, ->
-                val newIndex = dialogShopSelectBinding.dialogShopSelectSpinner.selectedItemPosition
-                val newShoppingNetwork = ShoppingNetwork.values()[newIndex]
-                PreferenceManager.getDefaultSharedPreferences(this).edit().putString(SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
-                model.shoppingNetwork = newShoppingNetwork
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
-    }
 
     private fun startRecommendIntent() {
         val shareIntent = Intent().apply {
