@@ -11,8 +11,8 @@ android {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 31
-        versionCode 50
-        versionName "0.1-alpha50"
+        versionCode 51
+        versionName "0.1-alpha51"
         buildConfigField "String", "versionCodename", "\"SK ist ready für Quality Assurance\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
