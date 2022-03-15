@@ -58,8 +58,8 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
         else {
             Picasso.get()
                 .load(curTip.image)
-                .placeholder(R.drawable.ic_image)
-                .error(R.drawable.ic_image_broken)
+                .placeholder(R.drawable.ic_babyfeet_banner)
+                .error(R.drawable.ic_babyfeet_banner)
                 .into(holder.featureImage)
             holder.featureImage.visibility = View.VISIBLE
         }
