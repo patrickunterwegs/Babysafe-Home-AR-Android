@@ -64,6 +64,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         loadWPPosts()
     }
 
+    /**
+     * This function reloads the values for the variables from the shared preferences.
+     * This is especially important when returning from another activity (ARActivity) as
+     * data might have changed!
+     */
     fun loadFromPrefs() {
         // load Danger status
         babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
@@ -124,6 +129,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
                 ).toInt()
     }
 
+    /**
+     * Adds or removes a babyDanger from the list and updates the StringSet in the Shared Preferences
+     * @param [babyDanger] that should be added or removed from the list of banned babyDangers
+     * @param [isAdded] if true, the item is added to the list, otherwise removed
+     */
     fun udpateDangerBanned(babyDanger: BabyDanger, isAdded: Boolean) {
         if (isAdded && !babyDangersBanned.contains(babyDanger))
             babyDangersBanned.add(babyDanger)
@@ -132,6 +142,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, BabyDanger.getStringListFromBabyDangers(babyDangersBanned)).apply()
     }
 
+    /**
+     * Adds a babyDanger to the list of unlocked BabyDangers and updates the StringSet in the Shared Preferences.
+     * Once unlocked, babyDangers are not removed from this list (except on reset)
+     * @param [babyDanger] that should be added ot the list of unlocked BabyDangers
+     */
     fun udpateDangerUnlocked(babyDanger: BabyDanger) {
         if (!babyDangersUnlocked.contains(babyDanger)) {
             babyDangersUnlocked.add(babyDanger)

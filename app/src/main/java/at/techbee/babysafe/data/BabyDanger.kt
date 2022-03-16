@@ -6,7 +6,14 @@ import android.net.Uri
 import android.util.Log
 import at.techbee.babysafe.R
 
-
+/**
+ * This class holds the information about the BabyDangers
+ * @param [objectIds] are the IDs of the objects that can be detected from the model and that are relevant for the given danger
+ * @param [title] a short text for the given danger
+ * @param [description] of the given danger
+ * @param [image] an Int value for a reference to the resource drawables
+ * ... links
+ */
 enum class BabyDanger(
     val objectIds: List<Int>,
     val title: Int,
@@ -382,6 +389,12 @@ enum class BabyDanger(
     }
 
 
+    /**
+     * @return an Intent with the textual information about the given BabyDanger to share with another application (e.g. a messenger or mail app)
+     * @param [context]
+     * @param [babyName] to use in resolved strings (if applicable)
+     * @param [shoppingNetwork] for which the links should be determined
+     */
     fun getShareIntent(context: Context, babyName: String, shoppingNetwork: ShoppingNetwork) = Intent().apply {
         action = Intent.ACTION_SEND
         type = "text/plain"
@@ -397,6 +410,11 @@ enum class BabyDanger(
         putExtra(Intent.EXTRA_TEXT, shareText)
     }
 
+    /**
+     * @return The link of the current BabyDanger as Uri or null if there is no link assigned
+     * @param [context]
+     * @param [shoppingNetwork] for which the link should be returned
+     */
     fun getLink(context: Context, shoppingNetwork: ShoppingNetwork): Uri? {
 
         val localLink: Int? = when(shoppingNetwork) {

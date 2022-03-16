@@ -117,7 +117,12 @@ enum class SafetyTip(
         }
     }
 
-
+    /**
+     * @return and Intent to share the contents of the given SafetyTip
+     * @param [context]
+     * @param [babyName] to use it when resolving string resources that contain the babyName
+     * @param [shoppingNetwork] to determine which links should be used
+     */
     fun getShareIntent(context: Context, babyName: String, shoppingNetwork: ShoppingNetwork) = Intent().apply {
         action = Intent.ACTION_SEND
         type = "text/plain"
@@ -137,6 +142,12 @@ enum class SafetyTip(
         putExtra(Intent.EXTRA_TEXT, shareText)
     }
 
+    /**
+     * @return the Uri of the link at the given [pos] in the given [shoppingNetwork] for the current SafetyTip or null if there is no link
+     * @param [context]
+     * @param [shoppingNetwork] for which the link should be returned
+     * @param [pos] the position of the link in the list of links
+     */
     fun getLink(context: Context, shoppingNetwork: ShoppingNetwork, pos: Int): Uri? {
 
         val localLink: Int = when(shoppingNetwork) {
@@ -153,6 +164,11 @@ enum class SafetyTip(
         }
     }
 
+    /**
+     * @return a list of uris of the given SafetyTip in the passed shoppingNetwork
+     * @param [context]
+     * @param [shoppingNetwork] for which the Uris should be returned
+     */
     fun getLinks(context: Context, shoppingNetwork: ShoppingNetwork): List<Uri> {
         val localLinks = when(shoppingNetwork) {
             ShoppingNetwork.AMAZON_DE -> linkAmazonDE

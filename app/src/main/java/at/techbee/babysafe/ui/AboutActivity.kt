@@ -42,6 +42,7 @@ class AboutActivity : AppCompatActivity() {
         binding = ActivityAboutBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // START Set up ViewPager
         binding.aboutPager.adapter = object : FragmentStateAdapter(this) {
             override fun getItemCount(): Int = 4
 
@@ -79,6 +80,8 @@ class AboutActivity : AppCompatActivity() {
                 }
             }
         }.attach()
+        // END Set up ViewPager
+
 
         binding.aboutBottomBar.setOnMenuItemClickListener { menuItem ->
             when(menuItem.itemId) {

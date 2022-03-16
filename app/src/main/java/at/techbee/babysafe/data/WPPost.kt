@@ -9,6 +9,10 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
+/**
+ * This data class defines the structure of a wordpress post and provides
+ * methods to load instances from a JSONResponse
+ */
 data class WPPost(
     val id: Int,
     val title: String?,

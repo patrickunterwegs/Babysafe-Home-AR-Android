@@ -84,7 +84,7 @@ class ARActivity :
 
         binding = ActivityArBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
+        BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN    // initially the bottom sheet is hidden
 
         model = ViewModelProvider(this)[BabysafeModel::class.java]
 
@@ -299,6 +299,11 @@ class ARActivity :
 
     }
 
+    /**
+     * Shows a dialog with some information why the camera permission is required.
+     * If the user declines, he is returned to the main activity.
+     * If he clicks the positive button, he is forwarded to the permission screen for this app in the android settings.
+     */
     private fun showCameraPermissionDeniedDialog() {
         if(cameraPermissionDeniedDialog == null)
             cameraPermissionDeniedDialog = MaterialAlertDialogBuilder(this)
@@ -318,6 +323,9 @@ class ARActivity :
             cameraPermissionDeniedDialog?.show()
     }
 
+    /**
+     * Shows a dialog with some info how to use the camera and AR functionality
+     */
     private fun showFirstTimeDialog() {
         MaterialAlertDialogBuilder(this)
                 .setView(R.layout.dialog_ar_first_time)
