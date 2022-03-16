@@ -1,67 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".ui.IntroFragment">
+    android:layout_height="match_parent">
 
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginBottom="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.IntroFragment">
 
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/about_app_icon"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="32dp"
+            android:scaleType="fitXY"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@mipmap/ic_launcher_round" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/about_app_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/app_name"
+            android:textAlignment="center"
+            android:textSize="24sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/about_app_icon" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/about_app_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textAlignment="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/about_app_name"
+            tools:text="Version 1.0 (1)" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/about_app_codename"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"
+            android:textAlignment="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/about_app_version"
+            tools:text="Codename: Babysafe rulz" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/about_app_codename">
+
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/about_app_icon"
-                    android:layout_width="100dp"
-                    android:layout_height="100dp"
-                    android:layout_marginTop="32dp"
-                    android:layout_marginBottom="16dp"
-                    android:scaleType="fitXY"
-                    app:srcCompat="@mipmap/ic_launcher_round" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/about_app_name"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/app_name"
-                    android:textAlignment="center"
-                    android:textSize="24sp" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/about_app_version"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textAlignment="center"
-                    tools:text="Version 1.0 (1)" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/about_app_codename"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="8dp"
-                    android:textAlignment="center"
-                    tools:text="Codename: Babysafe rulz" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/about_app_terms_text"
@@ -109,19 +122,19 @@
                     android:layout_height="100dp"
                     android:layout_margin="8dp"
                     android:contentDescription="@string/link_techbee"
+                    android:importantForAccessibility="no"
                     android:textAlignment="center"
-                    app:srcCompat="@drawable/logo_techbee"
-                    android:importantForAccessibility="no" />
+                    app:srcCompat="@drawable/logo_techbee" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/about_link_techbee"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/link_techbee"
                     android:autoLink="web"
-                    android:minHeight="48dp"
                     android:gravity="center"
-                    android:textAlignment="center"/>
+                    android:minHeight="48dp"
+                    android:text="@string/link_techbee"
+                    android:textAlignment="center" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/about_in_collab_with"
@@ -136,21 +149,21 @@
                     android:layout_width="150dp"
                     android:layout_height="100dp"
                     android:layout_margin="8dp"
+                    android:importantForAccessibility="no"
                     android:textAlignment="center"
-                    app:srcCompat="@drawable/ic_congeso"
-                    android:importantForAccessibility="no"/>
+                    app:srcCompat="@drawable/ic_congeso" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/about_link_congeso"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/link_congeso"
                     android:autoLink="web"
-                    android:minHeight="48dp"
                     android:gravity="center"
+                    android:minHeight="48dp"
+                    android:text="@string/link_congeso"
                     android:textAlignment="center" />
             </LinearLayout>
 
-        </androidx.core.widget.NestedScrollView>
-    </com.google.android.material.card.MaterialCardView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
