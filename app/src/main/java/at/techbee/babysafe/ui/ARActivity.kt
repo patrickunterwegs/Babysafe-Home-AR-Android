@@ -187,22 +187,16 @@ class ARActivity :
                         binding.arDragDownText.visibility = View.VISIBLE
                     }
                     BottomSheetBehavior.STATE_COLLAPSED -> {
+                        binding.arDragUp.visibility = View.VISIBLE
+                        binding.arDragUpText.visibility = View.VISIBLE
                         binding.arDragDown.visibility = View.GONE
                         binding.arDragDownText.visibility = View.GONE
-                        binding.arDragUp.visibility = View.VISIBLE
-                        binding.arDragUpText.visibility = View.VISIBLE
-                    }
-                    BottomSheetBehavior.STATE_HALF_EXPANDED -> {
-                        binding.arDragUp.visibility = View.VISIBLE
-                        binding.arDragUpText.visibility = View.VISIBLE
-                        binding.arDragUp.visibility = View.VISIBLE
-                        binding.arDragUpText.visibility = View.VISIBLE
                     }
                     else -> {
                         binding.arDragUp.visibility = View.VISIBLE
                         binding.arDragUpText.visibility = View.VISIBLE
-                        binding.arDragUp.visibility = View.VISIBLE
-                        binding.arDragUpText.visibility = View.VISIBLE
+                        binding.arDragDown.visibility = View.VISIBLE
+                        binding.arDragDownText.visibility = View.VISIBLE
                     }
                 }
             }
