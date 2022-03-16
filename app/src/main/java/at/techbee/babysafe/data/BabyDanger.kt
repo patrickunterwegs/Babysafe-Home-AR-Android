@@ -287,14 +287,6 @@ enum class BabyDanger(
         null,
         null,
     ),
-    WEAPONS(
-        listOf(85, 386, 394, 398, 435, 470, 487, 565),
-        R.string.danger_weapons_title,
-        R.string.danger_weapons_text,
-        R.drawable.ic_hurt,
-        R.string.danger_link_global,
-        R.string.danger_weapons_link,
-    ),
     BATTERY(
         listOf(70),
         R.string.danger_battery_title,
@@ -334,6 +326,14 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         R.string.danger_link_global,
         R.string.danger_fireplace_link,
+    ),
+    WEAPONS(
+        listOf(85, 386, 394, 398, 435, 470, 487, 565),
+        R.string.danger_weapons_title,
+        R.string.danger_weapons_text,
+        R.drawable.ic_hurt,
+        R.string.danger_link_global,
+        R.string.danger_weapons_link,
     );
 
     companion object {
