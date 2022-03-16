@@ -334,4 +334,19 @@
 
     </com.google.android.material.card.MaterialCardView>
 
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/score_rainbow"
+        android:layout_width="500dp"
+        android:layout_height="500dp"
+        app:lottie_autoPlay="false"
+        app:lottie_loop="false"
+        app:lottie_rawRes="@raw/rainbow"
+        android:layout_marginBottom="-250dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:ignore="ContentDescription"
+        android:importantForAccessibility="no"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
