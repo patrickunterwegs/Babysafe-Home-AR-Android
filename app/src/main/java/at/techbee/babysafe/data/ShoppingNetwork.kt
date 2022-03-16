@@ -16,16 +16,34 @@ import at.techbee.babysafe.ui.MainActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.*
 
-enum class ShoppingNetwork(val displayName: String) {
-    AMAZON_DE("Amazon.de"),
-    BABY_WALZ_AT("Baby-Walz.at"),
-    BABY_WALZ_DE("Baby-Walz.de"),
-    BABY_WALZ_CH("Baby-Walz.ch"),
-    ALIEXPRESS("AliExpress");
+/**
+ * This enum class defines all possible Shops with their respective [displayName]
+ * @param [displayName] of the given shop
+ */
+enum class ShoppingNetwork(val displayName: String, val countries: List<String>) {
+    AMAZON_DE(
+        "Amazon.de",
+        listOf("DE", "AT", "CH")
+    ),
+    BABY_WALZ_AT("Baby-Walz.at",
+        listOf("AT")
+    ),
+    BABY_WALZ_DE("Baby-Walz.de",
+        listOf("DE")
+    ),
+    BABY_WALZ_CH("Baby-Walz.ch",
+        listOf("CH")
+    ),
+    ALIEXPRESS("AliExpress",
+        listOf("DE", "AT", "CH", Locale.ROOT.country)
+    );
 
     companion object {
 
-
+        /**
+         * @param list of ShoppingNetworks for which their respective displayNames should be returned
+         * @return a list of strings with the names of the given ShoppingNetworks
+         */
         fun getDisplayNames(list: List<ShoppingNetwork>): List<String> {
             val displayNames = mutableListOf<String>()
             list.forEach {
@@ -34,7 +52,9 @@ enum class ShoppingNetwork(val displayName: String) {
             return displayNames
         }
 
-
+        /**
+         * @return a default shopping network for a specific country or a fallsback shopping network
+         */
         fun getDefaultShoppingNetwork(context: Context) = when(getDefaultShoppingCountry(context)) {
                 "AT" -> AMAZON_DE
                 "DE" -> AMAZON_DE
@@ -42,6 +62,12 @@ enum class ShoppingNetwork(val displayName: String) {
                 else -> ALIEXPRESS
         }
 
+        /**
+         * This function checks the telephony manager first and checks if the sim country can be determined.
+         * @return [String] the sim country or if not available the country of the default locale (esp. for tablets without sim slot).
+         * If the country is not a defined country for a shopping network, Locale.ROOT.country is returned, this should
+         * be interpreted as World.
+         */
         private fun getDefaultShoppingCountry(context: Context): String {
 
             val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
@@ -49,31 +75,48 @@ enum class ShoppingNetwork(val displayName: String) {
                 context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) -> telephonyManager.simCountryIso
                 else -> Locale.getDefault().country
             }
-            return if(listOf("AT", "DE", "CH").contains(country.uppercase()))
+            return if(getAvailableCountries().contains(Locale("", country)))       // the country should never contain Locale.ROOT
                 country
             else
                 Locale.ROOT.country
         }
 
+        /**
+         * This function holds the information which shoping networks are available for which country
+         * @param countryCode for which the ShoppingNetworks should be returned
+         * @return a list of ShoppingNetworks that are relevant for the given country
+         */
         fun getShoppingNetworksForCountry(countryCode: String): List<ShoppingNetwork> {
-            return when(countryCode.uppercase()) {
-                "AT" -> listOf(AMAZON_DE, BABY_WALZ_AT, ALIEXPRESS)
-                "DE" -> listOf(AMAZON_DE, BABY_WALZ_DE, ALIEXPRESS)
-                "CH" -> listOf(AMAZON_DE, BABY_WALZ_CH, ALIEXPRESS)
-                else -> listOf(ALIEXPRESS)
+            val shoppingNetworks = mutableListOf<ShoppingNetwork>()
+            values().forEach {
+                if(it.countries.contains(countryCode.uppercase()))
+                    shoppingNetworks.add(it)
             }
+            return shoppingNetworks
         }
 
+        /**
+         * @return a list of Locale with the countries that are defined in the [ShoppingNetwork] Enum value [ShoppingNetwork.countries]
+         */
         private fun getAvailableCountries(): List<Locale> {
-            return listOf(
-                Locale("", "AT"),
-                Locale("", "DE"),
-                Locale("", "CH"),
-                Locale.ROOT
-            )
+            val locales = mutableSetOf<Locale>()           // Set won't accept duplicates
+            values().forEach { shoppingNetwork ->
+                shoppingNetwork.countries.forEach { country ->
+                    locales.add(Locale("", country))
+                }
+            }
+            return locales.toList()
         }
 
 
+        /**
+         * This method opens a Dialog to choose a country and a shopping network. This method is called from the main menu, the SafetyTipItemAdapter and the ChecklistItemAdapter.
+         * In the first case (calling from main menu), setting the shop does not have an immediate effect.
+         * In the second case (SafetyTipItemAdapter) the user clicked on a link (out of possibly multiple within the safety tip). When the user updates the shop, the link must be fetched again
+         * according to the user's selection in order to open the right link immediately. That's why in this case the [safetyTip] and [safetyTipLinkPos] are needed.
+         * In the third case (ChecklistItemAdapter) the user clicked on a link (this time there's only one link possible). But it's the same situation as before, we need to re-fetch the link.
+         * This method is private as only the three possible public methods should be used that override the arguments and make sure that the right combination is passed on to this method.
+         */
         private fun openChangeShopDialog(context: Context, model: BabysafeModel, babyDanger: BabyDanger?, safetyTip: SafetyTip?, safetyTipLinkPos: Int?) {
 
             val dialogShopSelectBinding = DialogShopSelectBinding.inflate(LayoutInflater.from(context), null, false)
