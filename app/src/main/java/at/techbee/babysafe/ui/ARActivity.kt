@@ -73,7 +73,7 @@ class ARActivity :
 
         // apply theme
         when (settings?.getInt(MainActivity.SETTING_THEME, 0) ?: 0) {
-            MainActivity.THEME_DEFAULT -> DynamicColors.applyToActivitiesIfAvailable(this.application)
+            MainActivity.THEME_DEFAULT -> setTheme(R.style.Theme_Babysafe_Yellow)
             MainActivity.THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
             MainActivity.THEME_PINK -> setTheme(R.style.Theme_Babysafe)
             MainActivity.THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
