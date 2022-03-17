@@ -1,10 +1,13 @@
 package at.techbee.babysafe.data
 
-import junit.framework.TestCase
+import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertTrue
+import org.junit.Test
 import java.util.*
 
-class ShoppingNetworkTest : TestCase() {
+class ShoppingNetworkTest {
 
+    @Test
     fun testGetDisplayNames() {
         val names = ShoppingNetwork.getDisplayNames(listOf(ShoppingNetwork.AMAZON_DE, ShoppingNetwork.AMAZON_DE, ShoppingNetwork.BABY_WALZ_AT))
         assertEquals(2, names.size)
@@ -12,6 +15,7 @@ class ShoppingNetworkTest : TestCase() {
         assertTrue(names.contains(ShoppingNetwork.BABY_WALZ_AT.displayName))
     }
 
+    @Test
     fun testGetShoppingNetworksForCountry_AT() {
         val sn = ShoppingNetwork.getShoppingNetworksForCountry("at")
         assertTrue(sn.contains(ShoppingNetwork.AMAZON_DE))
@@ -19,11 +23,9 @@ class ShoppingNetworkTest : TestCase() {
         assertTrue(sn.contains(ShoppingNetwork.ALIEXPRESS))
     }
 
+    @Test
     fun testGetShoppingNetworksForCountry_any() {
         val sn = ShoppingNetwork.getShoppingNetworksForCountry(Locale.ROOT.country)
         assertTrue(sn.contains(ShoppingNetwork.ALIEXPRESS))
     }
-
-
-    fun testGetCountries() {}
 }
