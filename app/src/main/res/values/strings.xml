@@ -96,7 +96,7 @@ By the way, some dangers can be banned with specific tools! Some of the dangers 
     <string name="menu_main_bottombar_settings">"Settings"</string>
     <string name="menu_main_bottombar_support">"Support"</string>
     <string name="menu_main_bottombar_disclaimer">"Disclaimer"</string>
-    <string name="menu_main_bottombar_recommend">"Recommend"</string>
+    <string name="menu_main_bottombar_recommend">"Tell-a-friend"</string>
     <string name="menu_main_bottombar_shops">"Change shop"</string>
     <string name="menu_about_bottombar_back">"Go back"</string>
     <string name="articles_notification_channel_name">"Tips Notification Channel"</string>
