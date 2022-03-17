@@ -70,12 +70,7 @@ class MainActivity : AppCompatActivity() {
         createNotificationChannel()
         loadRatingManager()
 
-        //setSupportActionBar(binding.mainToolbar)
 
-        //val navController = findNavController(R.id.nav_host_fragment_content_main)
-        //appBarConfiguration = AppBarConfiguration(navController.graph)
-        //setupActionBarWithNavController(navController, appBarConfiguration)
-        
         binding.mainPager.adapter = object : FragmentStateAdapter(this) {
             override fun getItemCount(): Int = if(BuildConfig.DEBUG) 5 else 4                   // ATTENTION: NewsFragment is only shown in DEBUG Build!
 
