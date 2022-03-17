@@ -40,9 +40,6 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.Babysafe.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-    <style name="Theme.Babysafe.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
-
 
     <!-- rounded edges for the bottom sheet -->
     <style name="ARBottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">

@@ -4,10 +4,7 @@
     ]>
 
 <resources>
-    <string name="action_settings">"Einstellungen"</string>
-
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">"First Fragment"</string>
     <string name="close">"Schließen"</string>
     <string name="save">"Speichern"</string>
     <string name="cancel">"Schließen"</string>
@@ -90,7 +87,6 @@ https://babysafe.techbee.at"</string>
     <string name="dialog_shop_select_shop">"Shop:"</string>
     <string name="dialog_shop_country_world">"Welt"</string>
     <string name="menu_main_bottombar_about">"Über"</string>
-    <string name="menu_main_bottombar_settings">"Einstellungen"</string>
     <string name="menu_main_bottombar_support">"Hilfe/Support"</string>
     <string name="menu_main_bottombar_disclaimer">"Haftungsausschluss"</string>
     <string name="menu_main_bottombar_recommend">"Weitersagen"</string>
