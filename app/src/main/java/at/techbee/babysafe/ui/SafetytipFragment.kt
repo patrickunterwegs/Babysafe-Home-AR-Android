@@ -97,7 +97,7 @@ class SafetytipFragment : Fragment() {
 
             // this is the notification itself that will be put as an Extra into the notificationIntent
             val notification = NotificationCompat.Builder(requireContext(), MainActivity.ARTICLES_NOTIFICATION_CHANNEL_ID).apply {
-                setSmallIcon(R.drawable.ic_baby_heart)
+                setSmallIcon(R.drawable.ic_babyfootsteps)
                 setContentTitle(getText(R.string.articles_notification_title))
                 setContentText(context?.getString(unlockedSafetyTip.title))
                 setContentIntent(contentIntent)
@@ -124,7 +124,7 @@ class SafetytipFragment : Fragment() {
             // HANDLE FIRST REMINDER
             // this is the notification itself that will be put as an Extra into the notificationIntent
             val notificationFirstReminder = NotificationCompat.Builder(requireContext(), MainActivity.ARTICLES_NOTIFICATION_CHANNEL_ID).apply {
-                setSmallIcon(R.drawable.ic_baby_heart)
+                setSmallIcon(R.drawable.ic_babyfootsteps)
                 setContentTitle(getText(R.string.articles_notification_firstreminder_title))
                 setContentText(context?.getString(unlockedSafetyTip.title))
                 setContentIntent(contentIntent)
@@ -148,7 +148,7 @@ class SafetytipFragment : Fragment() {
             // HANDLE SECOND REMINDER
             // this is the notification itself that will be put as an Extra into the notificationIntent
             val notificationSecondReminder = NotificationCompat.Builder(requireContext(), MainActivity.ARTICLES_NOTIFICATION_CHANNEL_ID).apply {
-                setSmallIcon(R.drawable.ic_baby_heart)
+                setSmallIcon(R.drawable.ic_babyfootsteps)
                 setContentTitle(getText(R.string.articles_notification_secondreminder_title))
                 setContentText(context?.getString(unlockedSafetyTip.title))
                 setContentIntent(contentIntent)
