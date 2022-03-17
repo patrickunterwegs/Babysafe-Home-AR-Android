@@ -78,7 +78,7 @@
                         android:layout_height="wrap_content"
                         android:layout_margin="8dp"
                         android:autoLink="web"
-                        android:text="@string/attributions_lottie_animations_sparkleanimation" />
+                        android:text="@string/attributions_lottie_animations_rainbow" />
 
                     <TextView
                         android:layout_width="wrap_content"
