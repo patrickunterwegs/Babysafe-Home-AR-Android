@@ -45,11 +45,11 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
          * @return a list of strings with the names of the given ShoppingNetworks
          */
         fun getDisplayNames(list: List<ShoppingNetwork>): List<String> {
-            val displayNames = mutableListOf<String>()
+            val displayNames = mutableSetOf<String>()
             list.forEach {
                 displayNames.add(it.displayName)
             }
-            return displayNames
+            return displayNames.toList()
         }
 
         /**
@@ -107,7 +107,6 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
             }
             return locales.toList()
         }
-
 
         /**
          * This method opens a Dialog to choose a country and a shopping network. This method is called from the main menu, the SafetyTipItemAdapter and the ChecklistItemAdapter.

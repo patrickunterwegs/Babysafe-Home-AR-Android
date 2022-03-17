@@ -1,6 +1,5 @@
-package at.techbee.babysafe
+package at.techbee.babysafe.data
 
-import at.techbee.babysafe.data.BabyDanger
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
 import org.junit.Test
