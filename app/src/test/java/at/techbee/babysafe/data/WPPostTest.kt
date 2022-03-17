@@ -1,6 +1,5 @@
-package at.techbee.babysafe.wordpress
+package at.techbee.babysafe.data
 
-import at.techbee.babysafe.data.WPPost
 import junit.framework.TestCase.*
 import org.json.JSONArray
 import org.junit.Test
