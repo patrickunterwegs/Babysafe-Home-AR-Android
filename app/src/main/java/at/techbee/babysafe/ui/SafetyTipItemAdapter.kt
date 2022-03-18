@@ -1,6 +1,5 @@
 package at.techbee.babysafe.ui
 
-import android.animation.ObjectAnimator
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -8,6 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityOptionsCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -71,17 +72,12 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             context.startActivity(curTip.getShareIntent(context, model.babyName, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
         }
 
-
-        val animationExpand = ObjectAnimator.ofInt(holder.content,"maxLines",1000)
-        animationExpand.duration = 500
-        val animationCollapse = ObjectAnimator.ofInt(holder.content,"maxLines",3)
-        animationCollapse.duration = 500
-
         holder.card.setOnClickListener {
-            if(holder.content.maxLines == 3)
-                animationExpand.start()
-            else
-                animationCollapse.start()
+            val intent = Intent(context, SafetyTipDetailActivity::class.java)
+            intent.putExtra("curTip", curTip.name)
+            val options: ActivityOptionsCompat = ActivityOptionsCompat.makeSceneTransitionAnimation(
+                context as AppCompatActivity, holder.card, context.getString(R.string.transition_safety_tip))
+            context.startActivity(intent, options.toBundle())
         }
 
         //scrolling is much smoother when isRecyclable is set to false

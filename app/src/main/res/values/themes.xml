@@ -28,6 +28,7 @@
         <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface</item>
         <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse</item>
 
+        <item name="android:windowContentTransitions">true</item>
         <item name="materialCardViewStyle">@style/Widget.Material3.CardView.Filled</item>
         <item name="fontFamily">@font/handlee</item>
         <item name="android:textSize">16sp</item>

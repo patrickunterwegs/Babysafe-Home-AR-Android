@@ -6,6 +6,7 @@
 <resources>
     <string name="app_name" translatable="false">&appname;</string>
     <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
+    <string name="transition_safety_tip" translatable="false">transition_safety_tip</string>
 
     <!-- Strings used for fragments for navigation -->
     <string name="close">"Close"</string>
