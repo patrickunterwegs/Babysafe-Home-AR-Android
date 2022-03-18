@@ -1,13 +1,11 @@
 package at.techbee.babysafe.ui
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
-import androidx.preference.PreferenceManager
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.data.ShoppingNetwork
@@ -21,19 +19,9 @@ class SafetyTipDetailActivity : AppCompatActivity() {
 
     private lateinit var model: BabysafeModel
     private lateinit var binding: ActivitySafetytipDetailBinding
-    private var settings: SharedPreferences? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        settings = PreferenceManager.getDefaultSharedPreferences(this)
-        // apply theme
-        when (settings?.getInt(MainActivity.SETTING_THEME, 0) ?: 0) {
-            MainActivity.THEME_DEFAULT -> setTheme(R.style.Theme_Babysafe_Yellow)
-            MainActivity.THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
-            MainActivity.THEME_PINK -> setTheme(R.style.Theme_Babysafe)
-            MainActivity.THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
-            MainActivity.THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
-            MainActivity.THEME_CONTRAST -> setTheme(R.style.Theme_Babysafe_Contrast)
-        }
+        setTheme(MainActivity.getUserTheme(this))
         super.onCreate(savedInstanceState)
 
         binding = ActivitySafetytipDetailBinding.inflate(layoutInflater)

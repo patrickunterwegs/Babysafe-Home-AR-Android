@@ -19,7 +19,6 @@ import at.techbee.babysafe.R
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.ActivityMainBinding
 import at.techbee.babysafe.model.BabysafeModel
-import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
 import com.google.android.play.core.review.ReviewManagerFactory
@@ -51,18 +50,22 @@ class MainActivity : AppCompatActivity() {
         const val THEME_GREEN = 3
         const val THEME_PINK = 4
         const val THEME_CONTRAST = 5
+
+        fun getUserTheme(context: Context) =
+            when (PreferenceManager.getDefaultSharedPreferences(context)?.getInt(SETTING_THEME, 0) ?: 0) {
+                THEME_DEFAULT -> R.style.Theme_Babysafe_Yellow
+                THEME_YELLOW -> R.style.Theme_Babysafe_Yellow
+                THEME_PINK -> R.style.Theme_Babysafe
+                THEME_BLUE -> R.style.Theme_Babysafe_Blue
+                THEME_GREEN -> R.style.Theme_Babysafe_Green
+                THEME_CONTRAST -> R.style.Theme_Babysafe_Contrast
+                else -> R.style.Theme_Babysafe_Yellow
+            }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         settings = PreferenceManager.getDefaultSharedPreferences(this)
-        when (settings?.getInt(SETTING_THEME, 0) ?: 0) {
-            THEME_DEFAULT -> setTheme(R.style.Theme_Babysafe_Yellow)
-            THEME_YELLOW -> setTheme(R.style.Theme_Babysafe_Yellow)
-            THEME_PINK -> setTheme(R.style.Theme_Babysafe)
-            THEME_BLUE -> setTheme(R.style.Theme_Babysafe_Blue)
-            THEME_GREEN -> setTheme(R.style.Theme_Babysafe_Green)
-            THEME_CONTRAST -> setTheme(R.style.Theme_Babysafe_Contrast)
-        }
+        setTheme(getUserTheme(this))
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
