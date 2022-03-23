@@ -44,6 +44,10 @@ android {
     }
     buildFeatures {
         viewBinding true
+        compose true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.1.1'
     }
 
     testOptions {
@@ -88,6 +92,23 @@ dependencies {
     // about libraries
     implementation 'com.mikepenz:aboutlibraries-core:10.0.0-rc02'
     implementation 'com.mikepenz:aboutlibraries:10.0.0-rc02'
+
+    //JETPACK COMPOSE
+    // Integration with activities
+    implementation 'androidx.activity:activity-compose:1.4.0'
+    // Compose Material Design
+    implementation 'androidx.compose.material:material:1.1.1'
+    // Animations
+    implementation 'androidx.compose.animation:animation:1.1.1'
+    // Tooling support (Previews, etc.)
+    implementation 'androidx.compose.ui:ui-tooling:1.1.1'
+    // Integration with ViewModels
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.4.1'
+    // UI Tests
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.1.1'
+    // Theme compatibility with XML
+    implementation "com.google.android.material:compose-theme-adapter:1.1.5"
+
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20180813'
