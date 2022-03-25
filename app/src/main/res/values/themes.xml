@@ -36,10 +36,12 @@
 
     </style>
 
+    <!--
     <style name="Theme.Babysafe.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
+-->
 
 
     <!-- rounded edges for the bottom sheet -->

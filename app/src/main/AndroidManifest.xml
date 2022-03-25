@@ -13,27 +13,26 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Babysafe">
 
-        <receiver android:name="at.techbee.babysafe.NotificationPublisher" />
+        <receiver android:name=".NotificationPublisher" />
 
         <activity
             android:name=".ui.MainActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Babysafe.NoActionBar">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
-            android:name="at.techbee.babysafe.ui.ARActivity"
-            android:exported="false"/>
+            android:name=".ui.ARActivity"
+            android:exported="false" />
         <activity
-            android:name="at.techbee.babysafe.ui.AboutActivity"
-            android:exported="false"/>
+            android:name=".ui.AboutActivity"
+            android:exported="false" />
         <activity
-            android:name="at.techbee.babysafe.ui.SafetyTipDetailActivity"
-            android:exported="false"/>
+            android:name=".ui.SafetyTipDetailActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="preloaded_fonts"
