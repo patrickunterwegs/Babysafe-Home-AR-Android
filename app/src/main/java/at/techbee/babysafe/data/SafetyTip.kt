@@ -3,7 +3,6 @@ package at.techbee.babysafe.data
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import at.techbee.babysafe.R
 
 
@@ -11,16 +10,21 @@ enum class SafetyTip(
     val title: Int,
     val description: Int,
     val image: String?,
-    private val linkGlobal: List<Int>,
-    private val linkAmazonDE: List<Int>,
+    private val linkGlobal: List<ShoppingUri>,
+    private val linkAmazonDE: List<ShoppingUri>,
 ) {
     ELECTRICITY(
         R.string.tip_electricity_title,
         R.string.tip_electricity_text,
         "https://babysafe.techbee.at/wp-content/uploads/2022/03/phone_mockup_babysafe3.png",
-        listOf(R.string.tip_electricit_link1, R.string.tip_electricit_link2),
-        listOf(R.string.tip_electricit_link1, R.string.tip_electricit_link2)
-    ),
+        listOf(
+            ShoppingUri(R.string.tip_electricity_stecken, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_electricity_schrauben, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+        ),
+        listOf(
+            ShoppingUri(R.string.tip_electricity_stecken, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_electricity_schrauben, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+        )),
     WHATEVER2(
         R.string.danger_power_title,
         R.string.danger_power_text,
@@ -133,8 +137,8 @@ enum class SafetyTip(
         var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
         shareText += context.getString(description, babyName) + System.lineSeparator()
 
-        getLinks(context, shoppingNetwork).forEach {
-            shareText += it.toString() + System.lineSeparator()
+        getLinks(shoppingNetwork).forEach {
+            shareText += context.getString(it.buttonTextResId) + ": " + it.uri.toString() + System.lineSeparator()
         }
 
         shareText += System.lineSeparator()
@@ -143,44 +147,39 @@ enum class SafetyTip(
     }
 
     /**
-     * @return the Uri of the link at the given [pos] in the given [shoppingNetwork] for the current SafetyTip or null if there is no link
-     * @param [context]
+     * @return the [ShoppingUri] at the given [pos] in the given [shoppingNetwork] for the current SafetyTip or null if there is no link
      * @param [shoppingNetwork] for which the link should be returned
      * @param [pos] the position of the link in the list of links
      */
-    fun getLink(context: Context, shoppingNetwork: ShoppingNetwork, pos: Int): Uri? {
+    fun getShoppingUri(shoppingNetwork: ShoppingNetwork, pos: Int): ShoppingUri {
 
-        val localLink: Int = when(shoppingNetwork) {
+        return when(shoppingNetwork) {
             ShoppingNetwork.AMAZON_DE -> linkAmazonDE[pos]
             ShoppingNetwork.ALIEXPRESS -> linkGlobal[pos]
             else -> linkGlobal[pos]
         }
-
-        return try {
-            Uri.parse(localLink.let { context.getString(it) })
-        } catch (e: NullPointerException) {
-            Log.w("shopLink", "Failed parsing uri for shopLink. \n$e")
-            null
-        }
     }
 
     /**
-     * @return a list of uris of the given SafetyTip in the passed shoppingNetwork
-     * @param [context]
+     * @return a list of [ShoppingUri] of the given SafetyTip in the passed shoppingNetwork
      * @param [shoppingNetwork] for which the Uris should be returned
      */
-    fun getLinks(context: Context, shoppingNetwork: ShoppingNetwork): List<Uri> {
+    fun getLinks(shoppingNetwork: ShoppingNetwork): List<ShoppingUri> {
         val localLinks = when(shoppingNetwork) {
             ShoppingNetwork.AMAZON_DE -> linkAmazonDE
             ShoppingNetwork.ALIEXPRESS -> linkGlobal
             else -> linkGlobal
         }
-        val uris = mutableListOf<Uri>()
+        val shoppingUris = mutableListOf<ShoppingUri>()
         for (i in localLinks.indices)  {
-            getLink(context, shoppingNetwork, i)?.let {
-                uris.add(it)
-            }
+            shoppingUris.add(getShoppingUri(shoppingNetwork, i))
         }
-        return uris
+        return shoppingUris
     }
 }
+
+
+data class ShoppingUri(
+    val buttonTextResId: Int,
+    val uri: Uri
+)

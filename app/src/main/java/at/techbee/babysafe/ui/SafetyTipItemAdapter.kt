@@ -61,9 +61,10 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             holder.featureImage.visibility = View.VISIBLE
         }
 
-        val links = curTip.getLinks(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
+        val links = curTip.getLinks(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
         for (i in links.indices)  {
             val chip = LayoutInflater.from(context).inflate(R.layout.chip_shoplink, holder.chipgroup, false) as Chip
+            chip.setText(links[i].buttonTextResId)
             chip.setOnClickListener { openLinkOrChangeShopDialog(curTip, i) }
             holder.chipgroup.addView(chip, 0)
         }
@@ -105,7 +106,7 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
     private fun openLinkOrChangeShopDialog(safetyTip: SafetyTip, pos: Int) {
 
         model.shoppingNetwork?.let { shoppingNetwork ->
-            context.startActivity(Intent(Intent.ACTION_VIEW, safetyTip.getLink(context, shoppingNetwork, pos)))
+            context.startActivity(Intent(Intent.ACTION_VIEW, safetyTip.getShoppingUri(shoppingNetwork, pos).uri))
         } ?: ShoppingNetwork.openChangeShopDialog(context, model, safetyTip, pos)
     }
 }

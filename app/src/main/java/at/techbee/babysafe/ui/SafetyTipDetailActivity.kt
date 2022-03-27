@@ -44,9 +44,10 @@ class SafetyTipDetailActivity : AppCompatActivity() {
                 binding.safetytipDetailFeatureImage.visibility = View.VISIBLE
             }
 
-            val links = curTip.getLinks(this, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(this))
+            val links = curTip.getLinks(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(this))
             for (i in links.indices) {
                 val chip = LayoutInflater.from(this).inflate(R.layout.chip_shoplink, binding.safetytipDetailChipgroup, false) as Chip
+                chip.setText(links[i].buttonTextResId)
                 chip.setOnClickListener { openLinkOrChangeShopDialog(curTip, i) }
                 binding.safetytipDetailChipgroup.addView(chip, 0)
             }
@@ -70,7 +71,7 @@ class SafetyTipDetailActivity : AppCompatActivity() {
     private fun openLinkOrChangeShopDialog(safetyTip: SafetyTip, pos: Int) {
 
         model.shoppingNetwork?.let { shoppingNetwork ->
-            this.startActivity(Intent(Intent.ACTION_VIEW, safetyTip.getLink(this, shoppingNetwork, pos)))
+            this.startActivity(Intent(Intent.ACTION_VIEW, safetyTip.getShoppingUri(shoppingNetwork, pos).uri))
         } ?: ShoppingNetwork.openChangeShopDialog(this, model, safetyTip, pos)
     }
 }

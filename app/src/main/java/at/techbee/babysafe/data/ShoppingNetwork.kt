@@ -171,8 +171,8 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                         context.startActivity(Intent(Intent.ACTION_VIEW, it))
                     }
                     // coming from SafetyTipitemAdapter needs to open the link after selecting the shop
-                    safetyTip?.getLink(context, model.shoppingNetwork!!, safetyTipLinkPos!!)?.let {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, it))
+                    safetyTip?.getShoppingUri(model.shoppingNetwork!!, safetyTipLinkPos!!)?.let {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, it.uri))
                     }
                 }
                 .setNegativeButton(R.string.cancel, null)
