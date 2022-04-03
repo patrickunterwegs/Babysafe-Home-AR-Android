@@ -10,9 +10,9 @@ android {
     defaultConfig {
         applicationId "at.techbee.babysafe"
         minSdk 21
-        targetSdk 31
-        versionCode 60
-        versionName "0.1-alpha60"
+        targetSdk 32
+        versionCode 61
+        versionName "0.1-alpha61"
         buildConfigField "String", "versionCodename", "\"SK ist startklar für die Messe!\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
