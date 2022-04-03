@@ -68,6 +68,20 @@
                     tools:ignore="ContentDescription"
                     android:importantForAccessibility="no"/>
 
+                <TextView
+                    android:id="@+id/score_badge_unlocked_percent"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:alpha="0.5"
+                    android:gravity="center"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/score_badge_unlocked_shadow"
+                    app:layout_constraintEnd_toEndOf="@id/score_badge_unlocked_shadow"
+                    app:layout_constraintStart_toStartOf="@id/score_badge_unlocked_shadow"
+                    app:layout_constraintTop_toTopOf="@id/score_badge_unlocked_shadow"
+                    tools:text="23 %" />
+
 
                 <TextView
                     android:id="@+id/score_unlocked_text"
@@ -124,6 +138,19 @@
                     android:importantForAccessibility="no"/>
 
 
+                <TextView
+                    android:id="@+id/score_badge_banned_percent"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:alpha="0.5"
+                    android:gravity="center"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/score_badge_banned_shadow"
+                    app:layout_constraintEnd_toEndOf="@id/score_badge_banned_shadow"
+                    app:layout_constraintStart_toStartOf="@id/score_badge_banned_shadow"
+                    app:layout_constraintTop_toTopOf="@id/score_badge_banned_shadow"
+                    tools:text="23 %" />
 
                 <TextView
                     android:id="@+id/score_banned_text"
@@ -179,6 +206,20 @@
                     app:layout_constraintBottom_toBottomOf="@id/score_badge_articles_shadow"
                     tools:ignore="ContentDescription"
                     android:importantForAccessibility="no"/>
+
+                <TextView
+                    android:id="@+id/score_badge_articles_percent"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:alpha="0.5"
+                    android:gravity="center"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/score_badge_articles_shadow"
+                    app:layout_constraintEnd_toEndOf="@id/score_badge_articles_shadow"
+                    app:layout_constraintStart_toStartOf="@id/score_badge_articles_shadow"
+                    app:layout_constraintTop_toTopOf="@id/score_badge_articles_shadow"
+                    tools:text="23 %" />
 
                 <TextView
                     android:id="@+id/score_badge_articles_text"

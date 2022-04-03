@@ -1,17 +1,15 @@
 package at.techbee.babysafe.ui
 
-import android.graphics.drawable.ClipDrawable
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.R
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.databinding.FragmentScoreBinding
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -75,6 +73,7 @@ class ScoreFragment : Fragment() {
             binding?.scoreFireworks?.playAnimation()
         }
 
+        /*
         ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
             level = (model.getUnlockedProgress() * 10000).toInt()
             binding?.scoreBadgeUnlocked?.setImageDrawable(this)
@@ -90,6 +89,7 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeArticles?.setImageDrawable(this)
             binding?.scoreBadgeArticles?.visibility = View.VISIBLE
         }
+         */
 
         // add some randomness to not sparkle synchronously
         binding?.scoreBadgeUnlockedSparkle?.speed = 0.95F
@@ -101,18 +101,42 @@ class ScoreFragment : Fragment() {
         binding?.scoreBadgeArticlesSparkle?.progress = 0F
         binding?.scoreStarblast?.progress = 0F
 
-        if(model.babyDangersUnlocked.size == BabyDanger.values().size)
+        if(model.babyDangersUnlocked.size == BabyDanger.values().size) {
+            binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
+            binding?.scoreBadgeUnlockedPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
-        else
+        }
+        else {
             binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
-        if(model.babyDangersBanned.size == BabyDanger.values().size)
+            binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
+            binding?.scoreBadgeUnlockedPercent?.visibility = View.VISIBLE
+            binding?.scoreBadgeUnlockedPercent?.text = String.format("%.0f%%", model.getUnlockedProgress()*100)
+        }
+
+        if(model.babyDangersBanned.size == BabyDanger.values().size) {
+            binding?.scoreBadgeBanned?.visibility = View.VISIBLE
+            binding?.scoreBadgeBannedPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeBannedSparkle?.playAnimation()
-        else
+        }
+        else {
             binding?.scoreBadgeBannedSparkle?.cancelAnimation()
-        if(model.safetyTipsUnlocked.size >= 10)
+            binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
+            binding?.scoreBadgeBannedPercent?.visibility = View.VISIBLE
+            binding?.scoreBadgeBannedPercent?.text = String.format("%.0f%%", model.getBannedProgress()*100)
+        }
+
+        if(model.safetyTipsUnlocked.size >= 10) {
+            binding?.scoreBadgeArticles?.visibility = View.VISIBLE
+            binding?.scoreBadgeArticlesPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
-        else
+        }
+        else {
             binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
+            binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
+            binding?.scoreBadgeArticlesPercent?.visibility = View.VISIBLE
+            binding?.scoreBadgeArticlesPercent?.text = String.format("%.0f%%", model.getSafetyTipsProgress()*100)
+        }
+
         if(model.getProgress() == BabysafeModel.MAX_SCORE)
             binding?.scoreStarblast?.playAnimation()
         else
