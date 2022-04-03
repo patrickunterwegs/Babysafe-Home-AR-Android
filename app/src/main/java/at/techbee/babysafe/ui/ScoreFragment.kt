@@ -1,7 +1,9 @@
 package at.techbee.babysafe.ui
 
+import android.graphics.drawable.ClipDrawable
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -73,23 +75,6 @@ class ScoreFragment : Fragment() {
             binding?.scoreFireworks?.playAnimation()
         }
 
-        /*
-        ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
-            level = (model.getUnlockedProgress() * 10000).toInt()
-            binding?.scoreBadgeUnlocked?.setImageDrawable(this)
-            binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
-        }
-        ClipDrawable(binding?.scoreBadgeBanned?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
-            level = (model.getBannedProgress() * 10000).toInt()
-            binding?.scoreBadgeBanned?.setImageDrawable(this)
-            binding?.scoreBadgeBanned?.visibility = View.VISIBLE
-        }
-        ClipDrawable(binding?.scoreBadgeArticles?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
-            level = (model.getSafetyTipsProgress() * 10000).toInt()
-            binding?.scoreBadgeArticles?.setImageDrawable(this)
-            binding?.scoreBadgeArticles?.visibility = View.VISIBLE
-        }
-         */
 
         // add some randomness to not sparkle synchronously
         binding?.scoreBadgeUnlockedSparkle?.speed = 0.95F
@@ -101,40 +86,55 @@ class ScoreFragment : Fragment() {
         binding?.scoreBadgeArticlesSparkle?.progress = 0F
         binding?.scoreStarblast?.progress = 0F
 
+        /* REVEAL EFFECT */
+        ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getUnlockedProgress() * 10000).toInt()
+            binding?.scoreBadgeUnlocked?.setImageDrawable(this)
+        }
+        ClipDrawable(binding?.scoreBadgeBanned?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getBannedProgress() * 10000).toInt()
+            binding?.scoreBadgeBanned?.setImageDrawable(this)
+
+        }
+        ClipDrawable(binding?.scoreBadgeArticles?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getSafetyTipsProgress() * 10000).toInt()
+            binding?.scoreBadgeArticles?.setImageDrawable(this)
+        }
+
         if(model.babyDangersUnlocked.size == BabyDanger.values().size) {
-            binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
             binding?.scoreBadgeUnlockedPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
+            binding?.scoreBadgeUnlocked?.alpha = 1.0F
         }
         else {
             binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
-            binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
             binding?.scoreBadgeUnlockedPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeUnlockedPercent?.text = String.format("%.0f%%", model.getUnlockedProgress()*100)
+            binding?.scoreBadgeUnlocked?.alpha = 0.1F
         }
 
         if(model.babyDangersBanned.size == BabyDanger.values().size) {
-            binding?.scoreBadgeBanned?.visibility = View.VISIBLE
             binding?.scoreBadgeBannedPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeBannedSparkle?.playAnimation()
+            binding?.scoreBadgeBanned?.alpha = 1.0F
         }
         else {
             binding?.scoreBadgeBannedSparkle?.cancelAnimation()
-            binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
             binding?.scoreBadgeBannedPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeBannedPercent?.text = String.format("%.0f%%", model.getBannedProgress()*100)
+            binding?.scoreBadgeBanned?.alpha = 0.1F
         }
 
         if(model.safetyTipsUnlocked.size >= 10) {
-            binding?.scoreBadgeArticles?.visibility = View.VISIBLE
             binding?.scoreBadgeArticlesPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
+            binding?.scoreBadgeArticles?.alpha = 1.0F
         }
         else {
             binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
-            binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeArticlesPercent?.text = String.format("%.0f%%", model.getSafetyTipsProgress()*100)
+            binding?.scoreBadgeArticles?.alpha = 0.1F
         }
 
         if(model.getProgress() == BabysafeModel.MAX_SCORE)
