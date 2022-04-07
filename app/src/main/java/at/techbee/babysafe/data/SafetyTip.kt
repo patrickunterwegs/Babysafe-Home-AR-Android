@@ -18,72 +18,52 @@ enum class SafetyTip(
         R.string.tip_electricity_text,
         "https://babysafe.techbee.at/wp-content/uploads/2022/03/phone_mockup_babysafe3.png",
         listOf(
-            ShoppingUri(R.string.tip_electricity_stecken, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
-            ShoppingUri(R.string.tip_electricity_schrauben, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+            ShoppingUri(R.string.tip_electricity_link_plug_eu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
+            ShoppingUri(R.string.tip_electricity_link_plug_noneu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_electricity_link_screw_noneu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
         ),
         listOf(
-            ShoppingUri(R.string.tip_electricity_stecken, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
-            ShoppingUri(R.string.tip_electricity_schrauben, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+            ShoppingUri(R.string.tip_electricity_link_plug_eu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
+            ShoppingUri(R.string.tip_electricity_link_plug_noneu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_electricity_link_screw_noneu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
         )),
-    WHATEVER2(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
+    TILL_HERE(
+        R.string.tip_till_here_not_further_title,
+        R.string.tip_till_here_not_further_text,
         null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER3(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
+        listOf(
+            ShoppingUri(R.string.tip_till_here_not_further_link_door_grid, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_learning_tower, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+        ),
+        listOf(
+            ShoppingUri(R.string.tip_till_here_not_further_link_door_grid, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_learning_tower, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+        )),
+    BABY_PRISON(
+        R.string.tip_baby_prison_title,
+        R.string.tip_baby_prison_text,
         null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER4(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
-        null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER5(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
-        null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER6(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
-        null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER7(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
-        null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER8(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
-        null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER9(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
-        null,
-        emptyList(),
-        emptyList()
-    ),
-    WHATEVER10(
-        R.string.danger_power_title,
-        R.string.danger_power_text,
+        listOf(
+            ShoppingUri(R.string.tip_baby_prison_link_6angle_matress, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_baby_prison_link_6angle, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
+            ShoppingUri(R.string.tip_baby_prison_link_matress, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_baby_prison_link_small_variant, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+        ),
+        listOf(
+            ShoppingUri(R.string.tip_baby_prison_link_6angle_matress, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_baby_prison_link_6angle, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
+            ShoppingUri(R.string.tip_baby_prison_link_matress, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
+            ShoppingUri(R.string.tip_baby_prison_link_small_variant, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+        )),
+    BETA(
+        R.string.tip_beta_title,
+        R.string.tip_beta_text,
         null,
         emptyList(),
         emptyList()
