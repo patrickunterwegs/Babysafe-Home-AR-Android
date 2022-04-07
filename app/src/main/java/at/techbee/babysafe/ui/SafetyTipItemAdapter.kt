@@ -48,7 +48,7 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
         markwon?.setMarkdown(holder.content, markwonContent)
          */
 
-        holder.content.text = context.getString(curTip.description)
+        holder.content.text = context.getString(curTip.description, model.babyName)
 
         if(curTip.image == null)
             holder.featureImage.visibility = View.GONE
@@ -61,6 +61,7 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             holder.featureImage.visibility = View.VISIBLE
         }
 
+        /*
         val links = curTip.getLinks(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
         for (i in links.indices)  {
             val chip = LayoutInflater.from(context).inflate(R.layout.chip_shoplink, holder.chipgroup, false) as Chip
@@ -69,9 +70,13 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             holder.chipgroup.addView(chip, 0)
         }
 
+
+
         holder.share.setOnClickListener {
             context.startActivity(curTip.getShareIntent(context, model.babyName, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
         }
+
+         */
 
         holder.card.setOnClickListener {
             val intent = Intent(context, SafetyTipDetailActivity::class.java)
@@ -91,8 +96,8 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
         var featureImage: ImageView = itemView.findViewById(R.id.safetytip_item_feature_image)
         var title: TextView = itemView.findViewById(R.id.safetytip_item_title)
         var content: TextView = itemView.findViewById(R.id.safetytip_item_content)
-        var chipgroup: ChipGroup = itemView.findViewById(R.id.safetytip_chipgroup)
-        var share: Chip = itemView.findViewById(R.id.safetytip_item_share)
+        //var chipgroup: ChipGroup = itemView.findViewById(R.id.safetytip_chipgroup)
+        //var share: Chip = itemView.findViewById(R.id.safetytip_item_share)
 
         //var card: MaterialCardView = itemView.findViewById(R.id.news_item_card)
     }

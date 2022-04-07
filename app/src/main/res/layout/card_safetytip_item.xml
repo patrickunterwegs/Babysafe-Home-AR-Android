@@ -54,14 +54,17 @@
             app:layout_constraintTop_toBottomOf="@id/safetytip_item_title"
             tools:text="@string/tip_electricity_text" />
 
-
+<!--
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/safetytip_chipgroup"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_margin="8dp"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/safetytip_item_content">
 
             <com.google.android.material.chip.Chip
@@ -76,5 +79,6 @@
                 app:chipIcon="@drawable/ic_share" />
 
         </com.google.android.material.chip.ChipGroup>
+        -->
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

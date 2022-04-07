@@ -31,7 +31,7 @@ class SafetyTipDetailActivity : AppCompatActivity() {
             val curTip = SafetyTip.valueOf(intent.extras?.getString("curTip") ?: throw IllegalArgumentException())
 
             binding.safetytipDetailTitle.text = getString(curTip.title)
-            binding.safetytipDetailContent.text = getString(curTip.description)
+            binding.safetytipDetailContent.text = getString(curTip.description, model.babyName)
 
             if (curTip.image == null)
                 binding.safetytipDetailFeatureImage.visibility = View.GONE
@@ -52,7 +52,7 @@ class SafetyTipDetailActivity : AppCompatActivity() {
                 binding.safetytipDetailChipgroup.addView(chip, 0)
             }
 
-            binding.safetytipItemShare.setOnClickListener {
+            binding.safetytipDetailFeatureShare.setOnClickListener {
                 startActivity(curTip.getShareIntent(this, model.babyName, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(this)))
             }
 
