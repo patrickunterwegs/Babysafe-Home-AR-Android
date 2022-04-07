@@ -9,14 +9,14 @@ import at.techbee.babysafe.R
 enum class SafetyTip(
     val title: Int,
     val description: Int,
-    val image: String?,
+    val image: Int?,
     private val linkGlobal: List<ShoppingUri>,
     private val linkAmazonDE: List<ShoppingUri>,
 ) {
     ELECTRICITY(
         R.string.tip_electricity_title,
         R.string.tip_electricity_text,
-        "https://babysafe.techbee.at/wp-content/uploads/2022/03/phone_mockup_babysafe3.png",
+        R.drawable.img_powerplug,
         listOf(
             ShoppingUri(R.string.tip_electricity_link_plug_eu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
             ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
@@ -32,7 +32,7 @@ enum class SafetyTip(
     TILL_HERE(
         R.string.tip_till_here_not_further_title,
         R.string.tip_till_here_not_further_text,
-        null,
+        R.drawable.img_fence,
         listOf(
             ShoppingUri(R.string.tip_till_here_not_further_link_door_grid, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
             ShoppingUri(R.string.tip_till_here_not_further_link_learning_tower, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
@@ -48,7 +48,7 @@ enum class SafetyTip(
     BABY_PRISON(
         R.string.tip_baby_prison_title,
         R.string.tip_baby_prison_text,
-        null,
+        R.drawable.img_grid,
         listOf(
             ShoppingUri(R.string.tip_baby_prison_link_6angle_matress, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
             ShoppingUri(R.string.tip_baby_prison_link_6angle, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
