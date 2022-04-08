@@ -30,51 +30,46 @@
             app:layout_constraintRight_toRightOf="@id/ar_preview_view"
             app:layout_constraintTop_toTopOf="@id/ar_preview_view" />
 
-        <View
-            android:id="@+id/ar_top_bg"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:alpha="0.7"
-            android:background="?attr/colorPrimary"
-            android:minHeight="60dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageButton
-            android:id="@+id/ar_info"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/info"
-            android:src="@drawable/ic_information"
-            app:layout_constraintBottom_toBottomOf="@+id/ar_top_bg"
-            app:layout_constraintEnd_toStartOf="@+id/ar_close"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageButton
+        <com.google.android.material.chip.Chip
             android:id="@+id/ar_close"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="8dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/close"
-            android:src="@drawable/ic_close"
-            app:layout_constraintBottom_toBottomOf="@+id/ar_top_bg"
-            app:layout_constraintEnd_toEndOf="parent"
+            style="@style/Widget.Material3.Chip.Assist.Elevated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:alpha="0.5"
+            android:text="@string/back"
+            app:chipIcon="@drawable/ic_arrow_back"
+            app:chipSurfaceColor="?attr/colorPrimarySurface"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <com.google.android.material.switchmaterial.SwitchMaterial
-            android:id="@+id/ar_ignore_banned"
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/ar_settings"
+            style="@style/Widget.Material3.Chip.Assist.Elevated"
             android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            android:layout_marginStart="16dp"
-            android:maxWidth="200dp"
-            android:text="@string/ar_ignore_banned"
-            app:layout_constraintBottom_toBottomOf="@+id/ar_top_bg"
-            app:layout_constraintEnd_toStartOf="@+id/ar_info"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:alpha="0.5"
+            android:text="@string/settings"
+            app:chipIcon="@drawable/ic_settings"
+            app:chipSurfaceColor="?attr/colorPrimarySurface"
+            app:layout_constraintEnd_toStartOf="@id/ar_info"
+            app:layout_constraintStart_toEndOf="@+id/ar_close"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/ar_info"
+            style="@style/Widget.Material3.Chip.Assist.Elevated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:alpha="0.5"
+            android:text="@string/info"
+            app:chipIcon="@drawable/ic_information"
+            app:chipSurfaceColor="?attr/colorPrimarySurface"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -201,6 +196,26 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/ar_found_objects"
                     tools:listitem="@layout/card_checklist_item" />
+
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/ar_ignore_unlocked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:text="@string/ar_ignore_unlocked"
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ar_checklist_recycler"/>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/ar_ignore_banned"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:text="@string/ar_ignore_banned"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ar_ignore_unlocked" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>

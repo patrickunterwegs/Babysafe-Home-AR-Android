@@ -50,11 +50,10 @@ class ARActivity :
 
     private var settings: SharedPreferences? = null
     private var ignoreBanned = false
+    private var ignoreUnlocked = false
+
 
     private val localModel: LocalModel = LocalModel.Builder().setAssetFilePath("custom_models/object_labeler.tflite").build()
-    //LocalModel.Builder().setAssetFilePath("custom_models/efficientnet_lite4_fp32_2.tflite").build()
-    //LocalModel.Builder().setAssetFilePath("custom_models/lite-model_imagenet_mobilenet_v3_large_100_224_classification_5_metadata_1.tflite").build()
-
     //private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
     //private var targetResolution: Size? = null
 
@@ -63,6 +62,7 @@ class ARActivity :
         private const val TAG = "CameraXSourcePreview"
         private const val PERMISSION_REQUEST_CAMERA = 1
         const val SETTING_IGNORE_BANNED = "setting_ignore_banned"
+        const val SETTING_IGNORE_UNLOCKED = "setting_ignore_unlocked"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,6 +70,8 @@ class ARActivity :
         setTheme(MainActivity.getUserTheme(this))
         settings = PreferenceManager.getDefaultSharedPreferences(this)
         ignoreBanned = settings?.getBoolean(SETTING_IGNORE_BANNED, false) ?: false
+        ignoreUnlocked = settings?.getBoolean(SETTING_IGNORE_UNLOCKED, false) ?: false
+
 
         super.onCreate(savedInstanceState)
 
@@ -95,16 +97,28 @@ class ARActivity :
             showFirstTimeDialog()
         }
 
+        binding.arSettings.setOnClickListener {
+            checklistItemAdapter.submitList(null)
+            BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_EXPANDED
+        }
+
         binding.arIgnoreBanned.isChecked = ignoreBanned
         binding.arIgnoreBanned.setOnCheckedChangeListener { _, checked ->
             ignoreBanned = checked
             settings?.edit()?.putBoolean(SETTING_IGNORE_BANNED, checked)?.apply()
-
+            /*
             if(checked)
                 MaterialAlertDialogBuilder(this)
                     .setView(R.layout.dialog_ignore_banned)
                     .setPositiveButton(R.string.close) { _, _ ->  }
                     .show()
+             */
+        }
+
+        binding.arIgnoreUnlocked.isChecked = ignoreUnlocked
+        binding.arIgnoreUnlocked.setOnCheckedChangeListener { _, checked ->
+            ignoreUnlocked = checked
+            settings?.edit()?.putBoolean(SETTING_IGNORE_UNLOCKED, checked)?.apply()
         }
 
         customObjectDetectorOptions = CustomObjectDetectorOptions.Builder(localModel)
@@ -142,7 +156,11 @@ class ARActivity :
             if(!currentDetectedObjectList.containsAll(it)) {
                 currentDetectedObjectList = it
 
-                if(ignoreBanned && model.babyDangersBanned.containsAll(it)) {
+                if(ignoreUnlocked && model.babyDangersUnlocked.containsAll(it)) {
+                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
+                    checklistItemAdapter.submitList(it)
+                }
+                else if(ignoreBanned && model.babyDangersBanned.containsAll(it)) {
                     BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
                     checklistItemAdapter.submitList(it)
                 } else {

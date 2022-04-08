@@ -7,8 +7,10 @@
     <string name="close">"Close"</string>
     <string name="save">"Save"</string>
     <string name="cancel">"Cancel"</string>
+    <string name="back">"Go back"</string>
     <string name="share">"Share"</string>
     <string name="info">"Info"</string>
+    <string name="settings">"Settings"</string>
     <string name="more">"More"</string>
     <string name="cont1nue">"Continue"</string>
     <string name="open_link">"Open link"</string>
@@ -25,6 +27,7 @@
     <string name="ar_drag_handle">"Drag up/down"</string>
     <string name="ar_found_dangers">"Found dangers"</string>
     <string name="ar_ignore_banned">"Ignore banned dangers"</string>
+    <string name="ar_ignore_unlocked">"Ignore unlocked dangers"</string>
     <string name="ar_toast_new_dangers_unlocked">"New dangers unlocked!"</string>
     <string name="share_brought_to_you_by">"Brought to you by Babysafe Home AR:
 https://babysafe.techbee.at"</string>
@@ -43,7 +46,7 @@ https://babysafe.techbee.at"</string>
     <string name="intro_info_text">"Your little helper to make your home a safer place for your baby!"</string>
     <string name="intro_howto_header">"How it works"</string>
     <string name="intro_howto_text">"Open the camera view below and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock all badges!"</string>
-    <string name="intro_tell_us_baby_name">"Please tell us the name of your little toddler"</string>
+    <string name="intro_tell_us_baby_name">"How do you call your toddler?"</string>
     <string name="intro_default_baby_name">"Your baby"</string>
     <string name="score_badge_unlocked">"Detection Detective"</string>
     <string name="score_badge_banned">"Mitigation Master"</string>
@@ -91,7 +94,6 @@ By the way, some dangers can be banned with specific tools! Some of the dangers 
     <string name="menu_main_bottombar_disclaimer">"Disclaimer"</string>
     <string name="menu_main_bottombar_recommend">"Tell-a-friend"</string>
     <string name="menu_main_bottombar_shops">"Change shop"</string>
-    <string name="menu_about_bottombar_back">"Go back"</string>
     <string name="articles_notification_channel_name">"Tips Notification Channel"</string>
     <string name="articles_notification_channel_description">"Tips Notification Channel for regular updates on new tip."</string>
     <string name="articles_notification_title">"New tip unlocked!"</string>

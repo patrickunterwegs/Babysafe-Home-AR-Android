@@ -5,5 +5,5 @@
     <item
         android:id="@+id/menu_about_bottombar_back"
         app:showAsAction="always"
-        android:title="@string/menu_about_bottombar_back" />
+        android:title="@string/back" />
 </menu>

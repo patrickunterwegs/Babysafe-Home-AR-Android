@@ -6,7 +6,9 @@
     <string name="share">"Teilen"</string>
     <string name="info">"Info"</string>
     <string name="more">"Mehr"</string>
+    <string name="back">"Zurück"</string>
     <string name="cont1nue">"Weiter"</string>
+    <string name="settings">"Einstellungen"</string>
     <string name="open_link">"Link öffnen"</string>
     <string name="start_ar_view">"Kamera starten"</string>
     <string name="main_tab_intro">"Intro"</string>
@@ -21,6 +23,7 @@
     <string name="ar_drag_handle">"Nach oben/unten ziehen"</string>
     <string name="ar_found_dangers">"Gefundene Gefahren"</string>
     <string name="ar_ignore_banned">"Gebannte Gefahren ignorieren"</string>
+    <string name="ar_ignore_unlocked">"Entsperrte Gefahren ignorieren"</string>
     <string name="ar_toast_new_dangers_unlocked">"Neue Gefahren freigeschaltet!"</string>
     <string name="share_brought_to_you_by">"Bereitgestellt von Babysafe Home AR:
 https://babysafe.techbee.at"</string>
@@ -86,7 +89,6 @@ https://babysafe.techbee.at"</string>
     <string name="menu_main_bottombar_disclaimer">"Haftungsausschluss"</string>
     <string name="menu_main_bottombar_recommend">"Weitersagen"</string>
     <string name="menu_main_bottombar_shops">"Shop ändern"</string>
-    <string name="menu_about_bottombar_back">"Zurück"</string>
     <string name="articles_notification_channel_name">"Tipps Notification Channel"</string>
     <string name="articles_notification_channel_description">"Tipps Notification Channel für regelmäßige Updates zu Tipps."</string>
     <string name="articles_notification_title">"Neuer Tipp verfügbar!"</string>
