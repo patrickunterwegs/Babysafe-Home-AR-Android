@@ -119,7 +119,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_margin="8dp"
-                        android:text="@string/product_recommentations"
+                        android:text="@string/product_recommendations"
                         android:textStyle="bold" />
 
                 </LinearLayout>
