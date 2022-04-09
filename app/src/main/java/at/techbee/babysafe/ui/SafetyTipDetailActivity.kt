@@ -40,11 +40,15 @@ class SafetyTipDetailActivity : AppCompatActivity() {
             }
 
             val links = curTip.getLinks(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(this))
-            for (i in links.indices) {
-                val chip = LayoutInflater.from(this).inflate(R.layout.chip_shoplink, binding.safetytipDetailShoppingLinkContainer, false) as Chip
-                chip.setText(links[i].buttonTextResId)
-                chip.setOnClickListener { openLinkOrChangeShopDialog(curTip, i) }
-                binding.safetytipDetailShoppingLinkContainer.addView(chip)
+            if(links.isEmpty())
+                binding.safetytipDetailShoppingCard.visibility = View.GONE
+            else {
+                for (i in links.indices) {
+                    val chip = LayoutInflater.from(this).inflate(R.layout.chip_shoplink, binding.safetytipDetailShoppingLinkContainer, false) as Chip
+                    chip.setText(links[i].buttonTextResId)
+                    chip.setOnClickListener { openLinkOrChangeShopDialog(curTip, i) }
+                    binding.safetytipDetailShoppingLinkContainer.addView(chip)
+                }
             }
 
             binding.safetytipDetailFeatureShare.setOnClickListener {
