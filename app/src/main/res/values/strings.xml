@@ -110,7 +110,6 @@ By the way, some dangers can be banned with specific tools! Some of the dangers 
     <string name="attributions_graphics_text">"This app is using licensed images from freepik and the amazing graphics by @catalyststuff
 https://www.freepik.com/catalyststuff"</string>
     <string name="attributions_animations">"Animations"</string>
-    <string name="attributions_lottie_animations" translatable="false">Lottie animations</string>
     <string name="attributions_lottie_animations_startblast" translatable="false">Star Blast (Selva Kumar S S)\nhttps://lottiefiles.com/61280-star-blast</string>
     <string name="attributions_lottie_animations_rainbow" translatable="false">Rainbow (Jorge César)\nhttps://lottiefiles.com/24448-rainbow</string>
     <string name="attributions_lottie_animations_confetti" translatable="false">Confetti (Emas Didik Prasetyo)\nhttps://lottiefiles.com/74694-confetti</string>
