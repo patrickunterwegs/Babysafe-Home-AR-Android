@@ -12,7 +12,6 @@ import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.ActivitySafetytipDetailBinding
 import at.techbee.babysafe.model.BabysafeModel
 import com.google.android.material.chip.Chip
-import com.squareup.picasso.Picasso
 import java.lang.IllegalArgumentException
 
 class SafetyTipDetailActivity : AppCompatActivity() {
@@ -36,11 +35,7 @@ class SafetyTipDetailActivity : AppCompatActivity() {
             if (curTip.image == null)
                 binding.safetytipDetailFeatureImage.visibility = View.GONE
             else {
-                Picasso.get()
-                    .load(curTip.image)
-                    .placeholder(R.drawable.ic_babyfeet_banner)
-                    .error(R.drawable.ic_babyfeet_banner)
-                    .into(binding.safetytipDetailFeatureImage)
+                binding.safetytipDetailFeatureImage.setImageResource(curTip.image)
                 binding.safetytipDetailFeatureImage.visibility = View.VISIBLE
             }
 
