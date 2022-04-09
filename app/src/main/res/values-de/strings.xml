@@ -27,6 +27,7 @@
     <string name="ar_ignore_banned_message">"Wenn du diese Optionen aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, dessen Gefahr bereits freigeschalten wurde bzw. dessen Gefahren bereits als gebannt markiert wurden."</string>
     <string name="ar_camera">AR Kamera</string>
     <string name="settings_camera">Kamera</string>
+    <string name="product_recommentations">Produktempfehlungen</string>
     <string name="share_brought_to_you_by">"Bereitgestellt von Babysafe Home AR:
 https://babysafe.techbee.at"</string>
     <string name="share_app_subject">"Probiere mal Babysafe Home AR!"</string>

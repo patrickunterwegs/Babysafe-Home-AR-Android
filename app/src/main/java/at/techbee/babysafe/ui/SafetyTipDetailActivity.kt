@@ -41,10 +41,10 @@ class SafetyTipDetailActivity : AppCompatActivity() {
 
             val links = curTip.getLinks(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(this))
             for (i in links.indices) {
-                val chip = LayoutInflater.from(this).inflate(R.layout.chip_shoplink, binding.safetytipDetailChipgroup, false) as Chip
+                val chip = LayoutInflater.from(this).inflate(R.layout.chip_shoplink, binding.safetytipDetailShoppingLinkContainer, false) as Chip
                 chip.setText(links[i].buttonTextResId)
                 chip.setOnClickListener { openLinkOrChangeShopDialog(curTip, i) }
-                binding.safetytipDetailChipgroup.addView(chip, 0)
+                binding.safetytipDetailShoppingLinkContainer.addView(chip)
             }
 
             binding.safetytipDetailFeatureShare.setOnClickListener {
