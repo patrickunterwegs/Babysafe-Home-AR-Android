@@ -24,6 +24,9 @@
     <string name="ar_ignore_banned">"Gebannte Gefahren ignorieren"</string>
     <string name="ar_ignore_unlocked">"Entsperrte Gefahren ignorieren"</string>
     <string name="ar_toast_new_dangers_unlocked">"Neue Gefahren freigeschaltet!"</string>
+    <string name="ar_ignore_banned_message">"Wenn du diese Optionen aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, dessen Gefahr bereits freigeschalten wurde bzw. dessen Gefahren bereits als gebannt markiert wurden."</string>
+    <string name="ar_camera">AR Kamera</string>
+    <string name="settings_camera">Kamera</string>
     <string name="share_brought_to_you_by">"Bereitgestellt von Babysafe Home AR:
 https://babysafe.techbee.at"</string>
     <string name="share_app_subject">"Probiere mal Babysafe Home AR!"</string>
@@ -70,7 +73,6 @@ https://babysafe.techbee.at"</string>
     <string name="checklist_banned_icon_content_desc">"Gefahr gebannt"</string>
     <string name="dialog_disclaimer_title">"Haftungsausschluss"</string>
     <string name="dialog_disclaimer_message">"Babysafe Home AR kann Tipps geben und das Bewusstsein für Sicherheit von Babys stärken. Auch wenn Gefahren in dieser App als gebannt markiert werden, kann keine Garantie gegeben werden, dass nicht trotzdem etwas passieren kann. Halte die Augen offen, jedes Zuhause hat auch individuelle Gefahren für kleine Wonneproppen und es ist deine Aufgabe dein Zuhause zu einem sicheren Ort für dein Baby zu machen!"</string>
-    <string name="dialog_ignore_banned_message">"Wenn du diese Option aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, deren Gefahren bereits als gebannt markiert wurden."</string>
     <string name="dialog_camera_permission_denied_title">"Kamera-Berechtigung erforderlich"</string>
     <string name="dialog_camera_permission_denied_message">"Diese App nutzt Augmented Reality um Objekte in deinem Haus zu erkennen. Um dieses Feature zu nutzen, vergib bitte die Zugriffsberechtigung auf deine Kamera."</string>
     <string name="dialog_camera_permission_denied_permissions_button">"Berechtigungen"</string>
@@ -80,8 +82,8 @@ https://babysafe.techbee.at"</string>
     <string name="dialog_shop_select_title">"Deine Shopping-Platform"</string>
     <string name="dialog_shop_select_message">"Babysafe Home AR gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:"</string>
     <string name="dialog_shop_select_message2">"Falls Produkte in deinem bevorzugten Shop nicht verfügbar sind, empfehlen wir eventuell Produkte aus anderen Stores."</string>
-    <string name="dialog_shop_select_country">"Land:"</string>
-    <string name="dialog_shop_select_shop">"Shop:"</string>
+    <string name="dialog_shop_select_country">"Land"</string>
+    <string name="dialog_shop_select_shop">"Shop"</string>
     <string name="dialog_shop_country_world">"Welt"</string>
     <string name="menu_main_bottombar_about">"Über"</string>
     <string name="menu_main_bottombar_support">"Hilfe/Support"</string>
@@ -103,6 +105,7 @@ https://babysafe.techbee.at"</string>
     <string name="attributions_graphics">"Grafiken"</string>
     <string name="attributions_graphics_text">"Diese App verwendet lizenzierte Grafiken von freepik und den tollen Grafiken von @catalyststuff
 https://www.freepik.com/catalyststuff"</string>
+    <string name="attributions_animations">"Animationen"</string>
     <string name="danger_power_title">"Steckdosensicherungen anbringen"</string>
     <string name="danger_power_text">"Baby- und Kinderfinger passen genau in die Löcher der Steckdose. Daher besteht eine besonder Gefahr eines tötlichen Stromschlags. Verwende Steckdosensicherungen, die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesicherten Steckdosen bei euch Zuhause."</string>
     <string name="danger_toiletwater_title">"WC-Deckel verschließen"</string>
