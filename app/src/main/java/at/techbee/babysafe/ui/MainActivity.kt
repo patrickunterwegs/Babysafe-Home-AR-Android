@@ -14,7 +14,6 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.ActivityMainBinding
@@ -38,13 +37,12 @@ class MainActivity : AppCompatActivity() {
         const val TAB_INDEX_CHECKLIST = 1
         const val TAB_INDEX_SCORE = 2
         const val TAB_INDEX_TIPS = 3
-        const val TAB_INDEX_NEWS = 4
 
         const val SETTING_SHOPPING_NETWORK = "setting_shop_network"
         const val SETTING_SHOPPING_COUNTRY = "setting_shop_country"
         const val SETTING_BABY_NAME = "setting_baby_name"
         const val SETTING_THEME = "setting_theme"
-        const val THEME_DEFAULT = 0
+        private const val THEME_DEFAULT = 0
         const val THEME_YELLOW = 1
         const val THEME_BLUE = 2
         const val THEME_GREEN = 3
@@ -75,7 +73,7 @@ class MainActivity : AppCompatActivity() {
 
 
         binding.mainPager.adapter = object : FragmentStateAdapter(this) {
-            override fun getItemCount(): Int = if(BuildConfig.DEBUG) 5 else 4                   // ATTENTION: NewsFragment is only shown in DEBUG Build!
+            override fun getItemCount(): Int = 4
 
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
@@ -83,7 +81,6 @@ class MainActivity : AppCompatActivity() {
                     TAB_INDEX_CHECKLIST -> ChecklistFragment()
                     TAB_INDEX_SCORE -> ScoreFragment()
                     TAB_INDEX_TIPS -> SafetytipFragment()
-                    TAB_INDEX_NEWS -> NewsFragment()
                     else -> IntroFragment()
                 }
             }
@@ -106,10 +103,6 @@ class MainActivity : AppCompatActivity() {
                 TAB_INDEX_TIPS -> {
                     tab.text = getString(R.string.main_tab_tips)
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_tips)
-                }
-                TAB_INDEX_NEWS -> {
-                    tab.text = getString(R.string.main_tab_news)
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_newspaper)
                 }
             }
         }.attach()

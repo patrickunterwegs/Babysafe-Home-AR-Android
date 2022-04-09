@@ -3,20 +3,15 @@ package at.techbee.babysafe.model
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
-import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.preference.PreferenceManager
-import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
+import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.data.ShoppingNetwork
-import at.techbee.babysafe.data.WPPost
 import at.techbee.babysafe.ui.MainActivity
-import com.android.volley.toolbox.JsonArrayRequest
-import com.android.volley.toolbox.Volley
-import org.json.JSONArray
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
@@ -34,9 +29,6 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     var safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
     var newSafetyTip = MutableLiveData(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
-
-    var articleList = MutableLiveData(mutableListOf<WPPost>())
-    private val articleCache: String? = prefs.getString(PREFS_MODEL_ARTICLES_CACHE, null)
 
     var babyName: String = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_BABY_NAME, null) ?: application.getString(R.string.intro_default_baby_name)
         set(value) {
@@ -61,7 +53,6 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     init {
         loadFromPrefs()
-        loadWPPosts()
     }
 
     /**
@@ -86,30 +77,6 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
         shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
         shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
-    }
-
-
-    /**
-     * This method first checks if blog posts are present. If not, it loads them from the cache.
-     * Additionally the blog posts are refreshed from the server and the cache is updated.
-     */
-    private fun loadWPPosts() {
-
-        if (articleCache?.isNotEmpty() == true && articleList.value?.isNullOrEmpty() == true)
-            articleList.postValue(WPPost.getFromResponse(JSONArray(articleCache)))
-
-        val urlWPPost = "https://babysafe.techbee.at/wp-json/wp/v2/posts?_embed&per_page=100&_fields=id,title,content,_links.wp:featuredmedia,_embedded.wp:featuredmedia&order=asc"
-        val wpPostRequest: JsonArrayRequest = object : JsonArrayRequest(
-            Method.GET, urlWPPost, null,
-            { response ->
-                articleList.postValue(WPPost.getFromResponse(response))
-                prefs.edit().putString(PREFS_MODEL_ARTICLES_CACHE, response.toString()).apply()
-            },
-            { error ->
-                Log.d("jsonResponse", error.toString())
-            }) {
-        }
-        Volley.newRequestQueue(getApplication()).add(wpPostRequest)
     }
 
 
