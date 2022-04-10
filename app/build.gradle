@@ -12,8 +12,8 @@ android {
         minSdk 21
         targetSdk 32
         versionCode 1000006
-        versionName "1.00.00-b06"
-        buildConfigField "String", "versionCodename", "\"SK likes those photo shootings\""
+        versionName "1.00.00-b07"
+        buildConfigField "String", "versionCodename", "\"SK shops on Amazon!\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
