@@ -23,11 +23,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     var numDangersNotBanned = MutableLiveData(0)
 
-    var babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
-    var babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
+    lateinit var babyDangersUnlocked: MutableList<BabyDanger>
+    lateinit var babyDangersBanned: MutableList<BabyDanger>
     val babyDangersCurrentlyDisplayed = MutableLiveData<MutableList<BabyDanger>>(mutableListOf())
 
-    var safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
+    lateinit var safetyTipsUnlocked: MutableList<SafetyTip>
     var newSafetyTip = MutableLiveData(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
 
     var babyName: String = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_BABY_NAME, null) ?: application.getString(R.string.intro_default_baby_name)
@@ -63,7 +63,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      */
     fun loadFromPrefs() {
         // load Danger status
-        babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, null)?.toMutableList())
+        babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, setOf("POWER"))?.toMutableList())
         babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
         numDangersNotBanned.postValue(getNumDangersNotBanned())
 
@@ -71,8 +71,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         newSafetyTip.postValue(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
 
         // move banned to the end
-        babyDangersUnlocked.removeAll(babyDangersBanned)
-        babyDangersUnlocked.addAll(babyDangersBanned)
+        babyDangersUnlocked.sortBy { babyDangersBanned.contains(it) }
 
         // Shopping Network
         shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
