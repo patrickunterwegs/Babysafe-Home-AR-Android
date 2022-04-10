@@ -40,7 +40,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         holder.title.text = context.getString(curBabyDanger.title)
         holder.description.text = context.getString(curBabyDanger.description, model.babyName)
 
-        val babyDangerUri = curBabyDanger.getLink(context, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
+        val babyDangerUri = curBabyDanger.getLink(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
         if(babyDangerUri != null) {
             holder.shoplinkButton.setOnClickListener {
                 openLinkOrChangeShopDialog(curBabyDanger)
@@ -115,7 +115,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
     private fun openLinkOrChangeShopDialog(babyDanger: BabyDanger) {
         model.shoppingNetwork?.let { shoppingNetwork ->
-            babyDanger.getLink(context, shoppingNetwork)?.let { uri ->
+            babyDanger.getLink(shoppingNetwork)?.let { uri ->
                 context.startActivity(Intent(Intent.ACTION_VIEW, uri))
             }
         } ?: ShoppingNetwork.openChangeShopDialog(context, model, babyDanger)

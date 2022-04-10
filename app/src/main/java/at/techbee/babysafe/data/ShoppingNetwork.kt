@@ -172,7 +172,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                     model.shoppingCountry = curCountry
 
                     // coming from ChecklistItemAdapter needs to open the link after selecting the shop
-                    babyDanger?.getLink(context, model.shoppingNetwork!!)?.let {
+                    babyDanger?.getLink(model.shoppingNetwork!!)?.let {
                         context.startActivity(Intent(Intent.ACTION_VIEW, it))
                     }
                     // coming from SafetyTipitemAdapter needs to open the link after selecting the shop

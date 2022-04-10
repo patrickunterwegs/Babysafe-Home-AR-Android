@@ -3,7 +3,6 @@ package at.techbee.babysafe.data
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import at.techbee.babysafe.R
 
 /**
@@ -20,7 +19,7 @@ enum class BabyDanger(
     val description: Int,
     val image: Int,
     private val linkAliExpress: Int?,
-    private val linkAmazonDE: Int?,
+    private val linkAmazonDE: Uri?,
     private val linkBabyWalzAT: Int?,
     private val linkBabyWalzDE: Int?,
     private val linkBabyWalzCH: Int?
@@ -31,7 +30,7 @@ enum class BabyDanger(
         R.string.danger_power_text,
         R.drawable.ic_electric_shock,
         R.string.danger_link_global,
-        R.string.danger_power_link,
+        Uri.parse("https://amzn.to/3urWwM5"),
         null,
         null,
         null
@@ -42,7 +41,7 @@ enum class BabyDanger(
         R.string.danger_toiletwater_text,
         R.drawable.ic_drown,
         R.string.danger_link_global,
-        R.string.danger_toiletwater_link,
+        Uri.parse("https://amzn.to/3xjb2Yu"),
         null,
         null,
         null
@@ -53,7 +52,7 @@ enum class BabyDanger(
         R.string.danger_furniture_tipover_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.dange_furniture_tipover_link,
+        Uri.parse("https://amzn.to/3JtFEc0"),
         null,
         null,
         null
@@ -75,7 +74,7 @@ enum class BabyDanger(
         R.string.danger_furniture_edges_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_furniture_edges_link,
+        Uri.parse("https://amzn.to/3KtcV8T"),
         null,
         null,
         null
@@ -86,7 +85,7 @@ enum class BabyDanger(
         R.string.danger_furniture_drawer_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_furniture_drawer_link,
+        Uri.parse("https://amzn.to/3JtBwc0"),
         null,
         null,
         null
@@ -119,7 +118,7 @@ enum class BabyDanger(
         R.string.danger_plant_soil_text,
         R.drawable.ic_poison,
         R.string.danger_link_global,
-        R.string.danger_plant_soil_link,
+        Uri.parse("https://amzn.to/3jprGxm"),
         null,
         null,
         null
@@ -130,7 +129,7 @@ enum class BabyDanger(
         R.string.danger_washingmachine_text,
         R.drawable.ic_suffocation,
         R.string.danger_link_global,
-        R.string.danger_washingmachine_link,
+        Uri.parse("https://amzn.to/3KuEwq6"),
         null,
         null,
         null
@@ -141,7 +140,7 @@ enum class BabyDanger(
         R.string.danger_radiator_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_radiator_link,
+        Uri.parse("https://amzn.to/3E0x5EP"),
         null,
         null,
         null
@@ -152,7 +151,7 @@ enum class BabyDanger(
         R.string.danger_lightbulb_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_lightbulb_link,
+        Uri.parse("https://amzn.to/3DWJv0p"),
         null,
         null,
         null
@@ -163,7 +162,7 @@ enum class BabyDanger(
         R.string.danger_door_pinch_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_door_pinch_link,
+        Uri.parse("https://amzn.to/3O3IBDG"),
         null,
         null,
         null
@@ -174,7 +173,7 @@ enum class BabyDanger(
         R.string.danger_door_pinchback_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_door_pinchback_link,
+        Uri.parse("https://amzn.to/3LX13Mn"),
         null,
         null,
         null
@@ -185,7 +184,7 @@ enum class BabyDanger(
         R.string.danger_door_lockout_text,
         R.drawable.ic_general_danger,
         R.string.danger_link_global,
-        R.string.danger_door_lockout_link,
+        Uri.parse("https://amzn.to/3us0uEt"),
         null,
         null,
         null
@@ -196,7 +195,7 @@ enum class BabyDanger(
         R.string.danger_window_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_window_link,
+        Uri.parse("https://amzn.to/3usE06m"),
         null,
         null,
         null
@@ -207,7 +206,7 @@ enum class BabyDanger(
         R.string.danger_stairs_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_stairs_link,
+        Uri.parse("https://amzn.to/3uqZbWk"),
         null,
         null,
         null
@@ -218,7 +217,7 @@ enum class BabyDanger(
         R.string.danger_hotwater_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_hotwater_link,
+        Uri.parse("https://amzn.to/3LQdsSo"),
         null,
         null,
         null
@@ -229,7 +228,7 @@ enum class BabyDanger(
         R.string.danger_boiler_text,
         R.drawable.ic_poison,
         R.string.danger_link_global,
-        R.string.danger_boiler_link,
+        Uri.parse("https://amzn.to/3v0uTc0"),
         null,
         null,
         null
@@ -240,7 +239,7 @@ enum class BabyDanger(
         R.string.danger_cleaning_supplies_text,
         R.drawable.ic_poison,
         R.string.danger_link_global,
-        R.string.danger_cleaning_supplies_link,
+        Uri.parse("https://amzn.to/3E00ZJ1"),
         null,
         null,
         null
@@ -251,7 +250,7 @@ enum class BabyDanger(
         R.string.danger_sofa_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_sofa_link,
+        Uri.parse("https://amzn.to/3v0uBSs"),
         null,
         null,
         null
@@ -262,7 +261,7 @@ enum class BabyDanger(
         R.string.danger_oven_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_oven_link,
+        Uri.parse("https://amzn.to/3JuB39H"),
         null,
         null,
         null
@@ -273,7 +272,7 @@ enum class BabyDanger(
         R.string.danger_ovenswitch_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_ovenswitch_link,
+        Uri.parse("https://amzn.to/3DX6FUm"),
         null,
         null,
         null
@@ -295,7 +294,7 @@ enum class BabyDanger(
         R.string.danger_candle_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_candle_link,
+        Uri.parse("https://amzn.to/3usDipI"),
         null,
         null,
         null
@@ -328,7 +327,7 @@ enum class BabyDanger(
         R.string.danger_dishwasher_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_dishwasher_link,
+        Uri.parse("https://amzn.to/3DZZnPt"),
         null,
         null,
         null
@@ -339,7 +338,7 @@ enum class BabyDanger(
         R.string.danger_cable_text,
         R.drawable.ic_electric_shock,
         R.string.danger_link_global,
-        R.string.danger_cable_link,
+        Uri.parse("https://amzn.to/35YYNoN"),
         null,
         null,
         null
@@ -350,7 +349,7 @@ enum class BabyDanger(
         R.string.danger_pool_text,
         R.drawable.ic_drown,
         R.string.danger_link_global,
-        R.string.danger_pool_link,
+        Uri.parse("https://amzn.to/3rbRD7W"),
         null,
         null,
         null
@@ -361,7 +360,7 @@ enum class BabyDanger(
         R.string.danger_knife_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_knife_link,
+        Uri.parse("https://amzn.to/3uqRf7y"),
         null,
         null,
         null
@@ -416,7 +415,7 @@ enum class BabyDanger(
         R.string.danger_cutlery_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_cutlery_link,
+        Uri.parse("https://amzn.to/3E70H3m"),
         null,
         null,
         null
@@ -438,7 +437,7 @@ enum class BabyDanger(
         R.string.danger_mirror_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_mirror_link,
+        Uri.parse("https://amzn.to/3JzPSrK"),
         null,
         null,
         null
@@ -449,7 +448,7 @@ enum class BabyDanger(
         R.string.danger_fireplace_text,
         R.drawable.ic_burn,
         R.string.danger_link_global,
-        R.string.danger_fireplace_link,
+        Uri.parse("https://amzn.to/3v9UNKu"),
         null,
         null,
         null
@@ -460,7 +459,7 @@ enum class BabyDanger(
         R.string.danger_weapons_text,
         R.drawable.ic_hurt,
         R.string.danger_link_global,
-        R.string.danger_weapons_link,
+        Uri.parse("https://amzn.to/3xfRqEu"),
         null,
         null,
         null
@@ -527,7 +526,7 @@ enum class BabyDanger(
         putExtra(Intent.EXTRA_SUBJECT, subject)
         var shareText = "*" + context.getString(title) + "*" + System.lineSeparator()
         shareText += context.getString(description, babyName) + System.lineSeparator()
-        getLink(context, shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
+        getLink(shoppingNetwork)?.let { shareText += it.toString() + System.lineSeparator() }
         shareText += System.lineSeparator()
         shareText += context.getString(R.string.share_brought_to_you_by)
         putExtra(Intent.EXTRA_TEXT, shareText)
@@ -538,21 +537,15 @@ enum class BabyDanger(
      * @param [context]
      * @param [shoppingNetwork] for which the link should be returned
      */
-    fun getLink(context: Context, shoppingNetwork: ShoppingNetwork): Uri? {
+    fun getLink(shoppingNetwork: ShoppingNetwork): Uri? {
 
-        val localLink: Int? = when(shoppingNetwork) {
-            ShoppingNetwork.BABY_WALZ_AT -> linkBabyWalzAT
-            ShoppingNetwork.BABY_WALZ_DE -> linkBabyWalzDE
-            ShoppingNetwork.BABY_WALZ_CH -> linkBabyWalzCH
+        return when(shoppingNetwork) {
+            //ShoppingNetwork.BABY_WALZ_AT -> linkBabyWalzAT
+            //ShoppingNetwork.BABY_WALZ_DE -> linkBabyWalzDE
+            //ShoppingNetwork.BABY_WALZ_CH -> linkBabyWalzCH
             ShoppingNetwork.AMAZON_DE -> linkAmazonDE
-            ShoppingNetwork.ALIEXPRESS -> linkAliExpress
-        }
-
-        return try {
-            Uri.parse(localLink?.let { context.getString(it) })
-        } catch (e: NullPointerException) {
-            Log.w("shopLink", "Failed parsing uri for shopLink. \n$e")
-            null
+            //ShoppingNetwork.ALIEXPRESS -> linkAliExpress
+            else -> linkAmazonDE
         }
     }
 }
