@@ -1,9 +1,7 @@
 package at.techbee.babysafe.ui
 
-import android.graphics.drawable.ClipDrawable
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
