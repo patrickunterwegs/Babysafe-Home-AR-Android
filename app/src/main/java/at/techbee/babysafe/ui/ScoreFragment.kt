@@ -88,6 +88,7 @@ class ScoreFragment : Fragment() {
         binding?.scoreStarblast?.progress = 0F
 
         /* REVEAL EFFECT */
+        /*
         ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
             level = (model.getUnlockedProgress() * 10000).toInt()
             binding?.scoreBadgeUnlocked?.setImageDrawable(this)
@@ -101,6 +102,7 @@ class ScoreFragment : Fragment() {
             level = (model.getSafetyTipsProgress() * 10000).toInt()
             binding?.scoreBadgeArticles?.setImageDrawable(this)
         }
+         */
 
         if(model.babyDangersUnlocked.size == BabyDanger.values().size) {
             binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
