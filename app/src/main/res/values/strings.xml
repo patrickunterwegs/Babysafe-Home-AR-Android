@@ -113,6 +113,8 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="attributions_lottie_animations_startblast" translatable="false">Star Blast (Selva Kumar S S)\nhttps://lottiefiles.com/61280-star-blast</string>
     <string name="attributions_lottie_animations_rainbow" translatable="false">Rainbow (Jorge César)\nhttps://lottiefiles.com/24448-rainbow</string>
     <string name="attributions_lottie_animations_confetti" translatable="false">Confetti (Emas Didik Prasetyo)\nhttps://lottiefiles.com/74694-confetti</string>
+    <string name="libraries_header">Libraries</string>
+    <string name="libraries_text">This app is using free and open source code libraries. On this page we would like to give credit to the projects developers that provided materials for this app.</string>
     <string name="danger_power_title">"Installing socket fuses"</string>
     <string name="danger_power_text">"Baby and child fingers fit exactly into the holes of the socket. Therefore, there is a particular risk of fatal electric shock. Use socket protectors that can prevent this. Little crawlers are sure to immediately find the unsecured sockets in your home."</string>
     <string name="danger_toiletwater_title">"Close WC lid"</string>

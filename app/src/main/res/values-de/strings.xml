@@ -101,7 +101,8 @@ https://babysafe.techbee.at"</string>
     <string name="attributions_header">"Zuschreibungen/Nennungen"</string>
     <string name="attributions_text">"Diese App verwendet freie und lizenzierte Grafiken/Animationen. Auf dieser Seite wollen wir die Künstler hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden."</string>
     <string name="attributions_lottie_animations_text">"Diese App verwendet öffentlich verfügbare Animationen aus der Lottie Library."</string>
-
+    <string name="libraries_header">Bibliotheken</string>
+    <string name="libraries_text">Diese App verwendet freie und quelloffene Code-Bibliotheken. Auf dieser Seite wollen wir die Entwickler und Projekte hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden.</string>
     <string name="attributions_graphics">"Grafiken"</string>
     <string name="attributions_graphics_text">"Diese App verwendet lizenzierte Grafiken von freepik und den tollen Grafiken von @catalyststuff
 https://www.freepik.com/catalyststuff"</string>
