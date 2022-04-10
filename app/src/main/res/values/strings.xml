@@ -73,6 +73,7 @@ https://babysafe.techbee.at"</string>
     <string name="checklist_all_banned">"Awesome! You have marked all dangers as banned! You are a real Babysafe Home AR hero! Check out the tips section for more advice and recommendations!"</string>
     <string name="checklist_item_buy">"Buy"</string>
     <string name="checklist_unlock_button">"Unlock"</string>
+    <string name="checklist_tap_to_ban">Tap on the cards to mark the dangers as banned!</string>
     <string name="checklist_dialog_first_banned_title">"First danger banned!"</string>
     <string name="checklist_dialog_first_banned_message">"Super! You have banned the first baby danger for %1$s from your home! Continue like this, unlock and ban all dangers you can find in your home!
 By the way, some dangers can be banned with specific tools! Some of the dangers have a shop-link that bring you directly to a tool to ban the danger!"</string>

@@ -68,6 +68,7 @@ https://babysafe.techbee.at"</string>
     <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter Babysafe Home AR-Superheld! Schaue in den Tipps-Tab für weitere Empfehlungen!"</string>
     <string name="checklist_item_buy">"Kaufen"</string>
     <string name="checklist_unlock_button">"Freischalten"</string>
+    <string name="checklist_tap_to_ban">Tippe auf die Karten um die Gefahren als gebannt zu markieren!</string>
     <string name="checklist_dialog_first_banned_title">"Erste Gefahr gebannt!"</string>
     <string name="checklist_dialog_first_banned_message">"Super! Du hast die erste Gefahr für %1$s als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!
 Übrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!"</string>
