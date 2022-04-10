@@ -52,6 +52,7 @@ class ARActivity :
     private var ignoreBanned = false
     private var ignoreUnlocked = false
 
+    private var unlockAllDialogShownInSession = false
 
     private val localModel: LocalModel = LocalModel.Builder().setAssetFilePath("custom_models/object_labeler.tflite").build()
     //private var customObjectDetectorOptions: CustomObjectDetectorOptions? = null
@@ -106,13 +107,6 @@ class ARActivity :
         binding.arIgnoreBanned.setOnCheckedChangeListener { _, checked ->
             ignoreBanned = checked
             settings?.edit()?.putBoolean(SETTING_IGNORE_BANNED, checked)?.apply()
-            /*
-            if(checked)
-                MaterialAlertDialogBuilder(this)
-                    .setView(R.layout.dialog_ignore_banned)
-                    .setPositiveButton(R.string.close) { _, _ ->  }
-                    .show()
-             */
         }
 
         binding.arIgnoreUnlocked.isChecked = ignoreUnlocked
@@ -173,6 +167,7 @@ class ARActivity :
                         model.udpateDangerUnlocked(unlockedBabyDanger)
                     }
                 }
+                showUnlockAllIfApplicable()
                 checklistItemAdapter.notifyDataSetChanged()    // workaround as otherwise adapter won't refresh the view correctly
                 //cameraXSource?.stop()
             } else {
@@ -341,5 +336,27 @@ class ARActivity :
                 .setPositiveButton(R.string.close) { _, _ ->
                     startCameraXSource()
                 }.show()
+    }
+
+    /**
+     * Show a dialog to allow the user to unlock all dangers once 70 % is reached.
+     */
+    private fun showUnlockAllIfApplicable() {
+
+        if(!unlockAllDialogShownInSession     // show dialog only once per session
+            && model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() in BabysafeModel.UNLOCK_ALL_THRESHOLD.. 0.99F ) {
+
+            MaterialAlertDialogBuilder(this)
+                .setView(R.layout.dialog_unlock_all)
+                .setPositiveButton(R.string.checklist_unlock_button) { _, _ ->
+                    BabyDanger.values().forEach {
+                        model.udpateDangerUnlocked(it)
+                    }
+                }
+                .setNeutralButton(R.string.cancel, null)
+                .show()
+
+            unlockAllDialogShownInSession = true
+        }
     }
 }

@@ -46,7 +46,8 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         const val PREFS_MODEL_SAFETYTIP_UNLOCK_TIME = "prefsBabysafeModelArticleUnlockTime"
         const val PREFS_MODEL_SAFETYTIPS_UNLOCKED = "prefsBabysafeModelSafetyTipsUnlocked"
         const val PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW = "prefsBabysafeModelSafetyTipsUnlockedNew"
-        const val PREFS_MODEL_ARTICLES_CACHE = "prefsBabysafeModelArticleCache"
+
+        const val UNLOCK_ALL_THRESHOLD = 0.7F
 
         const val MAX_SCORE = 100
     }
