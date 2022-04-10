@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.BabyDanger
+import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.databinding.FragmentScoreBinding
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -102,11 +103,13 @@ class ScoreFragment : Fragment() {
         }
 
         if(model.babyDangersUnlocked.size == BabyDanger.values().size) {
+            binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
             binding?.scoreBadgeUnlockedPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
             binding?.scoreBadgeUnlocked?.alpha = 1.0F
         }
         else {
+            binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
             binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
             binding?.scoreBadgeUnlockedPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeUnlockedPercent?.text = String.format("%.0f%%", model.getUnlockedProgress()*100)
@@ -114,23 +117,27 @@ class ScoreFragment : Fragment() {
         }
 
         if(model.babyDangersBanned.size == BabyDanger.values().size) {
+            binding?.scoreBadgeBanned?.visibility = View.VISIBLE
             binding?.scoreBadgeBannedPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeBannedSparkle?.playAnimation()
             binding?.scoreBadgeBanned?.alpha = 1.0F
         }
         else {
+            binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
             binding?.scoreBadgeBannedSparkle?.cancelAnimation()
             binding?.scoreBadgeBannedPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeBannedPercent?.text = String.format("%.0f%%", model.getBannedProgress()*100)
             binding?.scoreBadgeBanned?.alpha = 0.1F
         }
 
-        if(model.safetyTipsUnlocked.size >= 10) {
+        if(model.safetyTipsUnlocked.size == SafetyTip.values().size) {
+            binding?.scoreBadgeArticles?.visibility = View.VISIBLE
             binding?.scoreBadgeArticlesPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
             binding?.scoreBadgeArticles?.alpha = 1.0F
         }
         else {
+            binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
             binding?.scoreBadgeArticlesPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeArticlesPercent?.text = String.format("%.0f%%", model.getSafetyTipsProgress()*100)

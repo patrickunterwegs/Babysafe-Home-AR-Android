@@ -31,6 +31,7 @@
     <string name="ar_ignore_banned_message">"By setting these options the info with possible dangers will not pop up anymore if all dangers for the detected object are already unlocked or banned."</string>
     <string name="ar_camera">AR Camera</string>
     <string name="settings_camera">Camera</string>
+    <string name="product_recommendations">Product recommendations</string>
     <string name="share_brought_to_you_by">"Brought to you by Babysafe Home AR:
 https://babysafe.techbee.at"</string>
     <string name="share_subject" translatable="false">"Babysafe Home AR: %1$s"</string>

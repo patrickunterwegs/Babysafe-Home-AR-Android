@@ -130,7 +130,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
             val next = getNextSafetyTipToUnlock()
             if(next != null && !safetyTipsUnlocked.contains(next)) {
-                safetyTipsUnlocked.add(next)
+                safetyTipsUnlocked.add(0, next)
                 prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(safetyTipsUnlocked)).apply()
             }
 
