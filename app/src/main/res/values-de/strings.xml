@@ -19,6 +19,13 @@
     <string name="about_tab_libraries">"Libraries"</string>
     <string name="about_tab_attributions">"Nennungen"</string>
     <string name="about_tab_thanks">"Dank"</string>
+
+    <string name="about_app">"App"</string>
+    <string name="about_app_info">"App Info"</string>
+    <string name="about_legal_support">"Rechtliches &amp; Support"</string>
+    <string name="about_technical_support">"Technischer Support"</string>
+    <string name="about_privacy_policy">"Datenschutzerklärung"</string>
+
     <string name="ar_drag_handle">"Nach oben/unten ziehen"</string>
     <string name="ar_found_dangers">"Gefundene Gefahren"</string>
     <string name="ar_ignore_banned">"Gebannte Gefahren ignorieren"</string>
