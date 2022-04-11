@@ -75,6 +75,7 @@ https://babysafe.techbee.at"</string>
     <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter Babysafe Home AR-Superheld! Schaue in den Tipps-Tab für weitere Empfehlungen!"</string>
     <string name="checklist_item_buy">"Kaufen"</string>
     <string name="checklist_unlock_button">"Freischalten"</string>
+    <string name="checklist_tap_to_ban">Tippe auf die Karten um die Gefahren als gebannt zu markieren!</string>
     <string name="checklist_dialog_first_banned_title">"Erste Gefahr gebannt!"</string>
     <string name="checklist_dialog_first_banned_message">"Super! Du hast die erste Gefahr für %1$s als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!
 Übrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!"</string>
@@ -215,10 +216,9 @@ Unsere Empfehlung:
 Da du neben Steckdosensicherungen auch Schubladenschlösser, Kantenschutz, Kippsicherungen und Türstopper brauchen kannst, empfehlen wir folgendes Starterkit mit 12x Steckdosenschutz, 12x Eckenschutz, 6x Schranksicherung, 4x Schrankschloss, 5x Klemmschutz, 4x Universal Sicherung.
 
 Natürlich kannst du auch nur Steckdosensicherungen bestellen. Bitte achte auch darauf, ob es sich um  EU-Stecker und oder nicht EU-Steckerdosen handelt. "</string>
-    <string name="tip_electricity_link_plug_eu">Stecken (EU)</string>
     <string name="tip_electricity_link_screw_eu">Schrauben (EU)</string>
-    <string name="tip_electricity_link_plug_noneu">Stecken (non-EU)</string>
-    <string name="tip_electricity_link_screw_noneu">Schrauben (non-EU)</string>
+    <string name="tip_electricity_link_glue_eu">Kleben (EU)</string>
+    <string name="tip_electricity_link_non_eu">Non-EU</string>
 
     <string name="tip_till_here_not_further_title">"Bis hierhin und nicht weiter!"</string>
     <string name="tip_till_here_not_further_text">"Wir haben versucht unseren Wohnraum kindersicher zu gestalten und alle Gefahren zu bannen, aber vor den kleinen Weltentdeckern ist einfach nichts sicher und um auch mal ALLEINE das WC aufzusuchen haben wir uns dann doch für ein Laufgitter entschieden. Die anderen gefährlichen Punkte unserer Wohnung haben wir durch verschieden Gitter abgesichert.

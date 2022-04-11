@@ -59,7 +59,7 @@ class ChecklistFragment : Fragment() {
 
         // show UNLOCK button only if threshold is passed in if not all dangers are unlocked  // TODO: Define Threshold!
         when {
-            model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() in 0.7F .. 0.99F -> {
+            model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() in BabysafeModel.UNLOCK_ALL_THRESHOLD .. 0.99F -> {
                 binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
                 binding.fragmentChecklistToptext.setText(R.string.checklist_unlock_info)
             }

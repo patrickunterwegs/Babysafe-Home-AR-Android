@@ -20,17 +20,11 @@ enum class SafetyTip(
         R.string.tip_electricity_title,
         R.string.tip_electricity_text,
         R.drawable.img_powerplug,
+        listOf(),
         listOf(
-            ShoppingUri(R.string.tip_electricity_link_plug_eu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
-            ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
-            ShoppingUri(R.string.tip_electricity_link_plug_noneu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
-            ShoppingUri(R.string.tip_electricity_link_screw_noneu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
-        ),
-        listOf(
-            ShoppingUri(R.string.tip_electricity_link_plug_eu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
-            ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244")),
-            ShoppingUri(R.string.tip_electricity_link_plug_noneu, Uri.parse("https://www.amazon.de/dp/B00PHHMW02/?tag=glv-21&ascsubtag=a349919b-5a0c-48d6-8361-e2c4486bd521&th=1&psc=1&linkCode=osi")),
-            ShoppingUri(R.string.tip_electricity_link_screw_noneu, Uri.parse("https://www.baby-walz.at/p/reer-20er-pack-steckdosenschutz-schraubbar-p1535876/?variantId=P1535876_177735928&amp;ff_campaign=&amp;ff_origPageSize=60&amp;ff_pos=2&amp;ff_page=1&amp;ff_query=Wohnen%2fSicherheit%2fKindersicherung&amp;ff_mid=536244"))
+            ShoppingUri(R.string.tip_electricity_link_glue_eu, Uri.parse("https://amzn.to/3KwPafV")),
+            ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://amzn.to/37C29OL")),
+            ShoppingUri(R.string.tip_electricity_link_non_eu, Uri.parse("https://amzn.to/3uBopBL")),
         ),
         emptyList(),
         emptyList(),
@@ -44,13 +38,13 @@ enum class SafetyTip(
             ShoppingUri(R.string.tip_till_here_not_further_link_door_grid, Uri.parse("https://www.amazon.de/Schutzgitter-Feststell-Funktion-Gittert%C3%BCr-Kindersicherheit-T%C3%BCrgitter/dp/B076YYWXSN/ref=sxin_14_pa_sp_search_thematic_sspa?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=3GHTMQ8XDK190&cv_ct_cx=absperrgitter%2Bbaby&keywords=absperrgitter%2Bbaby&pd_rd_i=B076YYWXSN&pd_rd_r=bb98251f-c95c-4828-937a-23bbcc453fdc&pd_rd_w=WlYfi&pd_rd_wg=WfVpL&pf_rd_p=369e0550-22ca-47f3-afd0-8e8eaff6610c&pf_rd_r=7EC9KTXD1R6QDSQM9FMW&qid=1648384736&sprefix=absperrgitter%2Bbaby%2B%2Caps%2C83&sr=1-2-029af771-c426-4118-8607-50ab08a20026-spons&spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUEzT0pUUDJNSEE4U09CJmVuY3J5cHRlZElkPUExMDMwMjM0MURTQ1NGTkVEN0JBSyZlbmNyeXB0ZWRBZElkPUExMDA3NjYwMTcyWTE2UFE3V01CNyZ3aWRnZXROYW1lPXNwX3NlYXJjaF90aGVtYXRpYyZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU&th=1")),
             ShoppingUri(R.string.tip_till_here_not_further_link_learning_tower, Uri.parse("https://www.amazon.de/Ette-Tette-Stepn-sit/dp/B07C657899/ref=pd_sbs_17/261-8865461-9449533?pd_rd_w=1tTgF&pf_rd_p=7cf49d79-ae26-401a-94b7-1dec7a725ba4&pf_rd_r=5Y8HEH74K96XKFPE9NPE&pd_rd_r=f584f9e2-0374-431f-b743-b55da4775758&pd_rd_wg=JVsOg&pd_rd_i=B07C657899&psc=1")),
             ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.amazon.de/Relaxdays-Absperrgitter-verstellbares-Schutzgitter-Kinder/dp/B082ZRNS8H/ref=sr_1_5?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=2564AZ5D8W0E6&keywords=absperrgitter%2Bkind%2Bselbststehen&qid=1648385358&s=baby&sprefix=absperrgitter%2Bkind%2Bselbststehen%2Cbaby%2C89&sr=1-5&th=1 ")),
-            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.amazon.de/dp/B096F375S3/ref=sspa_dk_hqp_detail_aax_0?spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUFSSFZQUkNWUEhBT00mZW5jcnlwdGVkSWQ9QTA0NDU2OTFNTDBTQzFMMjQ3UUomZW5jcnlwdGVkQWRJZD1BMDA4ODMzMjFOVDZRUVIwTFM2V0Umd2lkZ2V0TmFtZT1zcF9ocXBfc2hhcmVkJmFjdGlvbj1jbGlja1JlZGlyZWN0JmRvTm90TG9nQ2xpY2s9dHJ1ZQ&th=1  "))
+            ShoppingUri(R.string.tip_till_here_not_further_link_plastic_grid, Uri.parse("https://www.amazon.de/dp/B096F375S3/ref=sspa_dk_hqp_detail_aax_0?spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUFSSFZQUkNWUEhBT00mZW5jcnlwdGVkSWQ9QTA0NDU2OTFNTDBTQzFMMjQ3UUomZW5jcnlwdGVkQWRJZD1BMDA4ODMzMjFOVDZRUVIwTFM2V0Umd2lkZ2V0TmFtZT1zcF9ocXBfc2hhcmVkJmFjdGlvbj1jbGlja1JlZGlyZWN0JmRvTm90TG9nQ2xpY2s9dHJ1ZQ&th=1  "))
         ),
         listOf(
-            ShoppingUri(R.string.tip_till_here_not_further_link_door_grid, Uri.parse("https://www.amazon.de/Schutzgitter-Feststell-Funktion-Gittert%C3%BCr-Kindersicherheit-T%C3%BCrgitter/dp/B076YYWXSN/ref=sxin_14_pa_sp_search_thematic_sspa?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=3GHTMQ8XDK190&cv_ct_cx=absperrgitter%2Bbaby&keywords=absperrgitter%2Bbaby&pd_rd_i=B076YYWXSN&pd_rd_r=bb98251f-c95c-4828-937a-23bbcc453fdc&pd_rd_w=WlYfi&pd_rd_wg=WfVpL&pf_rd_p=369e0550-22ca-47f3-afd0-8e8eaff6610c&pf_rd_r=7EC9KTXD1R6QDSQM9FMW&qid=1648384736&sprefix=absperrgitter%2Bbaby%2B%2Caps%2C83&sr=1-2-029af771-c426-4118-8607-50ab08a20026-spons&spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUEzT0pUUDJNSEE4U09CJmVuY3J5cHRlZElkPUExMDMwMjM0MURTQ1NGTkVEN0JBSyZlbmNyeXB0ZWRBZElkPUExMDA3NjYwMTcyWTE2UFE3V01CNyZ3aWRnZXROYW1lPXNwX3NlYXJjaF90aGVtYXRpYyZhY3Rpb249Y2xpY2tSZWRpcmVjdCZkb05vdExvZ0NsaWNrPXRydWU&th=1")),
-            ShoppingUri(R.string.tip_till_here_not_further_link_learning_tower, Uri.parse("https://www.amazon.de/Ette-Tette-Stepn-sit/dp/B07C657899/ref=pd_sbs_17/261-8865461-9449533?pd_rd_w=1tTgF&pf_rd_p=7cf49d79-ae26-401a-94b7-1dec7a725ba4&pf_rd_r=5Y8HEH74K96XKFPE9NPE&pd_rd_r=f584f9e2-0374-431f-b743-b55da4775758&pd_rd_wg=JVsOg&pd_rd_i=B07C657899&psc=1")),
-            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.amazon.de/Relaxdays-Absperrgitter-verstellbares-Schutzgitter-Kinder/dp/B082ZRNS8H/ref=sr_1_5?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=2564AZ5D8W0E6&keywords=absperrgitter%2Bkind%2Bselbststehen&qid=1648385358&s=baby&sprefix=absperrgitter%2Bkind%2Bselbststehen%2Cbaby%2C89&sr=1-5&th=1 ")),
-            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://www.amazon.de/dp/B096F375S3/ref=sspa_dk_hqp_detail_aax_0?spLa=ZW5jcnlwdGVkUXVhbGlmaWVyPUFSSFZQUkNWUEhBT00mZW5jcnlwdGVkSWQ9QTA0NDU2OTFNTDBTQzFMMjQ3UUomZW5jcnlwdGVkQWRJZD1BMDA4ODMzMjFOVDZRUVIwTFM2V0Umd2lkZ2V0TmFtZT1zcF9ocXBfc2hhcmVkJmFjdGlvbj1jbGlja1JlZGlyZWN0JmRvTm90TG9nQ2xpY2s9dHJ1ZQ&th=1  "))
+            ShoppingUri(R.string.tip_till_here_not_further_link_door_grid, Uri.parse("https://amzn.to/3KwoOKX")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_learning_tower, Uri.parse("https://amzn.to/361qe1g")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_standing_grid, Uri.parse("https://amzn.to/3uuc02q")),
+            ShoppingUri(R.string.tip_till_here_not_further_link_plastic_grid, Uri.parse("https://amzn.to/3rhyL7v"))
         ),
         emptyList(),
         emptyList(),

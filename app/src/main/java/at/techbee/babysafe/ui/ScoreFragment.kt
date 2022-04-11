@@ -1,9 +1,7 @@
 package at.techbee.babysafe.ui
 
-import android.graphics.drawable.ClipDrawable
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -88,6 +86,7 @@ class ScoreFragment : Fragment() {
         binding?.scoreStarblast?.progress = 0F
 
         /* REVEAL EFFECT */
+        /*
         ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
             level = (model.getUnlockedProgress() * 10000).toInt()
             binding?.scoreBadgeUnlocked?.setImageDrawable(this)
@@ -101,6 +100,7 @@ class ScoreFragment : Fragment() {
             level = (model.getSafetyTipsProgress() * 10000).toInt()
             binding?.scoreBadgeArticles?.setImageDrawable(this)
         }
+         */
 
         if(model.babyDangersUnlocked.size == BabyDanger.values().size) {
             binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
@@ -182,7 +182,7 @@ class ScoreFragment : Fragment() {
                 binding?.scoreHeader?.text = getString(R.string.score_half_unlocked_header)
                 binding?.scoreText?.text = getString(R.string.score_half_unlocked_text, model.getProgress(), model.babyName)
             }
-            percentUnlocked in 0.01 .. 0.5 && percentBanned < 0.5 -> {          // Half of the dangers unlocked
+            percentUnlocked in 0.1 .. 0.5 && percentBanned < 0.5 -> {          // Half of the dangers unlocked
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
                 binding?.scoreHeader?.text = getString(R.string.score_first_unlocked_header)
                 binding?.scoreText?.text = getString(R.string.score_first_unlocked_text, model.getProgress(), model.babyName)

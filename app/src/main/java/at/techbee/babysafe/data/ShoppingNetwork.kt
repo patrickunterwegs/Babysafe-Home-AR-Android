@@ -23,19 +23,24 @@ import java.util.*
 enum class ShoppingNetwork(val displayName: String, val countries: List<String>) {
     AMAZON_DE(
         "Amazon.de",
-        listOf("DE", "AT", "CH")
+        //listOf("DE", "AT", "CH")
+        listOf("DE", "AT", "CH", Locale.ROOT.country)
     ),
     BABY_WALZ_AT("Baby-Walz.at",
-        listOf("AT")
+        //listOf("AT")
+        listOf()
     ),
     BABY_WALZ_DE("Baby-Walz.de",
-        listOf("DE")
+        //listOf("DE")
+        listOf()
     ),
     BABY_WALZ_CH("Baby-Walz.ch",
-        listOf("CH")
+        //listOf("CH")
+        listOf()
     ),
     ALIEXPRESS("AliExpress",
-        listOf("DE", "AT", "CH", Locale.ROOT.country)
+        //listOf("DE", "AT", "CH", Locale.ROOT.country)
+        listOf()
     );
 
     companion object {
@@ -59,7 +64,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                 "AT" -> AMAZON_DE
                 "DE" -> AMAZON_DE
                 "CH" -> AMAZON_DE
-                else -> ALIEXPRESS
+                else -> AMAZON_DE
         }
 
         /**
@@ -167,7 +172,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                     model.shoppingCountry = curCountry
 
                     // coming from ChecklistItemAdapter needs to open the link after selecting the shop
-                    babyDanger?.getLink(context, model.shoppingNetwork!!)?.let {
+                    babyDanger?.getLink(model.shoppingNetwork!!)?.let {
                         context.startActivity(Intent(Intent.ACTION_VIEW, it))
                     }
                     // coming from SafetyTipitemAdapter needs to open the link after selecting the shop
