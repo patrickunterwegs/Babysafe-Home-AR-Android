@@ -70,7 +70,11 @@ class SafetyTipDetailActivity : AppCompatActivity() {
     private fun openLinkOrChangeShopDialog(safetyTip: SafetyTip, pos: Int) {
 
         model.shoppingNetwork?.let { shoppingNetwork ->
-            this.startActivity(Intent(Intent.ACTION_VIEW, safetyTip.getShoppingUri(shoppingNetwork, pos).uri))
+            val uri =  safetyTip.getShoppingUri(shoppingNetwork, pos)?.uri
+            if (uri == null)
+                this.recreate()               // shopping network doesn't have the same number of links, restart activity
+            else
+                this.startActivity(Intent(Intent.ACTION_VIEW, uri))
         } ?: ShoppingNetwork.openChangeShopDialog(this, model, safetyTip, pos)
     }
 }

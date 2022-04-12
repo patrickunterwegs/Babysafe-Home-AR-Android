@@ -143,14 +143,18 @@ enum class SafetyTip(
      * @param [shoppingNetwork] for which the link should be returned
      * @param [pos] the position of the link in the list of links
      */
-    fun getShoppingUri(shoppingNetwork: ShoppingNetwork, pos: Int): ShoppingUri {
+    fun getShoppingUri(shoppingNetwork: ShoppingNetwork, pos: Int): ShoppingUri? {
 
-        return when(shoppingNetwork) {
-            ShoppingNetwork.BABY_WALZ_DE -> linkBabyWalzDE[pos]
-            ShoppingNetwork.BABY_WALZ_AT -> linkBabyWalzAT[pos]
-            ShoppingNetwork.BABY_WALZ_CH -> linkBabyWalzCH[pos]
-            ShoppingNetwork.AMAZON_DE -> linkAmazonDE[pos]
-            ShoppingNetwork.ALIEXPRESS -> linkAliExpress[pos]
+        return try {
+            when (shoppingNetwork) {
+                ShoppingNetwork.BABY_WALZ_DE -> linkBabyWalzDE[pos]
+                ShoppingNetwork.BABY_WALZ_AT -> linkBabyWalzAT[pos]
+                ShoppingNetwork.BABY_WALZ_CH -> linkBabyWalzCH[pos]
+                ShoppingNetwork.AMAZON_DE -> linkAmazonDE[pos]
+                ShoppingNetwork.ALIEXPRESS -> linkAliExpress[pos]
+            }
+        } catch (e: IndexOutOfBoundsException) {
+            null
         }
     }
 
@@ -168,7 +172,7 @@ enum class SafetyTip(
         }
         val shoppingUris = mutableListOf<ShoppingUri>()
         for (i in localLinks.indices)  {
-            shoppingUris.add(getShoppingUri(shoppingNetwork, i))
+            getShoppingUri(shoppingNetwork, i)?.let { shoppingUris.add(it) }
         }
         return shoppingUris
     }
