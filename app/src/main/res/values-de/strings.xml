@@ -50,7 +50,7 @@ https://babysafe.techbee.at"</string>
     <string name="intro_info_header">"Willkommen bei Babysafe Home AR"</string>
     <string name="intro_info_text">"Euer kleiner Helfer um euer Zuhause für kleine Wonneproppen sicherer zu machen!"</string>
     <string name="intro_howto_header">"Was muss ich tun?"</string>
-    <string name="intro_howto_text">"Öffne die Kamera über den Button unten und richte sie auf verschiedene Objekte in deinem Zuhause. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Checkliste hinzugefügt. Finde so viele Gefahren wie möglich um alle Badges zu erhalten!"</string>
+    <string name="intro_howto_text">"Öffne die Kamera über den Button und richte sie auf verschiedene Objekte in deinem Zuhause. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Checkliste hinzugefügt. Finde so viele Gefahren wie möglich um alle Badges zu erhalten!"</string>
     <string name="intro_tell_us_baby_name">"Wie nennt ihr euren Wonneproppen?"</string>
     <string name="intro_default_baby_name">"Dein Baby"</string>
     <string name="score_badge_unlocked">"Detection Detective"</string>
