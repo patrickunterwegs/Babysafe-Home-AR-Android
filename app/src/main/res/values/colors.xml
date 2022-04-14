@@ -19,7 +19,7 @@
     <color name="md_theme_light_onBackground">#201A1B</color>
     <color name="md_theme_light_surface">#FFFFFF</color>
     <color name="md_theme_light_onSurface">#201A1B</color>
-    <color name="md_theme_light_surfaceVariant">#F3DEE1</color>
+    <color name="md_theme_light_surfaceVariant">#66F3DEE1</color>
     <color name="md_theme_light_onSurfaceVariant">#514346</color>
     <color name="md_theme_light_outline">#837376</color>
     <color name="md_theme_light_inverseOnSurface">#FAEEEF</color>
@@ -75,7 +75,7 @@
     <color name="md_theme_light_onBackground_yellow">#1C1C16</color>
     <color name="md_theme_light_surface_yellow">#FFFCF3</color>
     <color name="md_theme_light_onSurface_yellow">#1C1C16</color>
-    <color name="md_theme_light_surfaceVariant_yellow">#E6E3D1</color>
+    <color name="md_theme_light_surfaceVariant_yellow">#66E6E3D1</color>
     <color name="md_theme_light_onSurfaceVariant_yellow">#48473A</color>
     <color name="md_theme_light_outline_yellow">#797869</color>
     <color name="md_theme_light_inverseOnSurface_yellow">#F4F0E8</color>
@@ -130,7 +130,7 @@
     <color name="md_theme_light_onBackground_blue">#1B1B1D</color>
     <color name="md_theme_light_surface_blue">#FDFCFF</color>
     <color name="md_theme_light_onSurface_blue">#1B1B1D</color>
-    <color name="md_theme_light_surfaceVariant_blue">#DFE2EB</color>
+    <color name="md_theme_light_surfaceVariant_blue">#66DFE2EB</color>
     <color name="md_theme_light_onSurfaceVariant_blue">#43474E</color>
     <color name="md_theme_light_outline_blue">#73777F</color>
     <color name="md_theme_light_inverseOnSurface_blue">#F1F0F4</color>
@@ -184,7 +184,7 @@
     <color name="md_theme_light_onBackground_green">#1A1C19</color>
     <color name="md_theme_light_surface_green">#FCFDF6</color>
     <color name="md_theme_light_onSurface_green">#1A1C19</color>
-    <color name="md_theme_light_surfaceVariant_green">#DEE4D8</color>
+    <color name="md_theme_light_surfaceVariant_green">#66DEE4D8</color>
     <color name="md_theme_light_onSurfaceVariant_green">#424840</color>
     <color name="md_theme_light_outline_green">#73796F</color>
     <color name="md_theme_light_inverseOnSurface_green">#F1F1EB</color>
@@ -239,7 +239,7 @@
     <color name="md_theme_light_onBackground_contrast">#1A1C19</color>
     <color name="md_theme_light_surface_contrast">#FCFDF6</color>
     <color name="md_theme_light_onSurface_contrast">#202020</color>
-    <color name="md_theme_light_surfaceVariant_contrast">#E3E3E3</color>
+    <color name="md_theme_light_surfaceVariant_contrast">#66E3E3E3</color>
     <color name="md_theme_light_onSurfaceVariant_contrast">#474747</color>
     <color name="md_theme_light_outline_contrast">#787878</color>
     <color name="md_theme_light_inverseOnSurface_contrast">#F1F1EB</color>
