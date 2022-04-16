@@ -36,7 +36,7 @@ class AboutFragment : Fragment() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link_congeso))))
         }
         binding.aboutAppVersion.text = getString(R.string.about_app_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
-        binding.aboutAppCodename.text = getString(R.string.about_app_codename, BuildConfig.versionCodename)
+        //binding.aboutAppCodename.text = getString(R.string.about_app_codename, BuildConfig.versionCodename)
 
         return binding.root
     }
