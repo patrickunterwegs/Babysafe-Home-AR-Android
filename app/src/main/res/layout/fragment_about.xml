@@ -44,6 +44,7 @@
             app:layout_constraintTop_toBottomOf="@+id/about_app_name"
             tools:text="Version 1.0 (1)" />
 
+        <!--
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/about_app_codename"
             android:layout_width="wrap_content"
@@ -56,6 +57,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/about_app_version"
             tools:text="Codename: Babysafe rulz" />
+            -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
@@ -67,7 +69,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/about_app_codename">
+            app:layout_constraintTop_toBottomOf="@id/about_app_version">
 
 
             <LinearLayout
