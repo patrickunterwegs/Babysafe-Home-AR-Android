@@ -52,7 +52,7 @@ https://babysafe.techbee.at"</string>
     <string name="about_app_in_collab_with">"in collaboration with"</string>
     <string name="about_app_version">"Version: %1$s (%2$d)"</string>
     <string name="about_app_codename">"Codename: %1$s"</string>
-    <string name="intro_info_header">"Welcome to Babysafe Home AR"</string>
+    <string name="intro_info_header">"Welcome to\nBabysafe Home AR"</string>
     <string name="intro_info_text">"Your little helper to make your home a safer place for your baby!"</string>
     <string name="intro_howto_header">"How it works"</string>
     <string name="intro_howto_text">"Open the camera view through the button and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock all badges!"</string>

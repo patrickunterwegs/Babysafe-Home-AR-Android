@@ -47,7 +47,7 @@ https://babysafe.techbee.at"</string>
     <string name="about_app_in_collab_with">"in Zusammenarbeit mit"</string>
     <string name="about_app_version">"Version: %1$s (%2$d)"</string>
     <string name="about_app_codename">"Codename: %1$s"</string>
-    <string name="intro_info_header">"Willkommen bei Babysafe Home AR"</string>
+    <string name="intro_info_header">"Willkommen bei\nBabysafe Home AR"</string>
     <string name="intro_info_text">"Euer kleiner Helfer um euer Zuhause für kleine Wonneproppen sicherer zu machen!"</string>
     <string name="intro_howto_header">"Was muss ich tun?"</string>
     <string name="intro_howto_text">"Öffne die Kamera über den Button und richte sie auf verschiedene Objekte in deinem Zuhause. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Checkliste hinzugefügt. Finde so viele Gefahren wie möglich um alle Badges zu erhalten!"</string>
