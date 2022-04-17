@@ -42,7 +42,13 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             holder.featureImage.visibility = View.VISIBLE
         }
 
+        if(model.safetyTipsRead.contains(curTip))
+            holder.tipReadDot.visibility = View.GONE
+
         holder.card.setOnClickListener {
+            model.markSafetyTipAsRead(curTip)
+            holder.tipReadDot.visibility = View.GONE
+
             val intent = Intent(context, SafetyTipDetailActivity::class.java)
             intent.putExtra("curTip", curTip.name)
             val options: ActivityOptionsCompat = ActivityOptionsCompat.makeSceneTransitionAnimation(
@@ -60,6 +66,7 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
         var featureImage: ImageView = itemView.findViewById(R.id.safetytip_item_feature_image)
         var title: TextView = itemView.findViewById(R.id.safetytip_item_title)
         var content: TextView = itemView.findViewById(R.id.safetytip_item_content)
+        var tipReadDot: ImageView = itemView.findViewById(R.id.safetytip_item_dot)
     }
 
     class ListAdapterCallBack : DiffUtil.ItemCallback<SafetyTip>() {

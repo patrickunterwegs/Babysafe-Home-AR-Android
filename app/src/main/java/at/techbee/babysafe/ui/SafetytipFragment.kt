@@ -63,7 +63,7 @@ class SafetytipFragment : Fragment() {
                 System.currentTimeMillis() + TimeUnit.DAYS.toMillis(1)
             scheduleNotification(nextNotification, unlockedPost)
         }
-        model.updateNewSafetyTipRead()
+        model.updateNewSafetyTipSeenOnce()
         safetyTipItemAdapter.submitList(model.safetyTipsUnlocked)
 
     }

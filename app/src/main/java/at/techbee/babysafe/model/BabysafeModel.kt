@@ -28,6 +28,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     val babyDangersCurrentlyDisplayed = MutableLiveData<MutableList<BabyDanger>>(mutableListOf())
 
     lateinit var safetyTipsUnlocked: MutableList<SafetyTip>
+    lateinit var safetyTipsRead: MutableList<SafetyTip>
     var newSafetyTip = MutableLiveData(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
 
     var babyName: String = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_BABY_NAME, null) ?: application.getString(R.string.intro_default_baby_name)
@@ -46,6 +47,8 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         const val PREFS_MODEL_SAFETYTIP_UNLOCK_TIME = "prefsBabysafeModelArticleUnlockTime"
         const val PREFS_MODEL_SAFETYTIPS_UNLOCKED = "prefsBabysafeModelSafetyTipsUnlocked"
         const val PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW = "prefsBabysafeModelSafetyTipsUnlockedNew"
+        const val PREFS_MODEL_SAFETYTIPS_READ = "prefsBabysafeModelSafetyTipsRead"
+
 
         const val UNLOCK_ALL_THRESHOLD = 0.7F
 
@@ -68,6 +71,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         numDangersNotBanned.postValue(getNumDangersNotBanned())
 
         safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
+        safetyTipsRead = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_READ, null)?.toMutableList())
         newSafetyTip.postValue(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
 
         // move banned to the end
@@ -121,6 +125,19 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+
+    /**
+     * Adds a babyDanger to the list of unlocked BabyDangers and updates the StringSet in the Shared Preferences.
+     * Once unlocked, babyDangers are not removed from this list (except on reset)
+     * @param [babyDanger] that should be added ot the list of unlocked BabyDangers
+     */
+    fun markSafetyTipAsRead(safetyTip: SafetyTip) {
+        if (!safetyTipsRead.contains(safetyTip)) {
+            safetyTipsRead.add(safetyTip)
+            prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_READ, SafetyTip.getStringListFromBabySafetyTip(safetyTipsRead)).apply()
+        }
+    }
+
     /**
      * Makes a new article visible if the time has come
      * @return true if a new article was unlocked, else false
@@ -158,6 +175,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_BANNED).apply()
         prefs.edit().remove(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME).apply()
         prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED).apply()
+        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_READ).apply()
         loadFromPrefs()
         unlockArticleIfApplicable()
     }
@@ -168,14 +186,14 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW).apply()
     }
 
-    fun updateNewSafetyTipRead() {
+    fun updateNewSafetyTipSeenOnce() {
         newSafetyTip.postValue(null)
         prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW).apply()
     }
 
     fun getUnlockedProgress() = babyDangersUnlocked.size.toFloat() / BabyDanger.values().size
     fun getBannedProgress() = babyDangersBanned.size.toFloat() / BabyDanger.values().size
-    fun getSafetyTipsProgress() = safetyTipsUnlocked.size.toFloat() / SafetyTip.values().size
+    fun getSafetyTipsProgress() = safetyTipsRead.size.toFloat() / SafetyTip.values().size
 
     fun getNumDangersNotBanned() = babyDangersUnlocked.size - babyDangersBanned.size
 }

@@ -113,7 +113,6 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
             binding?.scoreBadgeUnlockedPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeUnlockedPercent?.text = String.format("%.0f%%", model.getUnlockedProgress()*100)
-            binding?.scoreBadgeUnlocked?.alpha = 0.1F
         }
 
         if(model.babyDangersBanned.size == BabyDanger.values().size) {
@@ -127,10 +126,9 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeBannedSparkle?.cancelAnimation()
             binding?.scoreBadgeBannedPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeBannedPercent?.text = String.format("%.0f%%", model.getBannedProgress()*100)
-            binding?.scoreBadgeBanned?.alpha = 0.1F
         }
 
-        if(model.safetyTipsUnlocked.size == SafetyTip.values().size) {
+        if(model.safetyTipsRead.size == SafetyTip.values().size) {
             binding?.scoreBadgeArticles?.visibility = View.VISIBLE
             binding?.scoreBadgeArticlesPercent?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
@@ -141,7 +139,6 @@ class ScoreFragment : Fragment() {
             binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
             binding?.scoreBadgeArticlesPercent?.visibility = View.VISIBLE
             binding?.scoreBadgeArticlesPercent?.text = String.format("%.0f%%", model.getSafetyTipsProgress()*100)
-            binding?.scoreBadgeArticles?.alpha = 0.1F
         }
 
         if(model.getProgress() == BabysafeModel.MAX_SCORE)
