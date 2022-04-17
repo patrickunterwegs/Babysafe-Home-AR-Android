@@ -32,7 +32,8 @@
             android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/safetytip_item_title"
-            app:srcCompat="@drawable/ic_chevron_right" />
+            app:srcCompat="@drawable/ic_chevron_right"
+            android:importantForAccessibility="no" />
 
         <ImageView
             android:id="@+id/safetytip_item_dot"
@@ -42,7 +43,9 @@
             app:layout_constraintBottom_toBottomOf="@+id/safetytip_item_chevron"
             app:layout_constraintEnd_toStartOf="@+id/safetytip_item_chevron"
             app:layout_constraintTop_toTopOf="@+id/safetytip_item_title"
-            app:srcCompat="@drawable/ic_circle" />
+            app:srcCompat="@drawable/ic_circle"
+            android:importantForAccessibility="no"
+            />
 
         <TextView
             android:id="@+id/safetytip_item_title"
