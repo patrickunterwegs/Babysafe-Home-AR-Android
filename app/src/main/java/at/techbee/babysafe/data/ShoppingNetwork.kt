@@ -24,7 +24,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
     AMAZON_DE(
         "Amazon.de",
         //listOf("DE", "AT", "CH")
-        listOf("DE", "AT", "CH", Locale.ROOT.country)
+        listOf("DE", "AT", "CH")
     ),
     BABY_WALZ_AT("Baby-Walz.at",
         //listOf("AT")
@@ -40,7 +40,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
     ),
     ALIEXPRESS("AliExpress",
         //listOf("DE", "AT", "CH", Locale.ROOT.country)
-        listOf()
+        listOf(Locale.ROOT.country)
     );
 
     companion object {
