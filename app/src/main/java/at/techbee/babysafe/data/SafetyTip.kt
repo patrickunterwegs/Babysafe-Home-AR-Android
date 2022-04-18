@@ -13,6 +13,7 @@ enum class SafetyTip(
     private val linkAliExpress: List<ShoppingUri>,
     private val linkAmazonDE: List<ShoppingUri>,
     private val linkAmazonFR: List<ShoppingUri>,
+    private val linkAmazonIT: List<ShoppingUri>,
     private val linkBabyWalzAT: List<ShoppingUri>,
     private val linkBabyWalzDE: List<ShoppingUri>,
     private val linkBabyWalzCH: List<ShoppingUri>
@@ -27,6 +28,7 @@ enum class SafetyTip(
             ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://amzn.to/37C29OL")),
             ShoppingUri(R.string.tip_electricity_link_non_eu, Uri.parse("https://amzn.to/3uBopBL")),
         ),
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -51,6 +53,7 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
         emptyList()
     ),
     BABY_PRISON(
@@ -72,12 +75,14 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
         emptyList()
     ),
     BETA(
         R.string.tip_beta_title,
         R.string.tip_beta_text,
         null,
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -157,6 +162,7 @@ enum class SafetyTip(
                 ShoppingNetwork.BABY_WALZ_CH -> linkBabyWalzCH[pos]
                 ShoppingNetwork.AMAZON_DE -> linkAmazonDE[pos]
                 ShoppingNetwork.AMAZON_FR -> linkAmazonFR[pos]
+                ShoppingNetwork.AMAZON_IT -> linkAmazonIT[pos]
                 ShoppingNetwork.ALIEXPRESS -> linkAliExpress[pos]
             }
         } catch (e: IndexOutOfBoundsException) {
@@ -175,6 +181,7 @@ enum class SafetyTip(
             ShoppingNetwork.BABY_WALZ_CH -> linkBabyWalzCH
             ShoppingNetwork.AMAZON_DE -> linkAmazonDE
             ShoppingNetwork.AMAZON_FR -> linkAmazonFR
+            ShoppingNetwork.AMAZON_IT -> linkAmazonIT
             ShoppingNetwork.ALIEXPRESS -> linkAliExpress
         }
         val shoppingUris = mutableListOf<ShoppingUri>()
