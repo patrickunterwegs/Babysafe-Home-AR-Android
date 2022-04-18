@@ -122,7 +122,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                     locales.add(Locale("", country))
                 }
             }
-            return locales.toList()
+            return locales.sortedBy { it.displayCountry }.toList()
         }
 
         /**
