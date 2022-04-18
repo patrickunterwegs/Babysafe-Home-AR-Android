@@ -24,7 +24,11 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
     AMAZON_DE(
         "Amazon.de",
         //listOf("DE", "AT", "CH")
-        listOf("DE", "AT", "CH")
+        listOf("DE", "AT", "CH", "LU", "BE")
+    ),
+    AMAZON_FR(
+        "Amazon.fr",
+        listOf("FR", "CH", "BE", "LU")
     ),
     BABY_WALZ_AT("Baby-Walz.at",
         //listOf("AT")
@@ -61,10 +65,13 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
          * @return a default shopping network for a specific country or a fallsback shopping network
          */
         fun getDefaultShoppingNetwork(context: Context) = when(getDefaultShoppingCountry(context)) {
-                "AT" -> AMAZON_DE
-                "DE" -> AMAZON_DE
-                "CH" -> AMAZON_DE
-                else -> AMAZON_DE
+            "AT" -> AMAZON_DE
+            "DE" -> AMAZON_DE
+            "CH" -> AMAZON_DE
+            "FR" -> AMAZON_FR
+            "BE" -> AMAZON_FR
+            "LU" -> AMAZON_FR
+            else -> ALIEXPRESS
         }
 
         /**

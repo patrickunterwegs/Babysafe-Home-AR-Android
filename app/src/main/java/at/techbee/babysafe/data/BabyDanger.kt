@@ -20,6 +20,7 @@ enum class BabyDanger(
     val image: Int,
     private val linkAliExpress: Uri?,
     private val linkAmazonDE: Uri?,
+    private val linkAmazonFR: Uri?,
     private val linkBabyWalzAT: Int?,
     private val linkBabyWalzDE: Int?,
     private val linkBabyWalzCH: Int?
@@ -31,6 +32,7 @@ enum class BabyDanger(
         R.drawable.ic_electric_shock,
         Uri.parse("https://s.click.aliexpress.com/e/_9v3rR1"),
         Uri.parse("https://amzn.to/3urWwM5"),
+        Uri.parse("https://amzn.to/3EslRZY"),
         null,
         null,
         null
@@ -42,6 +44,7 @@ enum class BabyDanger(
         R.drawable.ic_drown,
         Uri.parse("https://s.click.aliexpress.com/e/_A2MrGT"),
         Uri.parse("https://amzn.to/3xjb2Yu"),
+        Uri.parse("https://amzn.to/36mt6ps"),
         null,
         null,
         null
@@ -53,6 +56,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_AWRwCr"),
         Uri.parse("https://amzn.to/3JtFEc0"),
+        Uri.parse("https://amzn.to/3jO9nCh"),
         null,
         null,
         null
@@ -66,6 +70,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     FURNITURE_EDGE(
@@ -75,6 +80,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_ATl7vH"),
         Uri.parse("https://amzn.to/3KtcV8T"),
+        Uri.parse("https://amzn.to/3Md7BH3"),
         null,
         null,
         null
@@ -86,6 +92,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_ALZLZH"),
         Uri.parse("https://amzn.to/3JtBwc0"),
+        Uri.parse("https://amzn.to/3rA31KX"),
         null,
         null,
         null
@@ -95,6 +102,7 @@ enum class BabyDanger(
         R.string.danger_plant_poison_title,
         R.string.danger_plant_poison_text,
         R.drawable.ic_poison,
+        null,
         null,
         null,
         null,
@@ -110,6 +118,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     PLANT_SOIL(
@@ -119,6 +128,7 @@ enum class BabyDanger(
         R.drawable.ic_poison,
         Uri.parse("https://amzn.to/3jprGxm"),                         // no AliExpress product!!!
         Uri.parse("https://amzn.to/3jprGxm"),
+        Uri.parse("https://amzn.to/3jprGxm"),                             // no Amazon FR link, pointing to Amazon DE!
         null,
         null,
         null
@@ -130,6 +140,7 @@ enum class BabyDanger(
         R.drawable.ic_suffocation,
         Uri.parse("https://s.click.aliexpress.com/e/_ALZLZH"),
         Uri.parse("https://amzn.to/3KuEwq6"),
+        Uri.parse("https://amzn.to/37kEP8J"),
         null,
         null,
         null
@@ -141,6 +152,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://s.click.aliexpress.com/e/_AtR09Z"),
         Uri.parse("https://amzn.to/3E0x5EP"),
+        Uri.parse("https://amzn.to/37kFjM5"),
         null,
         null,
         null
@@ -152,6 +164,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://s.click.aliexpress.com/e/_AYrbWP"),
         Uri.parse("https://amzn.to/3DWJv0p"),
+        Uri.parse("https://amzn.to/3JRtYA8"),
         null,
         null,
         null
@@ -163,6 +176,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_AYkDmR"),
         Uri.parse("https://amzn.to/3O3IBDG"),
+        Uri.parse("https://amzn.to/3EvMOvF"),
         null,
         null,
         null
@@ -174,6 +188,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_AtHMrz"),
         Uri.parse("https://amzn.to/3LX13Mn"),
+        Uri.parse("https://amzn.to/3EmCZjJ"),
         null,
         null,
         null
@@ -185,6 +200,7 @@ enum class BabyDanger(
         R.drawable.ic_general_danger,
         Uri.parse("https://s.click.aliexpress.com/e/_9xX5WX"),
         Uri.parse("https://amzn.to/3us0uEt"),
+        Uri.parse("https://amzn.to/3rAtg3X"),
         null,
         null,
         null
@@ -196,6 +212,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_AX0RiP"),
         Uri.parse("https://amzn.to/3usE06m"),
+        Uri.parse("https://amzn.to/36qHb5s"),
         null,
         null,
         null
@@ -207,6 +224,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_AK66fN"),
         Uri.parse("https://amzn.to/3uqZbWk"),
+        Uri.parse("https://amzn.to/3Oi1wuF"),
         null,
         null,
         null
@@ -218,6 +236,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://s.click.aliexpress.com/e/_9fyCuX"),
         Uri.parse("https://amzn.to/3LQdsSo"),
+        Uri.parse("https://amzn.to/3vqdytx"),
         null,
         null,
         null
@@ -229,6 +248,7 @@ enum class BabyDanger(
         R.drawable.ic_poison,
         Uri.parse("https://s.click.aliexpress.com/e/_Ad2u1D"),
         Uri.parse("https://amzn.to/3v0uTc0"),
+        Uri.parse("https://amzn.to/36ocwpp"),
         null,
         null,
         null
@@ -240,6 +260,7 @@ enum class BabyDanger(
         R.drawable.ic_poison,
         Uri.parse("https://s.click.aliexpress.com/e/_AYOmND"),
         Uri.parse("https://amzn.to/3E00ZJ1"),
+        Uri.parse("https://amzn.to/3OijOfs"),
         null,
         null,
         null
@@ -251,6 +272,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_9RGrp9"),
         Uri.parse("https://amzn.to/3v0uBSs"),
+        Uri.parse("https://amzn.to/3voaRZn"),
         null,
         null,
         null
@@ -262,6 +284,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://amzn.to/3JuB39H"),            // No AliExpress Product!
         Uri.parse("https://amzn.to/3JuB39H"),
+        Uri.parse("https://amzn.to/3JSAsib"),
         null,
         null,
         null
@@ -273,6 +296,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://s.click.aliexpress.com/e/_AkNyFV"),
         Uri.parse("https://amzn.to/3DX6FUm"),
+        Uri.parse("https://amzn.to/3uRDYoY"),
         null,
         null,
         null
@@ -286,6 +310,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     CANDLE(
@@ -295,6 +320,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://s.click.aliexpress.com/e/_A7ofYx"),
         Uri.parse("https://amzn.to/3usDipI"),
+        Uri.parse("https://amzn.to/3jMhlvw"),
         null,
         null,
         null
@@ -304,6 +330,7 @@ enum class BabyDanger(
         R.string.danger_hair_title,
         R.string.danger_hair_text,
         R.drawable.ic_hurt,
+        null,
         null,
         null,
         null,
@@ -319,6 +346,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     DISHWASHER(
@@ -328,6 +356,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://s.click.aliexpress.com/e/_ALZLZH"),
         Uri.parse("https://amzn.to/3DZZnPt"),
+        Uri.parse("https://amzn.to/3EqJYI8"),
         null,
         null,
         null
@@ -339,6 +368,7 @@ enum class BabyDanger(
         R.drawable.ic_electric_shock,
         Uri.parse("https://s.click.aliexpress.com/e/_9I0Vlz"),
         Uri.parse("https://amzn.to/35YYNoN"),
+        Uri.parse("https://amzn.to/3ryyzBb"),
         null,
         null,
         null
@@ -350,6 +380,7 @@ enum class BabyDanger(
         R.drawable.ic_drown,
         Uri.parse("https://s.click.aliexpress.com/e/_9ijPoj"),
         Uri.parse("https://amzn.to/3rbRD7W"),
+        Uri.parse("https://amzn.to/3uQF2cq"),
         null,
         null,
         null
@@ -361,6 +392,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_98SBAX"),
         Uri.parse("https://amzn.to/3uqRf7y"),
+        Uri.parse("https://amzn.to/3Eq6D7z"),
         null,
         null,
         null
@@ -370,6 +402,7 @@ enum class BabyDanger(
         R.string.danger_bag_title,
         R.string.danger_bag_text,
         R.drawable.ic_suffocation,
+        null,
         null,
         null,
         null,
@@ -385,6 +418,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     SMALL_ITEMS(
@@ -392,6 +426,7 @@ enum class BabyDanger(
         R.string.danger_smallitems_title,
         R.string.danger_smallitems_text,
         R.drawable.ic_suffocation,
+        null,
         null,
         null,
         null,
@@ -407,6 +442,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     CUTLERY(
@@ -416,6 +452,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_APauDD"),
         Uri.parse("https://amzn.to/3E70H3m"),
+        Uri.parse("https://amzn.to/3xvcGq6"),
         null,
         null,
         null
@@ -429,6 +466,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     MIRROR(
@@ -438,6 +476,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://s.click.aliexpress.com/e/_99ezSJ"),
         Uri.parse("https://amzn.to/3JzPSrK"),
+        Uri.parse("https://amzn.to/3vpvC6P"),
         null,
         null,
         null
@@ -449,6 +488,7 @@ enum class BabyDanger(
         R.drawable.ic_burn,
         Uri.parse("https://s.click.aliexpress.com/e/_ArtoJz"),
         Uri.parse("https://amzn.to/3v9UNKu"),
+        Uri.parse("https://amzn.to/3Me0XAa"),
         null,
         null,
         null
@@ -460,6 +500,7 @@ enum class BabyDanger(
         R.drawable.ic_hurt,
         Uri.parse("https://amzn.to/3xfRqEu"),                // no AliExpress Product!!!
         Uri.parse("https://amzn.to/3xfRqEu"),
+        Uri.parse("https://amzn.to/3Elnicx"),
         null,
         null,
         null
@@ -543,6 +584,7 @@ enum class BabyDanger(
             //ShoppingNetwork.BABY_WALZ_DE -> linkBabyWalzDE
             //ShoppingNetwork.BABY_WALZ_CH -> linkBabyWalzCH
             ShoppingNetwork.AMAZON_DE -> linkAmazonDE
+            ShoppingNetwork.AMAZON_FR -> linkAmazonFR
             ShoppingNetwork.ALIEXPRESS -> linkAliExpress
             else -> linkAmazonDE
         }
