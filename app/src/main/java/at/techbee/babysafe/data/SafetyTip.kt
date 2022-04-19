@@ -15,6 +15,7 @@ enum class SafetyTip(
     private val linkAmazonFR: List<ShoppingUri>,
     private val linkAmazonIT: List<ShoppingUri>,
     private val linkAmazonES: List<ShoppingUri>,
+    private val linkAmazonUK: List<ShoppingUri>,
     private val linkBabyWalzAT: List<ShoppingUri>,
     private val linkBabyWalzDE: List<ShoppingUri>,
     private val linkBabyWalzCH: List<ShoppingUri>
@@ -29,6 +30,7 @@ enum class SafetyTip(
             ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://amzn.to/37C29OL")),
             ShoppingUri(R.string.tip_electricity_link_non_eu, Uri.parse("https://amzn.to/3uBopBL")),
         ),
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -57,6 +59,7 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
         emptyList()
     ),
     BABY_PRISON(
@@ -80,12 +83,14 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
         emptyList()
     ),
     BETA(
         R.string.tip_beta_title,
         R.string.tip_beta_text,
         null,
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -169,6 +174,7 @@ enum class SafetyTip(
                 ShoppingNetwork.AMAZON_FR -> linkAmazonFR[pos]
                 ShoppingNetwork.AMAZON_IT -> linkAmazonIT[pos]
                 ShoppingNetwork.AMAZON_ES -> linkAmazonES[pos]
+                ShoppingNetwork.AMAZON_UK -> linkAmazonUK[pos]
                 ShoppingNetwork.ALIEXPRESS -> linkAliExpress[pos]
             }
         } catch (e: IndexOutOfBoundsException) {
@@ -189,6 +195,7 @@ enum class SafetyTip(
             ShoppingNetwork.AMAZON_FR -> linkAmazonFR
             ShoppingNetwork.AMAZON_IT -> linkAmazonIT
             ShoppingNetwork.AMAZON_ES -> linkAmazonES
+            ShoppingNetwork.AMAZON_UK -> linkAmazonUK
             ShoppingNetwork.ALIEXPRESS -> linkAliExpress
         }
         val shoppingUris = mutableListOf<ShoppingUri>()
