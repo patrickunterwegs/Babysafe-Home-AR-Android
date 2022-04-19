@@ -11,8 +11,8 @@ android {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 32
-        versionCode 1000011
-        versionName "1.00.00-b11"
+        versionCode 1000012
+        versionName "1.00.00-b12"
         buildConfigField "String", "versionCodename", "\"SK shops on Amazon!\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
