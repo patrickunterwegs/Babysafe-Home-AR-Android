@@ -68,7 +68,7 @@
                     android:importantForAccessibility="no"/>
 
                 <TextView
-                    android:id="@+id/score_badge_unlocked_percent"
+                    android:id="@+id/score_badge_unlocked_score"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:gravity="center"
@@ -78,7 +78,7 @@
                     app:layout_constraintEnd_toEndOf="@id/score_badge_unlocked_shadow"
                     app:layout_constraintStart_toStartOf="@id/score_badge_unlocked_shadow"
                     app:layout_constraintTop_toTopOf="@id/score_badge_unlocked_shadow"
-                    tools:text="23 %" />
+                    tools:text="23/40" />
 
 
                 <TextView
@@ -136,7 +136,7 @@
 
 
                 <TextView
-                    android:id="@+id/score_badge_banned_percent"
+                    android:id="@+id/score_badge_banned_score"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:gravity="center"
@@ -146,7 +146,8 @@
                     app:layout_constraintEnd_toEndOf="@id/score_badge_banned_shadow"
                     app:layout_constraintStart_toStartOf="@id/score_badge_banned_shadow"
                     app:layout_constraintTop_toTopOf="@id/score_badge_banned_shadow"
-                    tools:text="23 %" />
+                    tools:text="23/40" />
+
 
                 <TextView
                     android:id="@+id/score_banned_text"
@@ -203,7 +204,7 @@
                     android:importantForAccessibility="no"/>
 
                 <TextView
-                    android:id="@+id/score_badge_articles_percent"
+                    android:id="@+id/score_badge_articles_score"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:gravity="center"
@@ -213,7 +214,7 @@
                     app:layout_constraintEnd_toEndOf="@id/score_badge_articles_shadow"
                     app:layout_constraintStart_toStartOf="@id/score_badge_articles_shadow"
                     app:layout_constraintTop_toTopOf="@id/score_badge_articles_shadow"
-                    tools:text="23 %" />
+                    tools:text="2/10" />
 
                 <TextView
                     android:id="@+id/score_badge_articles_text"

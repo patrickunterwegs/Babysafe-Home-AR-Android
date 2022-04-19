@@ -2,6 +2,8 @@ package at.techbee.babysafe.ui
 
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.text.SpannableString
+import android.text.style.RelativeSizeSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -104,41 +106,41 @@ class ScoreFragment : Fragment() {
 
         if(model.babyDangersUnlocked.size == BabyDanger.values().size) {
             binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
-            binding?.scoreBadgeUnlockedPercent?.visibility = View.INVISIBLE
+            binding?.scoreBadgeUnlockedScore?.visibility = View.INVISIBLE
             binding?.scoreBadgeUnlockedSparkle?.playAnimation()
             binding?.scoreBadgeUnlocked?.alpha = 1.0F
         }
         else {
             binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
             binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
-            binding?.scoreBadgeUnlockedPercent?.visibility = View.VISIBLE
-            binding?.scoreBadgeUnlockedPercent?.text = String.format("%.0f%%", model.getUnlockedProgress()*100)
+            binding?.scoreBadgeUnlockedScore?.visibility = View.VISIBLE
+            binding?.scoreBadgeUnlockedScore?.text = getSpannableForPoints(model.babyDangersUnlocked.count(), BabyDanger.values().size)
         }
 
         if(model.babyDangersBanned.size == BabyDanger.values().size) {
             binding?.scoreBadgeBanned?.visibility = View.VISIBLE
-            binding?.scoreBadgeBannedPercent?.visibility = View.INVISIBLE
+            binding?.scoreBadgeBannedScore?.visibility = View.INVISIBLE
             binding?.scoreBadgeBannedSparkle?.playAnimation()
             binding?.scoreBadgeBanned?.alpha = 1.0F
         }
         else {
             binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
             binding?.scoreBadgeBannedSparkle?.cancelAnimation()
-            binding?.scoreBadgeBannedPercent?.visibility = View.VISIBLE
-            binding?.scoreBadgeBannedPercent?.text = String.format("%.0f%%", model.getBannedProgress()*100)
+            binding?.scoreBadgeBannedScore?.visibility = View.VISIBLE
+            binding?.scoreBadgeBannedScore?.text = getSpannableForPoints(model.babyDangersBanned.count(), BabyDanger.values().size)
         }
 
         if(model.safetyTipsRead.size == SafetyTip.values().size) {
             binding?.scoreBadgeArticles?.visibility = View.VISIBLE
-            binding?.scoreBadgeArticlesPercent?.visibility = View.INVISIBLE
+            binding?.scoreBadgeArticlesScore?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesSparkle?.playAnimation()
             binding?.scoreBadgeArticles?.alpha = 1.0F
         }
         else {
             binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
             binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
-            binding?.scoreBadgeArticlesPercent?.visibility = View.VISIBLE
-            binding?.scoreBadgeArticlesPercent?.text = String.format("%.0f%%", model.getSafetyTipsProgress()*100)
+            binding?.scoreBadgeArticlesScore?.visibility = View.VISIBLE
+            binding?.scoreBadgeArticlesScore?.text = getSpannableForPoints(model.safetyTipsUnlocked.count(), SafetyTip.values().size)
         }
 
         if(model.getProgress() == BabysafeModel.MAX_SCORE)
@@ -249,5 +251,14 @@ class ScoreFragment : Fragment() {
                 binding?.scoreRainbow?.playAnimation()
             }
         }
+    }
+
+    /**
+     * create spannable to make the total points smaller (from indexOf("/")), the actual points stay in he normal size
+     */
+    private fun getSpannableForPoints(points: Int, total: Int): SpannableString {
+        val text = SpannableString("$points/$total")
+        text.setSpan(RelativeSizeSpan(0.7f), text.indexOf("/"), text.length, 0)
+        return text
     }
 }
