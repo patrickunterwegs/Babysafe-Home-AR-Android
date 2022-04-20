@@ -21,6 +21,24 @@ enum class SafetyTip(
     private val linkBabyWalzDE: List<ShoppingUri>,
     private val linkBabyWalzCH: List<ShoppingUri>
     ) {
+    WISHLIST(
+        R.string.tip_wishlist_title,
+        R.string.tip_wishlist_text,
+        R.drawable.img_wishlist,
+        listOf(),
+        listOf(
+            ShoppingUri(R.string.tip_wishlist_link, Uri.parse("https://www.amazon.de/baby-reg?tag=techbee03-21")),
+        ),
+        emptyList(),
+        emptyList(),
+        emptyList(),
+        emptyList(),
+        emptyList(),
+        emptyList(),
+        emptyList(),
+        emptyList()
+    ),
+
     ELECTRICITY(
         R.string.tip_electricity_title,
         R.string.tip_electricity_text,
