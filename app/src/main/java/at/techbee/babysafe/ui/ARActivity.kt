@@ -43,7 +43,6 @@ class ARActivity :
     private lateinit var binding: ActivityArBinding
     private lateinit var model: BabysafeModel
     private lateinit var checklistItemAdapter: ChecklistItemAdapter
-    private var currentDetectedObjectList = listOf<BabyDanger>()
 
     private var cameraPermissionDeniedDialog: AlertDialog? = null
 
@@ -85,10 +84,48 @@ class ARActivity :
         binding.arChecklistRecycler.setHasFixedSize(false)
         checklistItemAdapter = ChecklistItemAdapter(this, model)
         binding.arChecklistRecycler.adapter = checklistItemAdapter
-        //binding.arChecklistRecycler.scheduleLayoutAnimation()
+
 
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), PERMISSION_REQUEST_CAMERA)
+
+        model.babyDangers.observe(this) {
+            val curList = it.filter { babyDanger -> babyDanger.isCurDetected }
+            if(curList.isNotEmpty()) {
+
+                //checklistItemAdapter.submitList(null)
+                //binding.arChecklistRecycler.removeAllViewsInLayout()   // WORKAROUND: detecting different objects in a row completely messes up layout (overlay!)
+                checklistItemAdapter.submitList(curList)
+                //checklistItemAdapter.notifyDataSetChanged()    // workaround as otherwise adapter won't refresh the view correctly
+                BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_EXPANDED
+                //binding.arChecklistRecycler.scheduleLayoutAnimation()
+            }
+        }
+
+        model.unlockedProgress.observe(this) { unlockProgress ->
+            //Show a dialog to allow the user to unlock all dangers once 70 % is reached.
+            if(!unlockAllDialogShownInSession     // show dialog only once per session
+                && unlockProgress in BabysafeModel.UNLOCK_ALL_THRESHOLD.. 0.99F ) {
+
+                MaterialAlertDialogBuilder(this)
+                    .setView(R.layout.dialog_unlock_all)
+                    .setPositiveButton(R.string.checklist_unlock_button) { _, _ ->
+                        model.unlockAllBabyDangers()
+                    }
+                    .setNeutralButton(R.string.cancel, null)
+                    .show()
+
+                unlockAllDialogShownInSession = true
+            }
+        }
+
+        model.newDangerDetected.observe(this) {
+            if(it) {
+                Toast.makeText(this, R.string.ar_toast_new_dangers_unlocked, Toast.LENGTH_SHORT).show()
+                model.newDangerDetected.value = false
+            }
+        }
+
 
         binding.arClose.setOnClickListener {
             onBackPressed()
@@ -142,39 +179,6 @@ class ARActivity :
         super.onResume()
         startCameraXSource()
 
-        model.babyDangersCurrentlyDisplayed.observe(this) {
-
-            if(it.isNullOrEmpty())
-                return@observe
-
-            if(!currentDetectedObjectList.containsAll(it)) {
-                currentDetectedObjectList = it
-
-                if(ignoreUnlocked && model.babyDangersUnlocked.containsAll(it)) {
-                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
-                    checklistItemAdapter.submitList(it)
-                }
-                else if(ignoreBanned && model.babyDangersBanned.containsAll(it)) {
-                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
-                    checklistItemAdapter.submitList(it)
-                } else {
-                    checklistItemAdapter.submitList(null)
-                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HIDDEN
-                    checklistItemAdapter.submitList(it)
-                    BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_HALF_EXPANDED
-                    binding.arChecklistRecycler.scheduleLayoutAnimation()
-                    it.forEach { unlockedBabyDanger ->
-                        model.udpateDangerUnlocked(unlockedBabyDanger)
-                    }
-                }
-                showUnlockAllIfApplicable()
-                checklistItemAdapter.notifyDataSetChanged()    // workaround as otherwise adapter won't refresh the view correctly
-                //cameraXSource?.stop()
-            } else {
-                // if the same objects are detected, we show the collapsed bottom sheet
-                BottomSheetBehavior.from(binding.arBottomSheet).state = BottomSheetBehavior.STATE_COLLAPSED
-            }
-        }
 
         BottomSheetBehavior.from(binding.arBottomSheet).addBottomSheetCallback(object: BottomSheetBehavior.BottomSheetCallback() {
             override fun onStateChanged(bottomSheet: View, newState: Int) {
@@ -191,10 +195,13 @@ class ARActivity :
                         binding.arDragDownText.visibility = View.VISIBLE
                     }
                     BottomSheetBehavior.STATE_COLLAPSED -> {
-                        binding.arDragUp.visibility = View.VISIBLE
-                        binding.arDragUpText.visibility = View.VISIBLE
+                        binding.arDragUp.visibility = View.GONE
+                        binding.arDragUpText.visibility = View.GONE
                         binding.arDragDown.visibility = View.GONE
                         binding.arDragDownText.visibility = View.GONE
+                        model.resetCurDetected()
+                        checklistItemAdapter.submitList(null)
+                        binding.arChecklistRecycler.removeAllViewsInLayout()   // WORKAROUND: detecting different objects in a row completely messes up layout (overlay!)
                     }
                     else -> {
                         binding.arDragUp.visibility = View.VISIBLE
@@ -214,7 +221,6 @@ class ARActivity :
     override fun onPause() {
         super.onPause()
         cameraXSource?.stop()
-        model.babyDangersCurrentlyDisplayed.removeObservers(this)
     }
 
     override fun onDestroy() {
@@ -247,36 +253,22 @@ class ARActivity :
         binding.arGraphicOverlay.setCameraInfo(cameraXSource!!)
         binding.arGraphicOverlay.clear()
         Log.v(TAG, "Number of object been detected: " + results.size)
-        val babyDangers = mutableListOf<BabyDanger>()
+
         results.forEach { detectedObject ->
             if(detectedObject.labels.isEmpty())
                 return@forEach
 
             detectedObject.labels.forEach { label ->
-                babyDangers.addAll(BabyDanger.getDangersForObjectId(label.index))
+                model.unlockDangersForObjectId(label.index, ignoreBanned)
             }
 
             val animator = ObjectDotAnimator(binding.arGraphicOverlay)
             val graphic = ObjectDotGraphic(binding.arGraphicOverlay, detectedObject, animator)
-
-            if(babyDangers.isNotEmpty())                      // only show the dot if we recognized an object that we actually know
+            if(detectedObject.labels.any { BabyDanger.getAllPossibleObjectIds().contains(it.index) })                      // only show the dot if we recognized an object that we actually know
                 binding.arGraphicOverlay.add(graphic)
             //animator.start()
         }
-        if(model.babyDangersCurrentlyDisplayed.value?.containsAll(babyDangers) == false
-            || BottomSheetBehavior.from(binding.arBottomSheet).state == BottomSheetBehavior.STATE_COLLAPSED
-            || BottomSheetBehavior.from(binding.arBottomSheet).state == BottomSheetBehavior.STATE_HIDDEN) {                    // only if NOT all baby dangers are contained in the currently displayed list OR if the bottom sheet is hidden, we will update it
 
-                // move banned dangers to the end
-            val currentBabyDangersBanned = model.babyDangersBanned.filter { babyDangers.contains(it) }
-            babyDangers.removeAll(currentBabyDangersBanned)
-            babyDangers.addAll(currentBabyDangersBanned)
-
-            if(!model.babyDangersUnlocked.containsAll(babyDangers))                                         // Show a Toast if new Dangers were unlocked!
-                Toast.makeText(this, R.string.ar_toast_new_dangers_unlocked, Toast.LENGTH_SHORT).show()
-
-            model.babyDangersCurrentlyDisplayed.postValue(babyDangers)
-        }
             /*
         graphicOverlay!!.add(
             InferenceInfoGraphic(
@@ -284,7 +276,7 @@ class ARActivity :
             )
         )
          */
-
+        model.babyDangers.postValue(model.babyDangers.value)
         binding.arGraphicOverlay.postInvalidate()
     }
 
@@ -336,27 +328,5 @@ class ARActivity :
                 .setPositiveButton(R.string.close) { _, _ ->
                     startCameraXSource()
                 }.show()
-    }
-
-    /**
-     * Show a dialog to allow the user to unlock all dangers once 70 % is reached.
-     */
-    private fun showUnlockAllIfApplicable() {
-
-        if(!unlockAllDialogShownInSession     // show dialog only once per session
-            && model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat() in BabysafeModel.UNLOCK_ALL_THRESHOLD.. 0.99F ) {
-
-            MaterialAlertDialogBuilder(this)
-                .setView(R.layout.dialog_unlock_all)
-                .setPositiveButton(R.string.checklist_unlock_button) { _, _ ->
-                    BabyDanger.values().forEach {
-                        model.udpateDangerUnlocked(it)
-                    }
-                }
-                .setNeutralButton(R.string.cancel, null)
-                .show()
-
-            unlockAllDialogShownInSession = true
-        }
     }
 }

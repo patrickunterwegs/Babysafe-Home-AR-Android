@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Transformations
 import androidx.preference.PreferenceManager
 import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
@@ -21,14 +22,22 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     private val prefs: SharedPreferences = application.getSharedPreferences(PREFS_MODEL, Context.MODE_PRIVATE)
 
-    var numDangersNotBanned = MutableLiveData(0)
+    var babyDangers: MutableLiveData<MutableList<BabyDanger>> = MutableLiveData(BabyDanger.values().toMutableList())
+    var safetyTips: MutableLiveData<MutableList<SafetyTip>> = MutableLiveData(SafetyTip.values().toMutableList())
 
-    lateinit var babyDangersUnlocked: MutableList<BabyDanger>
-    lateinit var babyDangersBanned: MutableList<BabyDanger>
-    val babyDangersCurrentlyDisplayed = MutableLiveData<MutableList<BabyDanger>>(mutableListOf())
+    var unlockedProgress = Transformations.map(babyDangers) { allDangers ->
+        allDangers.filter { it.isUnlocked }.size.toFloat() / BabyDanger.values().size.toFloat()
+    }
+    var bannedProgress = Transformations.map(babyDangers) { allDangers ->
+        allDangers.filter { it.isBanned }.size.toFloat() / BabyDanger.values().size.toFloat()
+    }
+    var safetyTipsProgress = Transformations.map(safetyTips) { allSafetyTips ->
+        allSafetyTips.filter { it.isRead }.size.toFloat() / SafetyTip.values().size.toFloat()
+    }
 
-    lateinit var safetyTipsUnlocked: MutableList<SafetyTip>
-    lateinit var safetyTipsRead: MutableList<SafetyTip>
+    var newDangerDetected = MutableLiveData(false)
+
+
     var newSafetyTip = MutableLiveData(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
 
     var babyName: String = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_BABY_NAME, null) ?: application.getString(R.string.intro_default_baby_name)
@@ -66,89 +75,71 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      */
     fun loadFromPrefs() {
         // load Danger status
-        babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, setOf("POWER"))?.toMutableList())
-        babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
-        numDangersNotBanned.postValue(getNumDangersNotBanned())
+        val babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, setOf("POWER"))?.toMutableList())
+        val babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
 
-        safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
-        safetyTipsRead = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_READ, null)?.toMutableList())
+        babyDangers.value?.forEach { danger ->
+            if(babyDangersUnlocked.contains(danger))
+                danger.isUnlocked = true
+            if(babyDangersBanned.contains(danger))
+                danger.isBanned = true
+        }
+        babyDangers.value?.sortBy { it.isBanned }
+
+        val safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
+        val safetyTipsRead = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_READ, null)?.toMutableList())
+
+        safetyTips.value?.forEach { tip ->
+            if(safetyTipsUnlocked.contains(tip))
+                tip.isUnlocked = true
+            if(safetyTipsRead.contains(tip))
+                tip.isRead = true
+        }
+
         newSafetyTip.postValue(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
-
-        // move banned to the end
-        babyDangersUnlocked.sortBy { babyDangersBanned.contains(it) }
 
         // Shopping Network
         shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
         shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
         shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
+
+        // notify observers
+        safetyTips.postValue(safetyTips.value)
+        babyDangers.value?.sortBy { it.isBanned }
+        babyDangers.postValue(babyDangers.value)
     }
 
 
-    /**
-     * @return A weighted score based on babyDangersBanned, babyDangersUnlocked and articlesUnlocked
-     */
-    fun getProgress(): Int {
-        val startScore = 0.1F * MAX_SCORE
-        val maxScoreBanned = 0.4F * MAX_SCORE
-        val maxScoreUnlocked = 0.25F * MAX_SCORE
-        val maxScoreArticles = 0.25F * MAX_SCORE
-
-        return (startScore +
-                getUnlockedProgress()*maxScoreUnlocked +
-                getBannedProgress()*maxScoreBanned +
-                getSafetyTipsProgress()*maxScoreArticles
-                ).toInt()
+    fun saveBabyDangers() {
+        val unlocked = babyDangers.value?.filter { it.isUnlocked }
+        val banned = babyDangers.value?.filter { it.isBanned }
+        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, BabyDanger.getStringListFromBabyDangers(unlocked)).apply()
+        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, BabyDanger.getStringListFromBabyDangers(banned)).apply()
+        babyDangers.postValue(babyDangers.value)
     }
 
-    /**
-     * Adds or removes a babyDanger from the list and updates the StringSet in the Shared Preferences
-     * @param [babyDanger] that should be added or removed from the list of banned babyDangers
-     * @param [isAdded] if true, the item is added to the list, otherwise removed
-     */
-    fun udpateDangerBanned(babyDanger: BabyDanger, isAdded: Boolean) {
-        if (isAdded && !babyDangersBanned.contains(babyDanger))
-            babyDangersBanned.add(babyDanger)
-        else
-            babyDangersBanned.remove(babyDanger)
-        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, BabyDanger.getStringListFromBabyDangers(babyDangersBanned)).apply()
+    fun saveSafetyTips() {
+        val unlocked = safetyTips.value?.filter { it.isUnlocked }
+        val read = safetyTips.value?.filter { it.isRead }
+
+        prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(unlocked)).apply()
+        prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_READ, SafetyTip.getStringListFromBabySafetyTip(read)).apply()
+
+        safetyTips.postValue(safetyTips.value)
     }
 
-    /**
-     * Adds a babyDanger to the list of unlocked BabyDangers and updates the StringSet in the Shared Preferences.
-     * Once unlocked, babyDangers are not removed from this list (except on reset)
-     * @param [babyDanger] that should be added ot the list of unlocked BabyDangers
-     */
-    fun udpateDangerUnlocked(babyDanger: BabyDanger) {
-        if (!babyDangersUnlocked.contains(babyDanger)) {
-            babyDangersUnlocked.add(babyDanger)
-            prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, BabyDanger.getStringListFromBabyDangers(babyDangersUnlocked)).apply()
-        }
-    }
-
-
-    /**
-     * Adds a babyDanger to the list of unlocked BabyDangers and updates the StringSet in the Shared Preferences.
-     * Once unlocked, babyDangers are not removed from this list (except on reset)
-     * @param [babyDanger] that should be added ot the list of unlocked BabyDangers
-     */
-    fun markSafetyTipAsRead(safetyTip: SafetyTip) {
-        if (!safetyTipsRead.contains(safetyTip)) {
-            safetyTipsRead.add(safetyTip)
-            prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_READ, SafetyTip.getStringListFromBabySafetyTip(safetyTipsRead)).apply()
-        }
-    }
 
     /**
      * Makes a new article visible if the time has come
      * @return true if a new article was unlocked, else false
      */
     fun unlockArticleIfApplicable(): Boolean {
-        if (prefs.getLong(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME, 0L) < System.currentTimeMillis() && safetyTipsUnlocked.size < SafetyTip.values().size) {
+        if (prefs.getLong(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME, 0L) < System.currentTimeMillis() && safetyTipsProgress.value?:0f < 1.0) {
 
             val next = getNextSafetyTipToUnlock()
-            if(next != null && !safetyTipsUnlocked.contains(next)) {
-                safetyTipsUnlocked.add(0, next)
-                prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(safetyTipsUnlocked)).apply()
+            if(next?.isUnlocked == false) {
+                next.isUnlocked = true
+                saveSafetyTips()
             }
 
             val nextUnlockTime = if (BuildConfig.DEBUG)
@@ -165,9 +156,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun getNextSafetyTipToUnlock(): SafetyTip? {
-        val remaining = SafetyTip.values().toMutableList()
-        remaining.removeAll(safetyTipsUnlocked)
-        return remaining.firstOrNull()
+        safetyTips.value?.forEach {
+            if(!it.isUnlocked)
+                return it
+        }
+        return null
     }
 
     fun resetAll() {
@@ -181,19 +174,43 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun unlockAllSafetyTips() {
-        safetyTipsUnlocked = SafetyTip.values().toMutableList()
-        prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(safetyTipsUnlocked)).apply()
+        safetyTips.value?.forEach { it.isUnlocked = true }
+        saveSafetyTips()
         prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW).apply()
     }
 
-    fun updateNewSafetyTipSeenOnce() {
-        newSafetyTip.postValue(null)
-        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW).apply()
+    fun unlockAllBabyDangers() {
+        babyDangers.value?.forEach { it.isUnlocked = true }
+        saveBabyDangers()
     }
 
-    fun getUnlockedProgress() = babyDangersUnlocked.size.toFloat() / BabyDanger.values().size
-    fun getBannedProgress() = babyDangersBanned.size.toFloat() / BabyDanger.values().size
-    fun getSafetyTipsProgress() = safetyTipsRead.size.toFloat() / SafetyTip.values().size
+    /**
+     *
+     * @param [objectId] of the object as detected by the image detector
+     */
+    fun unlockDangersForObjectId(objectId: Int, ignoreBanned: Boolean) {
+        babyDangers.value?.forEach { babyDanger ->
+            if (babyDanger.objectIds.contains(objectId)) {
 
-    fun getNumDangersNotBanned() = babyDangersUnlocked.size - babyDangersBanned.size
+                if(ignoreBanned && babyDanger.isBanned)
+                    return@forEach
+
+                if(!babyDanger.isUnlocked) {
+                    babyDanger.isUnlocked = true
+                    newDangerDetected.postValue(true)
+                }
+                if(!babyDanger.isNewInSession && !babyDanger.isCurDetected) {
+                    babyDanger.isNewInSession = true
+                    babyDanger.isCurDetected = true
+                    saveBabyDangers()
+                }
+            }
+        }
+    }
+
+    fun resetCurDetected() {
+        babyDangers.value?.forEach {
+            it.isCurDetected = false
+        }
+    }
 }

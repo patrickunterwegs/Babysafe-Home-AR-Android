@@ -27,7 +27,11 @@ enum class BabyDanger(
     private val linkAmazonNL: Uri?,
     private val linkBabyWalzAT: Int?,
     private val linkBabyWalzDE: Int?,
-    private val linkBabyWalzCH: Int?
+    private val linkBabyWalzCH: Int?,
+    var isUnlocked: Boolean = false,
+    var isBanned: Boolean = false,
+    var isCurDetected: Boolean = false,
+    var isNewInSession: Boolean = false
     ) {
     POWER(
         listOf(255),
@@ -683,6 +687,12 @@ enum class BabyDanger(
                     foundDangers.add(babyDanger)
             }
             return foundDangers
+        }
+
+        fun getAllPossibleObjectIds(): Set<Int> {
+            val objectIds = mutableSetOf<Int>()
+            values().forEach { objectIds.addAll(it.objectIds) }
+            return objectIds
         }
 
         /**

@@ -19,7 +19,9 @@ enum class SafetyTip(
     private val linkAmazonNL: List<ShoppingUri>,
     private val linkBabyWalzAT: List<ShoppingUri>,
     private val linkBabyWalzDE: List<ShoppingUri>,
-    private val linkBabyWalzCH: List<ShoppingUri>
+    private val linkBabyWalzCH: List<ShoppingUri>,
+    var isUnlocked: Boolean = false,
+    var isRead: Boolean = false
     ) {
     WISHLIST(
         R.string.tip_wishlist_title,

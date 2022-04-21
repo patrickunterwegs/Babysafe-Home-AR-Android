@@ -24,7 +24,12 @@ class ScoreFragment : Fragment() {
 
     private var _binding: FragmentScoreBinding? = null
     private val model: BabysafeModel by activityViewModels()
-    private var lastProgress = 0
+    private var lastScore = 0
+    private var curScore = 0
+
+    private var unlockedProgress: Float? = null
+    private var bannedProgress: Float? = null
+    private var safetyTipProgress: Float? = null
 
 
     // This property is only valid between onCreateView and
@@ -37,16 +42,16 @@ class ScoreFragment : Fragment() {
         override fun onTick(millisUntilFinished: Long) {
             val millisPassed = (countdowntime - millisUntilFinished).toFloat()
             val tickPercent = (millisPassed/countdowntime)
-            val progressDiff = if(model.getProgress()-lastProgress < 0) 1 else model.getProgress()-lastProgress
-            val progressBase = if(model.getProgress()-lastProgress < 0) 0 else lastProgress
+            val progressDiff = if(curScore-lastScore < 0) 1 else curScore-lastScore
+            val progressBase = if(curScore-lastScore < 0) 0 else lastScore
             val tickProgress = progressBase + progressDiff * tickPercent
             binding?.scoreProgressbarNum?.text = tickProgress.toInt().toString()
             binding?.scoreProgressbar?.setProgressCompat(tickProgress.toInt(), true)
         }
         override fun onFinish() {
-            binding?.scoreProgressbarNum?.text = model.getProgress().toString()
-            binding?.scoreProgressbar?.setProgressCompat(model.getProgress(), true)
-            lastProgress = model.getProgress()
+            binding?.scoreProgressbarNum?.text = curScore.toString()
+            binding?.scoreProgressbar?.setProgressCompat(curScore, true)
+            lastScore = curScore
         }
     }
 
@@ -57,13 +62,58 @@ class ScoreFragment : Fragment() {
     ): View {
 
         _binding = FragmentScoreBinding.inflate(inflater, container, false)
-        lastProgress = model.getProgress()
-
-        progressTimer.start()
-        if(model.getProgress() != 0)
-            binding?.scoreFireworks?.playAnimation()
 
         setUpCheatModes()
+
+        model.unlockedProgress.observe(viewLifecycleOwner) {
+            if (it == 1.0f) {
+                binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
+                binding?.scoreBadgeUnlockedScore?.visibility = View.INVISIBLE
+                binding?.scoreBadgeUnlockedSparkle?.playAnimation()
+                binding?.scoreBadgeUnlocked?.alpha = 1.0F
+            } else {
+                binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
+                binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
+                binding?.scoreBadgeUnlockedScore?.visibility = View.VISIBLE
+                binding?.scoreBadgeUnlockedScore?.text = getSpannableForPoints(model.babyDangers.value?.filter { dangers -> dangers.isUnlocked }?.size ?: 0, BabyDanger.values().size)
+            }
+            unlockedProgress = it
+            updateScore()
+        }
+
+        model.bannedProgress.observe(viewLifecycleOwner) {
+            if(it == 1.0f) {
+                binding?.scoreBadgeBanned?.visibility = View.VISIBLE
+                binding?.scoreBadgeBannedScore?.visibility = View.INVISIBLE
+                binding?.scoreBadgeBannedSparkle?.playAnimation()
+                binding?.scoreBadgeBanned?.alpha = 1.0F
+            }
+            else {
+                binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
+                binding?.scoreBadgeBannedSparkle?.cancelAnimation()
+                binding?.scoreBadgeBannedScore?.visibility = View.VISIBLE
+                binding?.scoreBadgeBannedScore?.text = getSpannableForPoints(model.babyDangers.value?.filter { dangers -> dangers.isBanned }?.size ?:0, BabyDanger.values().size)
+            }
+            bannedProgress = it
+            updateScore()
+        }
+
+        model.safetyTipsProgress.observe(viewLifecycleOwner) {
+            if(it == 1.0f) {
+                binding?.scoreBadgeArticles?.visibility = View.VISIBLE
+                binding?.scoreBadgeArticlesScore?.visibility = View.INVISIBLE
+                binding?.scoreBadgeArticlesSparkle?.playAnimation()
+                binding?.scoreBadgeArticles?.alpha = 1.0F
+            }
+            else {
+                binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
+                binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
+                binding?.scoreBadgeArticlesScore?.visibility = View.VISIBLE
+                binding?.scoreBadgeArticlesScore?.text = getSpannableForPoints(model.safetyTips.value?.filter { dangers -> dangers.isRead }?.size ?:0, SafetyTip.values().size)
+            }
+            safetyTipProgress = it
+            updateScore()
+        }
 
         return binding!!.root
     }
@@ -71,128 +121,6 @@ class ScoreFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         model.loadFromPrefs()
-        if(lastProgress != model.getProgress() && model.getProgress() != 0) {
-            progressTimer.start()
-            binding?.scoreFireworks?.playAnimation()
-        }
-
-
-        // add some randomness to not sparkle synchronously
-        binding?.scoreBadgeUnlockedSparkle?.speed = 0.95F
-        binding?.scoreBadgeBannedSparkle?.speed = 1F
-        binding?.scoreBadgeArticlesSparkle?.speed = 0.9F
-
-        binding?.scoreBadgeUnlockedSparkle?.progress = 0F
-        binding?.scoreBadgeBannedSparkle?.progress = 0F
-        binding?.scoreBadgeArticlesSparkle?.progress = 0F
-        binding?.scoreStarblast?.progress = 0F
-
-        /* REVEAL EFFECT */
-        /*
-        ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
-            level = (model.getUnlockedProgress() * 10000).toInt()
-            binding?.scoreBadgeUnlocked?.setImageDrawable(this)
-        }
-        ClipDrawable(binding?.scoreBadgeBanned?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
-            level = (model.getBannedProgress() * 10000).toInt()
-            binding?.scoreBadgeBanned?.setImageDrawable(this)
-
-        }
-        ClipDrawable(binding?.scoreBadgeArticles?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
-            level = (model.getSafetyTipsProgress() * 10000).toInt()
-            binding?.scoreBadgeArticles?.setImageDrawable(this)
-        }
-         */
-
-        if(model.babyDangersUnlocked.size == BabyDanger.values().size) {
-            binding?.scoreBadgeUnlocked?.visibility = View.VISIBLE
-            binding?.scoreBadgeUnlockedScore?.visibility = View.INVISIBLE
-            binding?.scoreBadgeUnlockedSparkle?.playAnimation()
-            binding?.scoreBadgeUnlocked?.alpha = 1.0F
-        }
-        else {
-            binding?.scoreBadgeUnlocked?.visibility = View.INVISIBLE
-            binding?.scoreBadgeUnlockedSparkle?.cancelAnimation()
-            binding?.scoreBadgeUnlockedScore?.visibility = View.VISIBLE
-            binding?.scoreBadgeUnlockedScore?.text = getSpannableForPoints(model.babyDangersUnlocked.count(), BabyDanger.values().size)
-        }
-
-        if(model.babyDangersBanned.size == BabyDanger.values().size) {
-            binding?.scoreBadgeBanned?.visibility = View.VISIBLE
-            binding?.scoreBadgeBannedScore?.visibility = View.INVISIBLE
-            binding?.scoreBadgeBannedSparkle?.playAnimation()
-            binding?.scoreBadgeBanned?.alpha = 1.0F
-        }
-        else {
-            binding?.scoreBadgeBanned?.visibility = View.INVISIBLE
-            binding?.scoreBadgeBannedSparkle?.cancelAnimation()
-            binding?.scoreBadgeBannedScore?.visibility = View.VISIBLE
-            binding?.scoreBadgeBannedScore?.text = getSpannableForPoints(model.babyDangersBanned.count(), BabyDanger.values().size)
-        }
-
-        if(model.safetyTipsRead.size == SafetyTip.values().size) {
-            binding?.scoreBadgeArticles?.visibility = View.VISIBLE
-            binding?.scoreBadgeArticlesScore?.visibility = View.INVISIBLE
-            binding?.scoreBadgeArticlesSparkle?.playAnimation()
-            binding?.scoreBadgeArticles?.alpha = 1.0F
-        }
-        else {
-            binding?.scoreBadgeArticles?.visibility = View.INVISIBLE
-            binding?.scoreBadgeArticlesSparkle?.cancelAnimation()
-            binding?.scoreBadgeArticlesScore?.visibility = View.VISIBLE
-            binding?.scoreBadgeArticlesScore?.text = getSpannableForPoints(model.safetyTipsUnlocked.count(), SafetyTip.values().size)
-        }
-
-        if(model.getProgress() == BabysafeModel.MAX_SCORE)
-            binding?.scoreStarblast?.playAnimation()
-        else
-            binding?.scoreStarblast?.cancelAnimation()
-
-
-        binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
-        binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, model.getProgress(), model.babyName)
-
-        val percentUnlocked = model.babyDangersUnlocked.size.toFloat() / BabyDanger.values().size.toFloat()
-        val percentBanned =  model.babyDangersBanned.size.toFloat() / BabyDanger.values().size.toFloat()
-
-        when {
-            model.babyDangersUnlocked.size == BabyDanger.values().size && model.babyDangersBanned.size == BabyDanger.values().size -> {   // all dangers unlocked and banned
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_king)
-                binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
-                binding?.scoreText?.text = getString(R.string.score_all_banned_text, model.getProgress(), model.babyName)
-            }
-            /* percentBanned == 1.0F -> {          // All of the dangers banned
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
-                binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
-                binding?.scoreText?.text = getString(R.string.score_all_banned_header, model.getProgress(), model.babyName)
-            } */
-            percentBanned in 0.5 .. 0.99 -> {          // Half of the dangers banned
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_hero)
-                binding?.scoreHeader?.text = getString(R.string.score_half_banned_header)
-                binding?.scoreText?.text = getString(R.string.score_half_banned_text, model.getProgress(), model.babyName)
-            }
-            percentUnlocked == 1.0F -> {          // All dangers unlocked
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_posing)
-                binding?.scoreHeader?.text = getString(R.string.score_all_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_all_unlocked_text, model.getProgress(), model.babyName)
-            }
-            percentUnlocked in 0.5 .. 0.99 -> {          // Half of the dangers unlocked
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_flying)
-                binding?.scoreHeader?.text = getString(R.string.score_half_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_half_unlocked_text, model.getProgress(), model.babyName)
-            }
-            percentUnlocked in 0.1 .. 0.5 && percentBanned < 0.5 -> {          // Half of the dangers unlocked
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
-                binding?.scoreHeader?.text = getString(R.string.score_first_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_first_unlocked_text, model.getProgress(), model.babyName)
-            }
-            else ->  {                // No dangers unlocked
-                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_phone)
-                binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, model.getProgress(), model.babyName)
-            }
-        }
-        binding?.scoreBottomImage?.visibility = View.VISIBLE
     }
 
 
@@ -214,9 +142,7 @@ class ScoreFragment : Fragment() {
             if(cheatUnlockAllCount < 10)
                 cheatUnlockAllCount++
             else {
-                BabyDanger.values().forEach {
-                    model.udpateDangerUnlocked(it)
-                }
+                model.unlockAllBabyDangers()
                 Toast.makeText(context, "Cheater!", Toast.LENGTH_SHORT).show()
             }
         }
@@ -260,5 +186,109 @@ class ScoreFragment : Fragment() {
         val text = SpannableString("$points/$total")
         text.setSpan(RelativeSizeSpan(0.7f), text.indexOf("/"), text.length, 0)
         return text
+    }
+
+    private fun updateScore() {
+
+        if(curScore == getScore())
+            return   // we continue only when all values are set by the observers
+
+        curScore = getScore() ?: return
+
+        if(lastScore != curScore && curScore != 0) {
+            progressTimer.start()
+            binding?.scoreFireworks?.playAnimation()
+        }
+
+        // add some randomness to not sparkle synchronously
+        binding?.scoreBadgeUnlockedSparkle?.speed = 0.95F
+        binding?.scoreBadgeBannedSparkle?.speed = 1F
+        binding?.scoreBadgeArticlesSparkle?.speed = 0.9F
+
+        binding?.scoreBadgeUnlockedSparkle?.progress = 0F
+        binding?.scoreBadgeBannedSparkle?.progress = 0F
+        binding?.scoreBadgeArticlesSparkle?.progress = 0F
+        binding?.scoreStarblast?.progress = 0F
+
+        /* REVEAL EFFECT */
+        /*
+        ClipDrawable(binding?.scoreBadgeUnlocked?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getUnlockedProgress() * 10000).toInt()
+            binding?.scoreBadgeUnlocked?.setImageDrawable(this)
+        }
+        ClipDrawable(binding?.scoreBadgeBanned?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getBannedProgress() * 10000).toInt()
+            binding?.scoreBadgeBanned?.setImageDrawable(this)
+
+        }
+        ClipDrawable(binding?.scoreBadgeArticles?.drawable, Gravity.BOTTOM, ClipDrawable.VERTICAL).apply {
+            level = (model.getSafetyTipsProgress() * 10000).toInt()
+            binding?.scoreBadgeArticles?.setImageDrawable(this)
+        }
+         */
+
+        if(curScore == BabysafeModel.MAX_SCORE)
+            binding?.scoreStarblast?.playAnimation()
+        else
+            binding?.scoreStarblast?.cancelAnimation()
+
+
+        binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
+        binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, curScore, model.babyName)
+
+        when {
+            model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0 == 1.0f -> {   // all dangers unlocked and banned
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_king)
+                binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
+                binding?.scoreText?.text = getString(R.string.score_all_banned_text, curScore, model.babyName)
+            }
+            /* percentBanned == 1.0F -> {          // All of the dangers banned
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
+                binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
+                binding?.scoreText?.text = getString(R.string.score_all_banned_header, score, model.babyName)
+            } */
+            model.bannedProgress.value?:0f in 0.5 .. 0.99 -> {          // Half of the dangers banned
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_hero)
+                binding?.scoreHeader?.text = getString(R.string.score_half_banned_header)
+                binding?.scoreText?.text = getString(R.string.score_half_banned_text, curScore, model.babyName)
+            }
+            model.unlockedProgress.value?:0f == 1.0F -> {          // All dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_posing)
+                binding?.scoreHeader?.text = getString(R.string.score_all_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_all_unlocked_text, curScore, model.babyName)
+            }
+            model.unlockedProgress.value?:0f in 0.5 .. 0.99 -> {          // Half of the dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_flying)
+                binding?.scoreHeader?.text = getString(R.string.score_half_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_half_unlocked_text, curScore, model.babyName)
+            }
+            model.unlockedProgress.value?:0f in 0.1 .. 0.5 -> {          // Half of the dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
+                binding?.scoreHeader?.text = getString(R.string.score_first_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_first_unlocked_text, curScore, model.babyName)
+            }
+            else ->  {                // No dangers unlocked
+                binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_phone)
+                binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
+                binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, curScore, model.babyName)
+            }
+        }
+        binding?.scoreBottomImage?.visibility = View.VISIBLE
+    }
+
+    /**
+     * @return A weighted score based on babyDangersBanned, babyDangersUnlocked and articlesUnlocked
+     */
+    private fun getScore(): Int? {
+
+        if(unlockedProgress == null || bannedProgress == null || safetyTipProgress == null)
+            return null
+
+        val scoreStart = 0.1F * BabysafeModel.MAX_SCORE
+        val scoreUnlocked = 0.25F * BabysafeModel.MAX_SCORE * unlockedProgress!!
+        val scoreBanned = 0.4F * BabysafeModel.MAX_SCORE * bannedProgress!!
+        val scoreTips = 0.25F * BabysafeModel.MAX_SCORE * safetyTipProgress!!
+
+        return (scoreStart + scoreUnlocked + scoreBanned + scoreTips).toInt()
     }
 }

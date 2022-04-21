@@ -122,18 +122,20 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        model.numDangersNotBanned.observe(this) {
-            if(it == 0)
+        model.babyDangers.observe(this) { babyDangers ->
+            val unlockedAndBanned = babyDangers.filter { it.isUnlocked && !it.isBanned }
+            if(unlockedAndBanned.isEmpty())
                 binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.removeBadge()
             else
-                binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.orCreateBadge?.number = it
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_CHECKLIST)?.orCreateBadge?.number = unlockedAndBanned.size
         }
 
-        model.newSafetyTip.observe(this) {
-            if(it.isNullOrEmpty())
+        model.safetyTips.observe(this) { safetyTips ->
+            val unlockedAndUnread = safetyTips.filter {  it.isUnlocked && !it.isRead }
+            if(unlockedAndUnread.isEmpty())
                 binding.mainToolbarTabs.getTabAt(TAB_INDEX_TIPS)?.removeBadge()
             else
-                binding.mainToolbarTabs.getTabAt(TAB_INDEX_TIPS)?.orCreateBadge
+                binding.mainToolbarTabs.getTabAt(TAB_INDEX_TIPS)?.orCreateBadge?.number = unlockedAndUnread.size
         }
     }
 
@@ -142,7 +144,6 @@ class MainActivity : AppCompatActivity() {
         handleIntentExtras()
 
         model.loadFromPrefs()
-        model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
         model.newSafetyTip.postValue(model.newSafetyTip.value)
     }
 

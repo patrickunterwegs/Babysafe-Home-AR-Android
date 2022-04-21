@@ -55,7 +55,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
             context.startActivity(curBabyDanger.getShareIntent(context, model.babyName, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
         }
 
-        holder.card.isChecked = model.babyDangersBanned.contains(curBabyDanger)
+        holder.card.isChecked = curBabyDanger.isBanned
         if(holder.card.isChecked)
             holder.thumbsup.visibility = View.VISIBLE
         else
@@ -72,10 +72,11 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
                 holder.thumbsup.visibility = View.GONE
 
             //holder.checkbox.isChecked = holder.card.isChecked
-            if(model.babyDangersBanned.isEmpty())
+            if(model.bannedProgress.value == 0f)
                 showFirstDangerBannedDialog()
-            model.udpateDangerBanned(curBabyDanger, holder.card.isChecked)
-            model.numDangersNotBanned.postValue(model.getNumDangersNotBanned())
+            curBabyDanger.isBanned = !curBabyDanger.isBanned
+            model.babyDangers.value = model.babyDangers.value    // notify observers
+            model.saveBabyDangers()
         }
 
         //holder.checkboxImage.setImageResource(curBabyDanger.image)
@@ -99,7 +100,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
     class ListAdapterCallBack : DiffUtil.ItemCallback<BabyDanger>() {
         override fun areItemsTheSame(oldItem: BabyDanger, newItem: BabyDanger) = oldItem == newItem
-        override fun areContentsTheSame(oldItem: BabyDanger, newItem: BabyDanger) = oldItem == newItem
+        override fun areContentsTheSame(oldItem: BabyDanger, newItem: BabyDanger) = oldItem == newItem && oldItem.isUnlocked == newItem.isUnlocked && oldItem.isBanned == newItem.isBanned && oldItem.isCurDetected == newItem.isCurDetected && oldItem.isNewInSession == newItem.isNewInSession
     }
 
     private fun showFirstDangerBannedDialog() {

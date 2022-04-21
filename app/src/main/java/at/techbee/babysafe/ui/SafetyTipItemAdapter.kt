@@ -42,11 +42,12 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
             holder.featureImage.visibility = View.VISIBLE
         }
 
-        if(model.safetyTipsRead.contains(curTip))
+        if(curTip.isRead)
             holder.tipReadDot.visibility = View.GONE
 
         holder.card.setOnClickListener {
-            model.markSafetyTipAsRead(curTip)
+            curTip.isRead = true
+            model.saveSafetyTips()
             holder.tipReadDot.visibility = View.GONE
 
             val intent = Intent(context, SafetyTipDetailActivity::class.java)
