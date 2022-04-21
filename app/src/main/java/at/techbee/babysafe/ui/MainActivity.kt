@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
 import androidx.viewpager2.adapter.FragmentStateAdapter
+import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.ShoppingNetwork
 import at.techbee.babysafe.databinding.ActivityMainBinding
@@ -73,7 +74,7 @@ class MainActivity : AppCompatActivity() {
 
 
         binding.mainPager.adapter = object : FragmentStateAdapter(this) {
-            override fun getItemCount(): Int = 4
+            override fun getItemCount(): Int = if(BuildConfig.DEBUG) 4 else 3
 
             override fun createFragment(position: Int): Fragment {
                 return when(position) {

@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
 import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.data.SafetyTip
@@ -63,7 +64,8 @@ class ScoreFragment : Fragment() {
 
         _binding = FragmentScoreBinding.inflate(inflater, container, false)
 
-        setUpCheatModes()
+        if(BuildConfig.DEBUG)
+            setUpCheatModes()
 
         model.unlockedProgress.observe(viewLifecycleOwner) {
             if (it == 1.0f) {
