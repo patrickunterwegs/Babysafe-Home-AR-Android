@@ -1,14 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name" translatable="false"></string>
+    <string name="about_app_copyright" translatable="false"></string>
+    <string name="transition_safety_tip" translatable="false"></string>
+
     <!-- Strings used for fragments for navigation -->
     <string name="close">"Schließen"</string>
     <string name="save">"Speichern"</string>
     <string name="cancel">"Schließen"</string>
+    <string name="back">"Zurück"</string>
     <string name="share">"Teilen"</string>
     <string name="info">"Info"</string>
-    <string name="more">"Mehr"</string>
-    <string name="back">"Zurück"</string>
-    <string name="cont1nue">"Weiter"</string>
     <string name="settings">"Einstellungen"</string>
+    <string name="more">"Mehr"</string>
+    <string name="cont1nue">"Weiter"</string>
     <string name="open_link">"Link öffnen"</string>
     <string name="start_ar_view">"Kamera starten"</string>
     <string name="main_tab_intro">"Intro"</string>
@@ -19,24 +24,17 @@
     <string name="about_tab_libraries">"Libraries"</string>
     <string name="about_tab_attributions">"Nennungen"</string>
     <string name="about_tab_thanks">"Dank"</string>
-
-    <string name="about_app">"App"</string>
-    <string name="about_app_info">"App Info"</string>
-    <string name="about_legal_support">"Rechtliches &amp; Support"</string>
-    <string name="about_technical_support">"Technischer Support"</string>
-    <string name="about_privacy_policy">"Datenschutzerklärung"</string>
-
     <string name="ar_drag_handle">"Nach oben/unten ziehen"</string>
     <string name="ar_found_dangers">"Gefundene Gefahren"</string>
     <string name="ar_ignore_banned">"Gebannte Gefahren ignorieren"</string>
     <string name="ar_ignore_unlocked">"Entsperrte Gefahren ignorieren"</string>
     <string name="ar_toast_new_dangers_unlocked">"Neue Gefahren freigeschaltet!"</string>
     <string name="ar_ignore_banned_message">"Wenn du diese Optionen aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, dessen Gefahr bereits freigeschalten wurde bzw. dessen Gefahren bereits als gebannt markiert wurden."</string>
-    <string name="ar_camera">AR Kamera</string>
-    <string name="settings_camera">Kamera</string>
-    <string name="links">Links</string>
+    <string name="ar_camera">"AR Kamera"</string>
+    <string name="settings_camera">"Kamera"</string>
     <string name="share_brought_to_you_by">"Bereitgestellt von Babysafe Home AR:
 https://babysafe.techbee.at"</string>
+    <string name="share_subject" translatable="false"></string>
     <string name="share_app_subject">"Probiere mal Babysafe Home AR!"</string>
     <string name="share_app_text">"Schau mal, welche App ich gefunden habe: *Babysafe Home AR*!
 Sie kann dir dabei helfen dein Zuahause sicherer für dein Baby zu machen!
@@ -76,7 +74,6 @@ Babysafe Home AR"</string>
     <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter Babysafe Home AR-Superheld! Schaue in den Tipps-Tab für weitere Empfehlungen!"</string>
     <string name="checklist_item_buy">"Kaufen"</string>
     <string name="checklist_unlock_button">"Freischalten"</string>
-    <string name="checklist_tap_to_ban">Tippe auf die Karten um die Gefahren als gebannt zu markieren!</string>
     <string name="checklist_dialog_first_banned_title">"Erste Gefahr gebannt!"</string>
     <string name="checklist_dialog_first_banned_message">"Super! Du hast die erste Gefahr für %1$s als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!
 Übrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!"</string>
@@ -93,8 +90,8 @@ Babysafe Home AR"</string>
     <string name="dialog_shop_select_message">"Babysafe Home AR gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:"</string>
     <string name="dialog_shop_select_message2">"Falls Produkte in deinem bevorzugten Shop nicht verfügbar sind, empfehlen wir eventuell Produkte aus anderen Stores."</string>
     <string name="dialog_shop_select_country">"Land"</string>
-    <string name="dialog_shop_select_shop">"Shop"</string>
     <string name="dialog_shop_country_world">"Welt"</string>
+    <string name="dialog_shop_select_shop">"Shop"</string>
     <string name="menu_main_bottombar_about">"Über"</string>
     <string name="menu_main_bottombar_support">"Hilfe/Support"</string>
     <string name="menu_main_bottombar_disclaimer">"Haftungsausschluss"</string>
@@ -111,12 +108,13 @@ Babysafe Home AR"</string>
     <string name="attributions_header">"Zuschreibungen/Nennungen"</string>
     <string name="attributions_text">"Diese App verwendet freie und lizenzierte Grafiken/Animationen. Auf dieser Seite wollen wir die Künstler hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden."</string>
     <string name="attributions_lottie_animations_text">"Diese App verwendet öffentlich verfügbare Animationen aus der Lottie Library."</string>
-    <string name="libraries_header">Bibliotheken</string>
-    <string name="libraries_text">Diese App verwendet freie und quelloffene Code-Bibliotheken. Auf dieser Seite wollen wir die Entwickler und Projekte hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden.</string>
     <string name="attributions_graphics">"Grafiken"</string>
     <string name="attributions_graphics_text">"Diese App verwendet lizenzierte Grafiken von freepik und den tollen Grafiken von @catalyststuff
 https://www.freepik.com/catalyststuff"</string>
     <string name="attributions_animations">"Animationen"</string>
+    <string name="attributions_lottie_animations_startblast" translatable="false"></string>
+    <string name="attributions_lottie_animations_rainbow" translatable="false"></string>
+    <string name="attributions_lottie_animations_confetti" translatable="false"></string>
     <string name="danger_power_title">"Steckdosensicherungen anbringen"</string>
     <string name="danger_power_text">"Baby- und Kinderfinger passen genau in die Löcher der Steckdose. Daher besteht eine besonder Gefahr eines tötlichen Stromschlags. Verwende Steckdosensicherungen, die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesicherten Steckdosen bei euch Zuhause."</string>
     <string name="danger_toiletwater_title">"WC-Deckel verschließen"</string>
@@ -124,7 +122,7 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="danger_furniture_tipover_title">"Kippsicherung für Möbelstücke anbringen"</string>
     <string name="danger_furniture_tipover_text">"Wenn die Kleinen mobil werden, versuchen sie sich überall fest zu halten und rauf zu klettern. Möbelstücke können dadurch umkippen und auf %1$s fallen. Eine Kippsicherung für Möbel kann das Schlimmste verhindern. Auch große Geräte, wie z.B. ein TV-Gerät könnten umkippen und auf %1$s fallen. Versuche auch diese mit Hilfe des Kippschutzes zu sichern."</string>
     <string name="danger_furniture_fallingof_title">"Tischdecken entfernen"</string>
-    <string name="danger_furniture_fallingof_text">"Bei den ersten Gehversuchen wird %1$s sich an allem festhalten was nicht niet- und nagelfest ist. Gerade Tischdecken sind sehr gefährlich, da die Kleinen sich nicht nur an den herunterfallenden Gegenständen verletzen können, sondern sich beispielsweise auch mit der heißen Suppe verbrühen können. Verzichte daher auf Tischdecken und kontrolliere welche Gegenstände %1$s beim herunterfallen verletzen könnten."</string>
+    <string name="danger_furniture_fallingof_text">"Bei den ersten Gehversuchen wird %1$s sich an allem festhalten was nicht niet- und nagelfest ist. Gerade Tischdecken sind sehr gefährlich, da die Kleinen sich nicht nur an den herunterfallenden Gegenständen verletzen können, sondern sich beispielsweise auch mit der heißen Suppe verbrühen können. Verzichte daher auf Tischdecken und kontrolliere welche Gegenstände %1$s beim Herunterfallen verletzen könnten."</string>
     <string name="danger_furniture_edges_title">"Ecken und Kanten schützen"</string>
     <string name="danger_furniture_edges_text">"Die kleinen Turnmäuse können sich beim Gehenlernen oder beim Spielen schnell den Kopf an Ecken und Kanten anstoßen. Damit es zu keiner Verletzung kommt, verwendet einen Ecken- und/oder Kantenschutz."</string>
     <string name="danger_furniture_drawer_title">"Schubladen versperren"</string>
@@ -197,8 +195,6 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="danger_mirror_text">"Spiegeln oder Glasplatten stellen vor allem dann eine große Gefahr dar, wenn diese brechen. Damit sich %1$s nicht an den Splitern verletzt, kannst du beim Kauf schon darauf achten, dass du bruchsichere Spiegel kaufst. Vor allem für das Kinderzimmer sind diese besser geeignet. Wenn du auf Nummer sicher gehen willst, kannst du auch bestehende Spiegeln oder Glasflächen mit einer speziellen Folie überziehen."</string>
     <string name="danger_fireplace_title">"Feuerstellen absichern"</string>
     <string name="danger_fireplace_text">"Um %1$s vor Verbrennungen durch einen Kamin oder eine andere Feuerstelle in deinem Zuhause zu schützen, ist ein Gitter sicher sehr hilfreich. Normale Gitter sind dafür leider nicht geeignet, da diese häufig aus Holz oder Plastik sind. Ein hitzeresistendes Schutzgitter schützt die kleinen neugierigen Kinder vor gefährlichen Verbrennungen an Kaminen."</string>
-
-
     <string name="tip_electricity_title">"Warum sind Steckdosen gefährlich?"</string>
     <string name="tip_electricity_text">"Man würde doch nie auf die Idee kommen einem Baby Stricknadeln oder einen Schraubenzieher zum Spielen zu überlassen. Warum sind dann Steckdosen so gefährlich?
 
@@ -217,10 +213,10 @@ Unsere Empfehlung:
 Da du neben Steckdosensicherungen auch Schubladenschlösser, Kantenschutz, Kippsicherungen und Türstopper brauchen kannst, empfehlen wir folgendes Starterkit mit 12x Steckdosenschutz, 12x Eckenschutz, 6x Schranksicherung, 4x Schrankschloss, 5x Klemmschutz, 4x Universal Sicherung.
 
 Natürlich kannst du auch nur Steckdosensicherungen bestellen. Bitte achte auch darauf, ob es sich um  EU-Stecker und oder nicht EU-Steckerdosen handelt."</string>
-    <string name="tip_electricity_link_screw_eu">Schrauben (EU)</string>
-    <string name="tip_electricity_link_glue_eu">Kleben (EU)</string>
-    <string name="tip_electricity_link_non_eu">Non-EU</string>
-
+    <string name="tip_electricity_link_plug_eu">"Stecken (EU)"</string>
+    <string name="tip_electricity_link_screw_eu">"Schrauben (EU)"</string>
+    <string name="tip_electricity_link_plug_noneu">"Stecken (non-EU)"</string>
+    <string name="tip_electricity_link_screw_noneu">"Schrauben (non-EU)"</string>
     <string name="tip_till_here_not_further_title">"Bis hierhin und nicht weiter!"</string>
     <string name="tip_till_here_not_further_text">"Wir haben versucht unseren Wohnraum kindersicher zu gestalten und alle Gefahren zu bannen, aber vor den kleinen Weltentdeckern ist einfach nichts sicher und um auch mal ALLEINE das WC aufzusuchen haben wir uns dann doch für ein Laufgitter entschieden. Die anderen gefährlichen Punkte unserer Wohnung haben wir durch verschieden Gitter abgesichert.
 
@@ -233,12 +229,10 @@ Um bei Bedarf den Weg in den Vorraum oder Türbereich abzusperren haben wir uns 
 Mit dem Kunststofflaufgitter haben wir dann die Spielwiese der Krabbelmaus eingezäunt, um sie in Sicherheit zu wissen, wenn wir sie dann doch mal aus den Augen lassen. Der große Vorteil ist, dass die 14 Paneele schon vormontiert sind, sich aber ganz einfach nach eigenen Wünschen zusammenstellen lassen. Die Paneele besitzen Noppen, mit denen sie am Boden haften, daher nicht so einfach verrutschen können, aber dennoch variabel genug, so dass wir diese auch immer wieder verschieben können um den Spielbereich zu vergrößern. Das Laufgitter eignet sich auch toll um ein Bällebad zu errichten.
 
 Bei allen Gittern ist natürlich wichtig, dass sie schadstofffrei sind und die Stäbe nicht weiter als 6,5cm voneinander entfernt sind. Natürlich sollten sie auch stabil genug sein, denn die Kleinen versuchen sich an allem hochzuziehen."</string>
-
     <string name="tip_till_here_not_further_link_door_grid">"Türgitter"</string>
     <string name="tip_till_here_not_further_link_learning_tower">"Lernturm"</string>
     <string name="tip_till_here_not_further_link_standing_grid">"Selbststehendes Gitter"</string>
     <string name="tip_till_here_not_further_link_plastic_grid">"Kunststoffgitter"</string>
-
     <string name="tip_baby_prison_title">"Hinter Gittern – der Babyknast?"</string>
     <string name="tip_baby_prison_text">"Du willst (Haus-)Arbeit erledigen und kannst %1$s dabei nicht ständig im Auge behalten, willst aber für Sicherheit sorgen?
 
@@ -255,22 +249,29 @@ Die etwas kleinere Variante eines Laufgitters, welches höhenverstellbar ist, ei
 Sowohl die 6-eckige als auch die rechteckige Variante sind aus Holz und haben Rollen und einzelne Gitterstäbe. Wichtig ist darauf zu achten, dass sich die Rollen gut einbremsen lassen und das Laufgitter somit auch stabil an einem Ort bleibt. Die Gitterstäbe sollten höchstens einen Abstand von 6,5 cm zueinander haben. Die verwendeten Farben und Stoffe müssen natürlich Schadstoff frei sein und dürfen nicht absplitterten. Scharfe Kanten oder Spitzen sind ebenfalls tabu. Die Laufgitter sollten der sicherheitstechnischen Anforderungen der DIN EN 12227:2010 entsprechen.
 
 Wir haben uns erst später für ein Laufgitter entschieden und daher auf die Liegefunktion komplett verzichtet und uns stattdessen eine große variable Variante aus Kunststoff besorgt."</string>
-
     <string name="tip_baby_prison_link_6angle_matress">"6-Eck mit Matratze"</string>
     <string name="tip_baby_prison_link_6angle">"6-Eck"</string>
     <string name="tip_baby_prison_link_matress">"Matratze"</string>
     <string name="tip_baby_prison_link_small_variant">"Kleine Variante"</string>
-
     <string name="tip_beta_title">"Beta"</string>
     <string name="tip_beta_text">"This is all for now in this current beta, more to come!"</string>
-
-
+    <string name="product_recommendations">"Produktempfehlungen"</string>
+    <string name="checklist_tap_to_ban">"Tippe auf die Karten um die Gefahren als gebannt zu markieren!"</string>
+    <string name="libraries_header">"Bibliotheken"</string>
+    <string name="libraries_text">"Diese App verwendet freie und quelloffene Code-Bibliotheken. Auf dieser Seite wollen wir die Entwickler und Projekte hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden."</string>
+    <string name="tip_electricity_link_glue_eu">"Kleben (EU)"</string>
+    <string name="tip_electricity_link_non_eu">"Non-EU"</string>
+    <string name="about_app">"App"</string>
+    <string name="about_app_info">"App Info"</string>
+    <string name="about_legal_support">"Rechtliches &amp; Support"</string>
+    <string name="about_technical_support">"Technischer Support"</string>
+    <string name="about_privacy_policy">"Datenschutzerklärung"</string>
+    <string name="link_techbee" translatable="false"></string>
+    <string name="link_congeso" translatable="false"></string>
+    <string name="about_app_terms_link" translatable="false"></string>
+    <string name="danger_link_global" translatable="false"></string>
+    <string name="links">"Links"</string>
     <string name="tip_wishlist_title">"Wunschliste - lass dich beschenken!"</string>
-    <string name="tip_wishlist_text">"Möchtest du nicht alles auf einmal kaufen oder Produkte für später aufheben? Möchtest du andere informieren, was du gerne geschenkt haben möchtest? Dann schau mal ob eine Wunschliste in einem Online-Shop für dich interessant ist!
-
-    Mit Wunschlisten behälst du einen Überblick über Produkte, die du bereits gekauft hast und die du noch benötigst. Teilweise profitierst du auch von zusätzlichen Rabatten wenn du eine Wunschliste verwendest. Je nach Plattform kann sie auch mit Freunden und Bekannten geteilt werden, gekaufte Produkte können auch von anderen als gekauft markiert werden, somit vermeidest du Produkte mehrfach zu erhalten!</string>
+    <string name="tip_wishlist_text">"Möchtest du nicht alles auf einmal kaufen oder Produkte für später aufheben? Möchtest du andere informieren, was du gerne geschenkt haben möchtest? Dann schau mal ob eine Wunschliste in einem Online-Shop für dich interessant ist! Mit Wunschlisten behälst du einen Überblick über Produkte, die du bereits gekauft hast und die du noch benötigst. Teilweise profitierst du auch von zusätzlichen Rabatten wenn du eine Wunschliste verwendest. Je nach Plattform kann sie auch mit Freunden und Bekannten geteilt werden, gekaufte Produkte können auch von anderen als gekauft markiert werden, somit vermeidest du Produkte mehrfach zu erhalten!"</string>
     <string name="tip_wishlist_link">"Wunschliste"</string>
-
-
-
 </resources>
