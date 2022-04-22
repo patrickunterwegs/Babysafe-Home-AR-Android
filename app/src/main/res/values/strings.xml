@@ -263,6 +263,8 @@ Wir haben uns erst später für ein Laufgitter entschieden und daher auf die Lie
     <string name="about_privacy_policy">"Privacy Policy"</string>
     <string name="links">"Links"</string>
     <string name="tip_wishlist_title">"Wunschliste - lass dich beschenken!"</string>
-    <string name="tip_wishlist_text">"Möchtest du nicht alles auf einmal kaufen oder Produkte für später aufheben? Möchtest du andere informieren, was du gerne geschenkt haben möchtest? Dann schau mal ob eine Wunschliste in einem Online-Shop für dich interessant ist! Mit Wunschlisten behälst du einen Überblick über Produkte, die du bereits gekauft hast und die du noch benötigst. Teilweise profitierst du auch von zusätzlichen Rabatten wenn du eine Wunschliste verwendest. Je nach Plattform kann sie auch mit Freunden und Bekannten geteilt werden, gekaufte Produkte können auch von anderen als gekauft markiert werden, somit vermeidest du Produkte mehrfach zu erhalten!"</string>
+    <string name="tip_wishlist_text">"Möchtest du nicht alles auf einmal kaufen oder Produkte für später aufheben? Möchtest du andere informieren, was du gerne geschenkt haben möchtest? Dann schau mal ob eine Wunschliste in einem Online-Shop für dich interessant ist! 
+
+Mit Wunschlisten behälst du einen Überblick über Produkte, die du bereits gekauft hast und die du noch benötigst. Teilweise profitierst du auch von zusätzlichen Rabatten wenn du eine Wunschliste verwendest. Je nach Plattform kann sie auch mit Freunden und Bekannten geteilt werden, gekaufte Produkte können auch von anderen als gekauft markiert werden, somit vermeidest du Produkte mehrfach zu erhalten!"</string>
     <string name="tip_wishlist_link">"Wunschliste"</string>
 </resources>
