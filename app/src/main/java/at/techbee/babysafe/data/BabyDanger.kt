@@ -48,7 +48,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B094HP1Z5D?&linkCode=ll1&tag=techbee061-21&linkId=c86d5d8c7fa04fccb7241b6fcd445894&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B08DTLFFSG?th=1&linkCode=ll1&tag=techbee0f-21&linkId=d7e8763051c7dcf2ddaf9e1a73fa6aab&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3k5eApu"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3K9zXAC"),
         null,
         null,
         null
@@ -66,7 +66,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B08FHWGP4P?&linkCode=ll1&tag=techbee061-21&linkId=730671e8dfe82001cb746bbf10834c0e&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B07SYJBZKC?&linkCode=ll1&tag=techbee0f-21&linkId=171d03a7f8568e6727ac3485be3a5c7e&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/390j3HC"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3ECMStJ"),
         null,
         null,
         null
@@ -84,7 +84,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B06VVMGQ5P?&linkCode=ll1&tag=techbee061-21&linkId=823d1bac9ab01a2aea4ff5c0ebc34ffa&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B084X6TPYK?th=1&linkCode=ll1&tag=techbee0f-21&linkId=1821f663c755f5359d27eff6ee1577e9&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3vxN898"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3ECMStJ"),
         null,
         null,
         null
@@ -120,7 +120,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B0771L5HN5?th=1&linkCode=ll1&tag=techbee061-21&linkId=a7a27c0b73a5ec61e079ac2ba2996087&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B083DDQ6RR?&linkCode=ll1&tag=techbee0f-21&linkId=5f21a9e96a6a5f53f34e1bd389dd49f4&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/38iBwit"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/38iUJ3z"),
         null,
         null,
         null
@@ -138,7 +138,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B072KPZMMV?&linkCode=ll1&tag=techbee061-21&linkId=a59cbbfc4386e89b94861de6a76b63aa&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B07QQK1Y8Z?th=1&linkCode=ll1&tag=techbee0f-21&linkId=358ffcc25e1975c748a1ec2e400e73dd&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/394M4C1"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3OvPApl"),
         null,
         null,
         null
@@ -192,7 +192,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B09B2WXBW7?&linkCode=ll1&tag=techbee061-21&linkId=100f038c4a5d97d93166e8fa3258d2e9&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B06Y52B1H8?&linkCode=ll1&tag=techbee0f-21&linkId=6d822b40b8abe7ce4222b683fd2c4bb6&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K8H5xd"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3v8Jnbp"),
         null,
         null,
         null
@@ -210,7 +210,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B072KPZMMV?&linkCode=ll1&tag=techbee061-21&linkId=a59cbbfc4386e89b94861de6a76b63aa&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B07QQK1Y8Z?th=1&linkCode=ll1&tag=techbee0f-21&linkId=358ffcc25e1975c748a1ec2e400e73dd&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/36CK1En"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3K87NWs"),
         null,
         null,
         null
@@ -228,7 +228,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B00U77TL3S?th=1&linkCode=ll1&tag=techbee061-21&linkId=87db362115911b9a2d7a3eb4733dbe06&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B077LZRGF9?&linkCode=ll1&tag=techbee0f-21&linkId=254d88693094ca2deff4905ee123446d&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3MleSVi"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3s8g1Ij"),
         null,
         null,
         null
@@ -246,7 +246,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B019QAU9PA?&linkCode=ll1&tag=techbee061-21&linkId=ea906fdc30b553f6d3c40230c1e293ea&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B06Y38639J?&linkCode=ll1&tag=techbee0f-21&linkId=e8a97b19df88e2712e3a781cc7764f2f&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3Oyind1"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3OwfZU8"),
         null,
         null,
         null
@@ -264,7 +264,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B0199JMET2?&linkCode=ll1&tag=techbee061-21&linkId=b6ff3faca44ebb652baa4afb41713c8c&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B08523NJMY?th=1&linkCode=ll1&tag=techbee0f-21&linkId=b2c47dc5d255e0c26807dce74427aae2&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3MmBrsH"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3v3ObyC"),
         null,
         null,
         null
@@ -282,7 +282,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B08CDXHLTH?&linkCode=ll1&tag=techbee061-21&linkId=2e8e916e7802fc7ec77baa37f715a6f7&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B000R59LSU?&linkCode=ll1&tag=techbee0f-21&linkId=43dbfbc91c8798d05f830641c970d6f1&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K7PJf6"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3MoAK1X"),
         null,
         null,
         null
@@ -300,7 +300,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B07SSYTN7P?th=1&linkCode=ll1&tag=techbee061-21&linkId=5d427cb6a86fe9f1839131e22c95cec3&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B084V46S6D?&linkCode=ll1&tag=techbee0f-21&linkId=d8ef944d6c9bed2e6d3aaf673bb0c3b5&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3rMml7R"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3vBOwHJ"),
         null,
         null,
         null
@@ -318,7 +318,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B09FLS96F7?th=1&linkCode=ll1&tag=techbee061-21&linkId=358941d3787043f3a1003864fef5181f&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B09NQ738Y1?th=1&linkCode=ll1&tag=techbee0f-21&linkId=e802c792ef24917bccd3b32f684f80ea&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K1Ffhq"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3K81lPr"),
         null,
         null,
         null
@@ -336,7 +336,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B001KC05PM?th=1&linkCode=ll1&tag=techbee061-21&linkId=dc077bff11d146dae76154a695fd9b9b&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B01MY0UOQR?&linkCode=ll1&tag=techbee0f-21&linkId=1159667ac2dc244913f14571cd43f2e3&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K7JHvb"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3rM2OEx"),
         null,
         null,
         null
@@ -354,7 +354,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B07TX8QJGN?&linkCode=ll1&tag=techbee061-21&linkId=92beb385229dbdc95f4efa0f13a84ff4&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B00RTG1HSC?&linkCode=ll1&tag=techbee0f-21&linkId=758b2cee4b4a49f4f1464b373d6a58d5&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K6Ty4u"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3v5h7q0"),
         null,
         null,
         null
@@ -372,7 +372,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B089S62Y2L?&linkCode=ll1&tag=techbee061-21&linkId=b1ccb641b68a81a53b7190c2906cdcba&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B089YVTBN1?&linkCode=ll1&tag=techbee0f-21&linkId=e91ea19d47add1a440b242f203b2cc02&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3OvjlGG"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/37wrASx"),
         null,
         null,
         null
@@ -390,7 +390,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B0746MZSJ6?th=1&linkCode=ll1&tag=techbee061-21&linkId=951f5ef1f1d82868c0a72a10f2901d8f&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B072PPT9V3?&linkCode=ll1&tag=techbee0f-21&linkId=b9bd24edbec0a3c2403941d620bb9379&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3EFu0KH"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3K9ogKf"),
         null,
         null,
         null
@@ -408,7 +408,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B09VB6488S?th=1&linkCode=ll1&tag=techbee061-21&linkId=73e524fa12bc096536dc12741e446afb&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B08ZSH8R7C?th=1&linkCode=ll1&tag=techbee0f-21&linkId=a5530dcd793909f3be8a2d906d306f0d&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3vBCzSn"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3L35YLT"),
         null,
         null,
         null
@@ -426,7 +426,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B001CLWL4E?&linkCode=ll1&tag=techbee061-21&linkId=02efe08a406517329e3578895141925a&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B005N9BI5Y?th=1&linkCode=ll1&tag=techbee0f-21&linkId=1a74fa778a72174cc97bfde3093d3751&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K8NV5u"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/37BwbTa"),
         null,
         null,
         null
@@ -444,7 +444,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B08G8KS5BJ?&linkCode=ll1&tag=techbee061-21&linkId=d4906610fccbdcfc21d9f54fe303a9a5&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B094V5YL4K?&linkCode=ll1&tag=techbee0f-21&linkId=88033e495ebc6b5328eb58ee994722c8&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K1FR6R"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3EFtI6f"),
         null,
         null,
         null
@@ -480,7 +480,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B07VGX98HT?&linkCode=ll1&tag=techbee061-21&linkId=79198c3ad725b8b441a05b42e0a9d362&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B07CVC9W1N?&linkCode=ll1&tag=techbee0f-21&linkId=d6fe9a309ed3fa2b048eb79cb35a1d20&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/394BjQ5"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3K9CGdk"),
         null,
         null,
         null
@@ -534,7 +534,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B072KPZMMV?&linkCode=ll1&tag=techbee061-21&linkId=dff1210fca9a3ccc78589d26a75d8a11&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B07QQK1Y8Z?th=1&linkCode=ll1&tag=techbee0f-21&linkId=358ffcc25e1975c748a1ec2e400e73dd&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/394M4C1"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3OvPApl"),
         null,
         null,
         null
@@ -552,7 +552,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B08S3ZF3LY?th=1&linkCode=ll1&tag=techbee061-21&linkId=ad7837e01422c2e8a482a4d706f9687c&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B07PFHDT9K?th=1&linkCode=ll1&tag=techbee0f-21&linkId=7874b5f55d0a3f1c680f3d02e694ec95&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/36CKZk2"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3vWP3V9"),
         null,
         null,
         null
@@ -570,7 +570,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B00UHNCA3K?&linkCode=ll1&tag=techbee061-21&linkId=49a05d5874a8eaa386b45d81d1e193f3&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B00004YTIQ?&linkCode=ll1&tag=techbee0f-21&linkId=7020d5d4349a6ce4a2bd15a54f4474f8&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3v4igOz"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3MqbOap"),
         null,
         null,
         null
@@ -588,7 +588,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B09GFP7SDM?&linkCode=ll1&tag=techbee061-21&linkId=36468dd8ab2dd606623dc03f168b607e&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B08QH5LT76?&linkCode=ll1&tag=techbee0f-21&linkId=d54b353003db9618a2c130d7226bfa45&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/37z3w1k"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3v9GOpy"),
         null,
         null,
         null
@@ -678,7 +678,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B01HMQ0Q2G?th=1&linkCode=ll1&tag=techbee061-21&linkId=eb1fcba38ebc4f234b937c7f2d3b54a7&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B00BHH1AKY?&linkCode=ll1&tag=techbee0f-21&linkId=a6860337985bad215d58f81fee4b5ed8&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3xNjRKb"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3k5LIgF"),
         null,
         null,
         null
@@ -714,7 +714,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B07SF5H3X6?th=1&linkCode=ll1&tag=techbee061-21&linkId=48e27f159520aab43378375ba28af141&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B01I4J5DMS?&linkCode=ll1&tag=techbee0f-21&linkId=f8d66b1600c288725b82a5b3665d1a5c&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K7Mm89"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3Ms0R86"),
         null,
         null,
         null
@@ -732,7 +732,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B07WYF4T9M?&linkCode=ll1&tag=techbee061-21&linkId=d85c232d0153f6302dbc7d68641ba778&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B079S6JRW6?&linkCode=ll1&tag=techbee0f-21&linkId=206966cfca72caefa2e66c2a5ecc891e&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/37ycwUr"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3EG87uD"),
         null,
         null,
         null
@@ -750,7 +750,7 @@ enum class BabyDanger(
         linkAmazonUK = Uri.parse("https://www.amazon.co.uk/dp/B097XW4BY7?th=1&linkCode=ll1&tag=techbee061-21&linkId=2cbd94621b942522f13a56d4a56b7e60&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonNL = Uri.parse("https://www.amazon.nl/dp/B075WR3M3X?th=1&linkCode=ll1&tag=techbee0f-21&linkId=b34b0729ade1577a50535f893de06ed3&language=en_GB&ref_=as_li_ss_tl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3OvwTCd"),
-        linkAmazonCA = Uri.parse(""),
+        linkAmazonCA = Uri.parse("https://amzn.to/3ECZQaN"),
         null,
         null,
         null
