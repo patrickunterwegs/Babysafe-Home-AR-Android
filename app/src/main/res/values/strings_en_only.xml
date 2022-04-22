@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name" translatable="false">Babysafe Home AR</string>
+    <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
+    <string name="transition_safety_tip" translatable="false">transition_safety_tip</string>
+
+    <string name="link_techbee" translatable="false">https://techbee.at</string>
+    <string name="link_congeso" translatable="false">http://www.congeso.at/</string>
+    <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
+
+    <string name="share_subject" translatable="false">"Babysafe Home AR: %1$s"</string>
+
+    <string name="attributions_lottie_animations_startblast" translatable="false">Star Blast (Selva Kumar S S)\nhttps://lottiefiles.com/61280-star-blast</string>
+    <string name="attributions_lottie_animations_rainbow" translatable="false">Rainbow (Jorge César)\nhttps://lottiefiles.com/24448-rainbow</string>
+    <string name="attributions_lottie_animations_confetti" translatable="false">Confetti (Emas Didik Prasetyo)\nhttps://lottiefiles.com/74694-confetti</string>
+
+    <string name="danger_link_global" translatable="false">https://www.orf.at</string>
+
+</resources>
