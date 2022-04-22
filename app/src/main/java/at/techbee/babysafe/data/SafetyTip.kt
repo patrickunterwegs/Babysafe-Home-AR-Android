@@ -17,6 +17,8 @@ enum class SafetyTip(
     private val linkAmazonES: List<ShoppingUri>,
     private val linkAmazonUK: List<ShoppingUri>,
     private val linkAmazonNL: List<ShoppingUri>,
+    private val linkAmazonCOM: List<ShoppingUri>,
+    private val linkAmazonCA: List<ShoppingUri>,
     private val linkBabyWalzAT: List<ShoppingUri>,
     private val linkBabyWalzDE: List<ShoppingUri>,
     private val linkBabyWalzCH: List<ShoppingUri>,
@@ -38,6 +40,8 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
+        emptyList(),
         emptyList()
     ),
 
@@ -51,6 +55,8 @@ enum class SafetyTip(
             ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://amzn.to/37C29OL")),
             ShoppingUri(R.string.tip_electricity_link_non_eu, Uri.parse("https://amzn.to/3uBopBL")),
         ),
+        emptyList(),
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -83,6 +89,8 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
+        emptyList(),
         emptyList()
     ),
     BABY_PRISON(
@@ -108,12 +116,16 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
+        emptyList(),
         emptyList()
     ),
     BETA(
         R.string.tip_beta_title,
         R.string.tip_beta_text,
         null,
+        emptyList(),
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -201,6 +213,8 @@ enum class SafetyTip(
                 ShoppingNetwork.AMAZON_ES -> linkAmazonES[pos]
                 ShoppingNetwork.AMAZON_UK -> linkAmazonUK[pos]
                 ShoppingNetwork.AMAZON_NL -> linkAmazonNL[pos]
+                ShoppingNetwork.AMAZON_COM -> linkAmazonCOM[pos]
+                ShoppingNetwork.AMAZON_CA -> linkAmazonCA[pos]
                 ShoppingNetwork.ALIEXPRESS -> linkAliExpress[pos]
             }
         } catch (e: IndexOutOfBoundsException) {
@@ -223,6 +237,8 @@ enum class SafetyTip(
             ShoppingNetwork.AMAZON_ES -> linkAmazonES
             ShoppingNetwork.AMAZON_UK -> linkAmazonUK
             ShoppingNetwork.AMAZON_NL -> linkAmazonNL
+            ShoppingNetwork.AMAZON_COM -> linkAmazonCOM
+            ShoppingNetwork.AMAZON_CA -> linkAmazonCA
             ShoppingNetwork.ALIEXPRESS -> linkAliExpress
         }
         val shoppingUris = mutableListOf<ShoppingUri>()

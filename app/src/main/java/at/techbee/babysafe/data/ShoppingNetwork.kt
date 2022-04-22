@@ -46,6 +46,14 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
         "Amazon.nl",
         listOf("NL", "BE")
     ),
+    AMAZON_COM(
+        "Amazon.com",
+        listOf("US")
+    ),
+    AMAZON_CA(
+        "Amazon.ca",
+        listOf("CA")
+    ),
     BABY_WALZ_AT("Baby-Walz.at",
         //listOf("AT")
         listOf()
