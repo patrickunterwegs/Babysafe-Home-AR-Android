@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <string name="danger_power_title">"Steckdosensicherungen anbringen"</string>
     <string name="danger_power_text">"Baby- und Kinderfinger passen genau in die Löcher der Steckdose. Daher besteht eine besonder Gefahr eines tötlichen Stromschlags. Verwende Steckdosensicherungen, die dies verhindern können. Kleine Krabbler finden bestimmt sofort die ungesicherten Steckdosen bei euch Zuhause."</string>
     <string name="danger_toiletwater_title">"WC-Deckel verschließen"</string>
@@ -13,17 +12,17 @@
     <string name="danger_furniture_edges_text">"Die kleinen Turnmäuse können sich beim Gehenlernen oder beim Spielen schnell den Kopf an Ecken und Kanten anstoßen. Damit es zu keiner Verletzung kommt, verwendet einen Ecken- und/oder Kantenschutz."</string>
     <string name="danger_furniture_drawer_title">"Schubladen versperren"</string>
     <string name="danger_furniture_drawer_text">"Schubladen können gleich mehrere Gefahren mit sich bringen: zum einen sind sie natürlich für %1$s eine Kletterhilfe, aber auch interessant und gefährlich. Schnell können kleine Kinderfinger in der Lade eingeklemmt werden. Das tut weh! Smarte Abhilfe schaffen magnetische Schlösser."</string>
-    <string name="danger_plant_poison_title">"giftige Pflanzen entfernen"</string>
+    <string name="danger_plant_poison_title">"Giftige Pflanzen entfernen"</string>
     <string name="danger_plant_poison_text">"Manche Planzen sind giftig. Es können Früchte, Blätter und Blüten beim Verzehr zu Vergiftgungen führen. Andere Pflanzen sondern Flüssigkeit ab, welche für %1$s gefährlich sein können. Wenn du dir unsicher bist, schlage in einem Ratgeber für Pflanzen nach, frage bei der Gärtnerei deines Vertrauens oder nutze eigene Pflanzenerkennungsapps. Am sichersten ist es, wenn du die Pflanzen entfernst."</string>
-    <string name="danger_plant_sting_title">"stachelige Pflanzen außer Reichweite"</string>
+    <string name="danger_plant_sting_title">"Stachelige Pflanzen außer Reichweite"</string>
     <string name="danger_plant_sting_text">"Manche Pflanzen haben Stacheln oder Dornen. Damit sich die kleinen Zwerge nicht in den Finger stechen, stelle diese am besten unerreichbar für %1$s auf."</string>
     <string name="danger_plant_soil_title">"Pflanzenerde unzugänglich machen"</string>
     <string name="danger_plant_soil_text">"Blumentopferde oder Granulate enthalten meistens Dünger und sind daher schädlich für %1$s. Spanne ein Pfllanzenschutznetz über den Topf und die Erde und schütze kleine Pflanzenerforscher vor Vergiftungen."</string>
     <string name="danger_washingmachine_title">"Waschmaschine versperren"</string>
     <string name="danger_washingmachine_text">"Die Waschmaschine oder Wäschetrockner werden von Kindern gerne als Versteck verwendet. Besonders gefährlich ist es, wenn die Tür hinter %1$s ins Schloss fällt. Mit einer Universalsicherung bleibt die Türe geschlossen und bietet kein Versteck."</string>
-    <string name="danger_radiator_title">"heiße Heizkörper absichern"</string>
+    <string name="danger_radiator_title">"Heiße Heizkörper absichern"</string>
     <string name="danger_radiator_text">"Achtung heiß! Heizkörper und -rohre werden sehr heiß und können zu Verbrennungen führen. Rohre könnten isoliert werden. Vielleicht kannst du auch den Heizkörper für %1$s unzugänglich machen."</string>
-    <string name="danger_lightbulb_title">"heiße Leuchtkörper eliminieren"</string>
+    <string name="danger_lightbulb_title">"Heiße Leuchtkörper eliminieren"</string>
     <string name="danger_lightbulb_text">"Herkömliche Glühbirnen oder Halogenlampen werden heiß. Schütze die Finger von deinem Kind und tu auch für die Umwelt was Gutes: LED Lampen werden nicht heiß und sind darüber hinaus auch noch energiesparend."</string>
     <string name="danger_door_pinch_title">"Einklemmen bei Türe verhindern"</string>
     <string name="danger_door_pinch_text">"Eingeklemmte Finger in Türen gehören zu häufigen Verletzungen. Mit einem Türstopper aus Schaumstoff kannst du verhindern, dass %1$s sich die Finger in der Türe einklemmen. Achte darauf keine schweren Türstopper für den Boden zu verwenden, da sich die kleinen damit verletzen könnten. Die Schaumstofftürstopper sind speziell für Kinder designed."</string>
@@ -61,7 +60,7 @@
     <string name="danger_cable_text">"Die kleinen Weltentdecker nehmen gerne alles in den Mund und kauen auch gerne darauf herum - gerade wenn sie zahnen. Dabei sind auch Kabeln nicht vor Ihren Mündern sicher. Diese sind aber nicht nur gefährlich, weil sich die Kleinen damit strangulieren können - auch beim anbeißen eines Kabels kann %1$s einen tötlichen Stromschlag erleiden. Kabelschläuche können helfen die Kabel sicher zu verpacken."</string>
     <string name="danger_pool_title">"Pool und Planschbecken absichern"</string>
     <string name="danger_pool_text">"Pools und Planschbecken sind für die kleinen Nicht-Schwimmer besonders gefährlich. Kleine Kinder können schon in nur wenige Zentimeter tiefem Wasser ertrinken. Achte daher darauf Pools und auch Planschbecken für %1$s unzugänglich zu machen."</string>
-    <string name="danger_knife_title">"scharfe und spitze Gegenstände weg räumen"</string>
+    <string name="danger_knife_title">"Scharfe und spitze Gegenstände weg räumen"</string>
     <string name="danger_knife_text">"Mit scharfen und spitzen Gegenständen kann sich %1$s natürlich verletzen, wenn es ohne deine Aufsicht damit hantiert. Lass daher Messer, Gabeln, Scheren, Werkzeuge und andere scharfe oder spitze Gegenstände nicht bei euch Zuhause offen liegen, sondern bewahre diese sicher auf."</string>
     <string name="danger_bag_title">"Plastiktaschen außer Reichweite"</string>
     <string name="danger_bag_text">"Plastiktaschen sind nicht nur für unsere Umwelt schädlich, sondern können auch für unsere kleinen Kinder gefährlich werden. Wenn sich %1$s eine Plastiktasche über den Kopf zieht, kann %1$s daran leicht ersticken. Daher bewahre Taschen aus Plastik außer Reichweite auf oder verwendet Stofftaschen stattdessen."</string>
@@ -81,6 +80,4 @@
     <string name="danger_mirror_text">"Spiegeln oder Glasplatten stellen vor allem dann eine große Gefahr dar, wenn diese brechen. Damit sich %1$s nicht an den Splitern verletzt, kannst du beim Kauf schon darauf achten, dass du bruchsichere Spiegel kaufst. Vor allem für das Kinderzimmer sind diese besser geeignet. Wenn du auf Nummer sicher gehen willst, kannst du auch bestehende Spiegeln oder Glasflächen mit einer speziellen Folie überziehen."</string>
     <string name="danger_fireplace_title">"Feuerstellen absichern"</string>
     <string name="danger_fireplace_text">"Um %1$s vor Verbrennungen durch einen Kamin oder eine andere Feuerstelle in deinem Zuhause zu schützen, ist ein Gitter sicher sehr hilfreich. Normale Gitter sind dafür leider nicht geeignet, da diese häufig aus Holz oder Plastik sind. Ein hitzeresistendes Schutzgitter schützt die kleinen neugierigen Kinder vor gefährlichen Verbrennungen an Kaminen."</string>
-
-
 </resources>
