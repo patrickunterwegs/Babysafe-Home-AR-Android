@@ -45,7 +45,28 @@ class ChecklistFragment : Fragment() {
 
         model.babyDangers.observe(viewLifecycleOwner) { babyDangers ->
             checklistItemAdapter.submitList(babyDangers.filter { it.isUnlocked })
-            updateHeader()
+
+            binding.fragmentChecklistArrows.visibility = if(babyDangers.filter { it.isUnlocked }.size == 1) View.VISIBLE else View.GONE
+
+            // show UNLOCK button only if threshold is passed in if not all dangers are unlocked  // TODO: Define Threshold!
+            when {
+                model.unlockedProgress.value?:0f in BabysafeModel.UNLOCK_ALL_THRESHOLD .. 0.99F -> {
+                    binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
+                    binding.fragmentChecklistToptext.setText(R.string.checklist_unlock_info)
+                }
+                model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0f < 1.0f -> {
+                    binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+                    binding.fragmentChecklistToptext.setText(R.string.checklist_all_unlocked)
+                }
+                model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0f == 1.0f -> {
+                    binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+                    binding.fragmentChecklistToptext.setText(R.string.checklist_all_banned)
+                }
+                else -> {
+                    binding.fragmentChecklistButtonUnlock.visibility = View.GONE
+                    binding.fragmentChecklistToptext.setText(R.string.checklist_header)
+                }
+            }
         }
 
         return binding.root
@@ -54,40 +75,11 @@ class ChecklistFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         model.loadFromPrefs()
-        updateHeader()
     }
 
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    private fun updateHeader() {
-
-        if(model.unlockedProgress.value?:0f <= 0.025f)
-            binding.fragmentChecklistArrows.visibility = View.VISIBLE
-        else
-            binding.fragmentChecklistArrows.visibility = View.GONE
-
-        // show UNLOCK button only if threshold is passed in if not all dangers are unlocked  // TODO: Define Threshold!
-        when {
-            model.unlockedProgress.value?:0f in BabysafeModel.UNLOCK_ALL_THRESHOLD .. 0.99F -> {
-                binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
-                binding.fragmentChecklistToptext.setText(R.string.checklist_unlock_info)
-            }
-            model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0f < 1.0f -> {
-                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
-                binding.fragmentChecklistToptext.setText(R.string.checklist_all_unlocked)
-            }
-            model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0f == 1.0f -> {
-                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
-                binding.fragmentChecklistToptext.setText(R.string.checklist_all_banned)
-            }
-            else -> {
-                binding.fragmentChecklistButtonUnlock.visibility = View.GONE
-                binding.fragmentChecklistToptext.setText(R.string.checklist_header)
-            }
-        }
     }
 }
