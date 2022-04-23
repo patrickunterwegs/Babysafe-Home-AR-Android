@@ -45,10 +45,9 @@ https://babysafe.techbee.at"</string>
 Babysafe Home AR"</string>
     <string name="intro_info_text">"Your little helper to make your home a safer place for your baby!"</string>
     <string name="intro_howto_header">"How it works"</string>
-
-    <string name="intro_howto_text">"Open the camera view through the button and move the camera preview to different places in your house. Frames will pop up. Tap on them and you will get useful information about potential security risks. The found risks are added to your list. Find as many items as possible to unlock all badges!"</string>
+    <string name="intro_howto_text">"Open the camera view through the button and move the camera preview to different places in your house. Once a possible danger was found, you will get an info and instructions on how to ban that danger. The found dangers are added to your list."</string>
     <string name="intro_tell_us_baby_name">"How do you call your toddler?"</string>
-    <string name="intro_default_baby_name">"Your baby"</string>
+    <string name="intro_default_baby_name">"Your toddler"</string>
     <string name="score_badge_unlocked">"Detection Detective"</string>
     <string name="score_badge_banned">"Mitigation Master"</string>
     <string name="score_badge_articles">"Responsible Reader"</string>
@@ -58,17 +57,17 @@ Babysafe Home AR"</string>
     <string name="score_first_unlocked_header">"Good start!"</string>
     <string name="score_first_unlocked_text">"You have unlocked some possible dangers for %2$s and reached a score of %1$d! Keep going, unlock and ban all the possible dangers!"</string>
     <string name="score_half_unlocked_header">"Well done!"</string>
-    <string name="score_half_unlocked_text">"You have unlocked more than half of the possible dangers for %2$s and reached a score of %1$d! Continue searching for more potential dangers to unlock the Detection Detective badge!"</string>
+    <string name="score_half_unlocked_text">"You have unlocked more than half of the possible dangers for %2$s and reached a score of %1$d! Keep going and find all possible dangers in your home!"</string>
     <string name="score_all_unlocked_header">"Super!"</string>
     <string name="score_all_unlocked_text">"You have unlocked all of the possible dangers for %2$s that you can find with this app and reached a score of %1$d! Now go through the dangers and check how you can mitigate them!"</string>
     <string name="score_half_banned_header">"Super!"</string>
-    <string name="score_half_banned_text">"You have banned more than half of the possible dangers for %2$s and reached a score of %1$d! Keep up that good work and ban all possible dangers to unlock the Mitigation Master badge!"</string>
+    <string name="score_half_banned_text">"You have banned more than half of the possible dangers for %2$s and reached a score of %1$d! Keep going and ban all possible dangers to unlock the Mitigation Master badge!"</string>
     <string name="score_all_banned_header">"Congratulations!"</string>
-    <string name="score_all_banned_text">"You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! You have earned the Mitigation Master badge! However, an app can only guide you to find possible dangers for babies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s!"</string>
-    <string name="checklist_header">"Unlock baby security checks by finding potential security risk for your baby in your place!"</string>
+    <string name="score_all_banned_text">"You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! However, an app can only guide you to find possible dangers for babies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s!"</string>
+    <string name="checklist_header">"Unlock baby security checks by finding potential dangers for your baby in your place!"</string>
     <string name="checklist_unlock_info">"You have unlocked a great deal of all dangers that you can find with this app. You have now the option to unlock the remaining ones at once!"</string>
     <string name="checklist_all_unlocked">"Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!"</string>
-    <string name="checklist_all_banned">"Awesome! You have marked all dangers as banned! You are a real Babysafe Home AR hero! Check out the tips section for more advice and recommendations!"</string>
+    <string name="checklist_all_banned">"Awesome! You have marked all dangers as banned! You are a real Babysafe Home AR hero!"</string>
     <string name="checklist_item_buy">"Buy"</string>
     <string name="checklist_unlock_button">"Unlock"</string>
     <string name="checklist_dialog_first_banned_title">"First danger banned!"</string>
@@ -84,7 +83,8 @@ By the way, some dangers can be banned with specific tools! Some of the dangers 
     <string name="dialog_first_time_title">"Get started"</string>
     <string name="dialog_first_time_message">"Point your camera to objects in your home. Make sure that the camera covers whole objects without cutting off parts of it and avoid pointing to multiple objects at once!"</string>
     <string name="dialog_shop_select_title">"Your shopping platform"</string>
-    <string name="dialog_shop_select_message">"Babysafe Home AR gives you recommendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative:"</string>
+    <string name="dialog_shop_select_message">"Babysafe Home AR gives you recommendations for products in shopping platforms like Amazon. If you prefer another country or shopping platform, please choose your alternative. 
+Note: As an Affiliate-Associates we earn from qualifying purchases."</string>
     <string name="dialog_shop_select_message2">"If products are not available in your preferred shopping platform, we might recommend products in other stores."</string>
     <string name="dialog_shop_select_country">"Country"</string>
     <string name="dialog_shop_country_world">"World"</string>
@@ -101,7 +101,7 @@ By the way, some dangers can be banned with specific tools! Some of the dangers 
     <string name="articles_notification_secondreminder_title">"Don't miss your unlocked tip!"</string>
     <string name="articles_header_info">"Come back daily to unlock further tips!"</string>
     <string name="thanks_header">"Special thanks"</string>
-    <string name="thanks_text">"Thanks to Sophie-Katharina for your cheerful smiles, random requests to speak and your inspiration for this app! :-)"</string>
+    <string name="thanks_text">"Thanks to Sophie-Katharina for your cheerful smiles, random requests to speak and your inspiration for this app!"</string>
     <string name="attributions_header">"Attributions"</string>
     <string name="attributions_text">"This app is using free and licensed images/animations. On this page we would like to give credit to the artists that provided materials for this app."</string>
     <string name="attributions_lottie_animations_text">"This app is using publicly available animations from the amazing Lottie Library."</string>
@@ -119,5 +119,4 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_technical_support">"Technical Support"</string>
     <string name="about_privacy_policy">"Privacy Policy"</string>
     <string name="links">"Links"</string>
-
 </resources>
