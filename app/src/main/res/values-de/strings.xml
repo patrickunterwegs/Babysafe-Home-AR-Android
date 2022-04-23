@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <!-- Strings used for fragments for navigation -->
     <string name="close">"Schließen"</string>
     <string name="save">"Speichern"</string>
@@ -18,14 +19,14 @@
     <string name="main_tab_tips">"Tipps"</string>
     <string name="about_tab_app">"App"</string>
     <string name="about_tab_libraries">"Libraries"</string>
-    <string name="about_tab_attributions">"Nennungen"</string>
-    <string name="about_tab_thanks">"Dank"</string>
+    <string name="about_tab_attributions">"Quellen"</string>
+    <string name="about_tab_thanks">"Danksagung"</string>
     <string name="ar_drag_handle">"Nach oben/unten ziehen"</string>
     <string name="ar_found_dangers">"Gefundene Gefahren"</string>
     <string name="ar_ignore_banned">"Gebannte Gefahren ignorieren"</string>
-    <string name="ar_ignore_unlocked">"Entsperrte Gefahren ignorieren"</string>
+    <string name="ar_ignore_unlocked">"Freigeschaltete Gefahren ignorieren"</string>
     <string name="ar_toast_new_dangers_unlocked">"Neue Gefahren freigeschaltet!"</string>
-    <string name="ar_ignore_banned_message">"Wenn du diese Optionen aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, dessen Gefahr bereits freigeschalten wurde bzw. dessen Gefahren bereits als gebannt markiert wurden."</string>
+    <string name="ar_ignore_banned_message">"Wenn du diese Optionen aktivierst, wirst du nicht mehr benachrichtigt, wenn ein Objekt gefunden wurde, dessen Gefahr bereits freigeschaltet wurde bzw. dessen Gefahren bereits als gebannt markiert wurden."</string>
     <string name="ar_camera">"AR Kamera"</string>
     <string name="settings_camera">"Kamera"</string>
     <string name="share_brought_to_you_by">"Bereitgestellt von Babysafe Home AR:
@@ -44,7 +45,7 @@ https://babysafe.techbee.at"</string>
 Babysafe Home AR"</string>
     <string name="intro_info_text">"Euer kleiner Helfer um euer Zuhause für kleine Wonneproppen sicherer zu machen!"</string>
     <string name="intro_howto_header">"Was muss ich tun?"</string>
-    <string name="intro_howto_text">"Öffne die Kamera über den Button und richte sie auf verschiedene Objekte in deinem Zuhause. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Checkliste hinzugefügt. Finde so viele Gefahren wie möglich um alle Badges zu erhalten!"</string>
+    <string name="intro_howto_text">"Öffne die Kamera über den Button und richte sie auf verschiedene Objekte in deinem Zuhause. Sobald ein potentiell gefährliches Objekt gefunden wird, erscheint eine Info inklusive Anleitung, wie die Gefahr gebannt werden kann! Die gefundenen Gefahren werden zu deiner Checkliste hinzugefügt."</string>
     <string name="intro_tell_us_baby_name">"Wie nennt ihr euren Wonneproppen?"</string>
     <string name="intro_default_baby_name">"Dein Baby"</string>
     <string name="score_badge_unlocked">"Detection Detective"</string>
@@ -56,17 +57,17 @@ Babysafe Home AR"</string>
     <string name="score_first_unlocked_header">"Toller Start!"</string>
     <string name="score_first_unlocked_text">"Du hast einige mögliche Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!"</string>
     <string name="score_half_unlocked_header">"Gut gemacht!"</string>
-    <string name="score_half_unlocked_text">"Du hast mehr als die Hälfte der möglichen Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so um den Detection Detective Badge zu erhalten!"</string>
+    <string name="score_half_unlocked_text">"Du hast mehr als die Hälfte der möglichen Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und finde alle Gefahren in deinem Zuhause!"</string>
     <string name="score_all_unlocked_header">"Super!"</string>
     <string name="score_all_unlocked_text">"Du hast alle Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Schaue dir die Liste der Gefahren durch und wie du sie vermeiden kannst!"</string>
     <string name="score_half_banned_header">"Großartig!"</string>
-    <string name="score_half_banned_text">"Du hast mehr als die Hälfte der Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Bleib dran und markiere alle möglichen Gefahren als gecheckt/gebannt um den Mitigation Master Badge zu erhalten!"</string>
+    <string name="score_half_banned_text">"Du hast mehr als die Hälfte der Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Bleib dran und markiere alle möglichen Gefahren als gecheckt/gebannt um weitere Punkte zu erhalten!"</string>
     <string name="score_all_banned_header">"Glückwunsch!"</string>
-    <string name="score_all_banned_text">"Du hast alle möglichen Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und den Mitigation Master Badge freigeschaltet! Eine App kann aber immer nur eine Hilfestellung bieten um mögliche Gefahren für Babys zu finden. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!"</string>
+    <string name="score_all_banned_text">"Du hast alle möglichen Gefahren für %2$s gebannt, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Eine App kann immer nur eine Hilfestellung bieten um mögliche Gefahren für Babys zu finden. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!"</string>
     <string name="checklist_header">"Entsperre Sicherheits-Tipps indem du Gefahren in deinem Zuhause findest!"</string>
-    <string name="checklist_unlock_info">"Du hast einen Großteil der entsperrt, die du mit dieser App finden kannst. Du hast jetzt die Möglichkeit, die restlichen Gefahren auf einmal freizuschalten!"</string>
-    <string name="checklist_all_unlocked">"Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue alle Gefahren durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!"</string>
-    <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter Babysafe Home AR-Superheld! Schaue in den Tipps-Tab für weitere Empfehlungen!"</string>
+    <string name="checklist_unlock_info">"Du hast einen Großteil der Gefahren entsperrt, die du mit dieser App finden kannst. Du hast jetzt die Möglichkeit, die restlichen Gefahren auf einmal freizuschalten!"</string>
+    <string name="checklist_all_unlocked">"Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue die Checkliste durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!"</string>
+    <string name="checklist_all_banned">"Großartig! Du hast alle Gefahren als gebannt markiert! Du bist jetzt ein echter Babysafe Home AR-Superheld!"</string>
     <string name="checklist_item_buy">"Kaufen"</string>
     <string name="checklist_unlock_button">"Freischalten"</string>
     <string name="checklist_dialog_first_banned_title">"Erste Gefahr gebannt!"</string>
@@ -82,7 +83,8 @@ Babysafe Home AR"</string>
     <string name="dialog_first_time_title">"So geht's"</string>
     <string name="dialog_first_time_message">"Richte deine Kamera auf Objekte in deinem Zuhause. Stelle dabei sicher, dass das Bild ganze Objekte umfasst ohne Teile davon abzuschneiden und vermeide mehrere Objekte auf einmal im Bild!"</string>
     <string name="dialog_shop_select_title">"Deine Shopping-Platform"</string>
-    <string name="dialog_shop_select_message">"Babysafe Home AR gibt dir Empfehlungen zu Produkten auf Shopping-Platformen wie Amazon. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte hier deine Alternative:"</string>
+    <string name="dialog_shop_select_message">"Babysafe Home AR gibt dir Empfehlungen zu Produkten auf Webshops. Falls du lieber ein anderes Land oder eine andere Platform nutzen möchtest, wähle bitte deine Alternative.
+Hinweis: Als Affiliate-Partner verdienen wir an qualifizierten Käufen."</string>
     <string name="dialog_shop_select_message2">"Falls Produkte in deinem bevorzugten Shop nicht verfügbar sind, empfehlen wir eventuell Produkte aus anderen Stores."</string>
     <string name="dialog_shop_select_country">"Land"</string>
     <string name="dialog_shop_country_world">"Welt"</string>
@@ -97,17 +99,17 @@ Babysafe Home AR"</string>
     <string name="articles_notification_title">"Neuer Tipp verfügbar!"</string>
     <string name="articles_notification_firstreminder_title">"Ein neuer Tipp wartet auf dich!"</string>
     <string name="articles_notification_secondreminder_title">"Verpasse nicht den neuesten Tipp!"</string>
-    <string name="articles_header_info">"Schau jeden Tag vorbei um neue Tipps freizuschalten!"</string>
+    <string name="articles_header_info">"Schau regelmäßig vorbei um neue Tipps freizuschalten!"</string>
     <string name="thanks_header">"Dankeschön"</string>
-    <string name="thanks_text">"Danke Sophie-Katharina für dein süßes Lachen, deine spontanen Wortmeldungen und die Inspiration für diese App! :-)"</string>
-    <string name="attributions_header">"Zuschreibungen/Nennungen"</string>
+    <string name="thanks_text">"Danke Sophie-Katharina für dein süßes Lachen, deine spontanen Wortmeldungen und die Inspiration für diese App!"</string>
+    <string name="attributions_header">"Quellenangaben"</string>
     <string name="attributions_text">"Diese App verwendet freie und lizenzierte Grafiken/Animationen. Auf dieser Seite wollen wir die Künstler hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden."</string>
     <string name="attributions_lottie_animations_text">"Diese App verwendet öffentlich verfügbare Animationen aus der Lottie Library."</string>
     <string name="attributions_graphics">"Grafiken"</string>
-    <string name="attributions_graphics_text">"Diese App verwendet lizenzierte Grafiken von freepik und den tollen Grafiken von @catalyststuff
+    <string name="attributions_graphics_text">"Diese App verwendet lizenzierte Grafiken von freepik, unter anderem die tollen Grafiken von catalyststuff
 https://www.freepik.com/catalyststuff"</string>
     <string name="attributions_animations">"Animationen"</string>
-    <string name="product_recommendations">"Produktempfehlungen"</string>
+    <string name="product_recommendations">"Links"</string>
     <string name="checklist_tap_to_ban">"Tippe auf die Karten um die Gefahren als gebannt zu markieren!"</string>
     <string name="libraries_header">"Bibliotheken"</string>
     <string name="libraries_text">"Diese App verwendet freie und quelloffene Code-Bibliotheken. Auf dieser Seite wollen wir die Entwickler und Projekte hervorheben, die Materialien bereitgestellt haben, die in dieser App verwendet werden."</string>
@@ -117,5 +119,4 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_technical_support">"Technischer Support"</string>
     <string name="about_privacy_policy">"Datenschutzerklärung"</string>
     <string name="links">"Links"</string>
-
 </resources>
