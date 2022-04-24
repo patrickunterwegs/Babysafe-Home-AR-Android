@@ -19,6 +19,7 @@ enum class SafetyTip(
     private val linkAmazonNL: List<ShoppingUri>,
     private val linkAmazonCOM: List<ShoppingUri>,
     private val linkAmazonCA: List<ShoppingUri>,
+    private val linkAmazonSE: List<ShoppingUri>,
     private val linkBabyWalzAT: List<ShoppingUri>,
     private val linkBabyWalzDE: List<ShoppingUri>,
     private val linkBabyWalzCH: List<ShoppingUri>,
@@ -42,6 +43,7 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
         emptyList()
     ),
 
@@ -55,6 +57,7 @@ enum class SafetyTip(
             ShoppingUri(R.string.tip_electricity_link_screw_eu, Uri.parse("https://amzn.to/37C29OL")),
             ShoppingUri(R.string.tip_electricity_link_non_eu, Uri.parse("https://amzn.to/3uBopBL")),
         ),
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -91,6 +94,7 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
         emptyList()
     ),
     BABY_PRISON(
@@ -118,12 +122,14 @@ enum class SafetyTip(
         emptyList(),
         emptyList(),
         emptyList(),
+        emptyList(),
         emptyList()
     ),
     BETA(
         R.string.tip_beta_title,
         R.string.tip_beta_text,
         null,
+        emptyList(),
         emptyList(),
         emptyList(),
         emptyList(),
@@ -218,6 +224,7 @@ enum class SafetyTip(
                 ShoppingNetwork.AMAZON_NL -> linkAmazonNL[pos]
                 ShoppingNetwork.AMAZON_COM -> linkAmazonCOM[pos]
                 ShoppingNetwork.AMAZON_CA -> linkAmazonCA[pos]
+                ShoppingNetwork.AMAZON_SE -> linkAmazonSE[pos]
                 ShoppingNetwork.ALIEXPRESS -> linkAliExpress[pos]
             }
         } catch (e: IndexOutOfBoundsException) {
@@ -242,6 +249,7 @@ enum class SafetyTip(
             ShoppingNetwork.AMAZON_NL -> linkAmazonNL
             ShoppingNetwork.AMAZON_COM -> linkAmazonCOM
             ShoppingNetwork.AMAZON_CA -> linkAmazonCA
+            ShoppingNetwork.AMAZON_SE -> linkAmazonSE
             ShoppingNetwork.ALIEXPRESS -> linkAliExpress
         }
         val shoppingUris = mutableListOf<ShoppingUri>()

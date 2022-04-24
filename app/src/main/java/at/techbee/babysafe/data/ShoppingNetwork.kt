@@ -24,7 +24,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
     AMAZON_DE(
         "Amazon.de",
         //listOf("DE", "AT", "CH")
-        listOf("DE", "AT", "CH", "LU", "BE")
+        listOf("DE", "AT", "CH", "LU", "BE", "DK", "FI", "EE", "LT", "LV", "CZ", "SK", "HU", "BG", "RO", "GR", "CY", "MT")
     ),
     AMAZON_FR(
         "Amazon.fr",
@@ -40,7 +40,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
     ),
     AMAZON_UK(
         "Amazon.co.uk",
-        listOf("UK", "IE")
+        listOf("UK", "IE", "IS", "NO", "CY", "MT", "GR")
     ),
     AMAZON_NL(
         "Amazon.nl",
@@ -53,6 +53,10 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
     AMAZON_CA(
         "Amazon.ca",
         listOf("CA")
+    ),
+    AMAZON_SE(
+        "Amazon.se",
+        listOf("SE", "NO", "IS")
     ),
     BABY_WALZ_AT("Baby-Walz.at",
         //listOf("AT")
@@ -67,8 +71,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
         listOf()
     ),
     ALIEXPRESS("AliExpress",
-        //listOf("DE", "AT", "CH", Locale.ROOT.country)
-        listOf(Locale.ROOT.country)
+        listOf(Locale.ROOT.country, "CZ", "SK", "HU", "BG", "RO", "EE", "LT", "LV", "CZ", "SK", "HU", "BG", "GR", "MT", "CY")
     );
 
     companion object {
@@ -101,6 +104,22 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
             "UK" -> AMAZON_UK
             "IE" -> AMAZON_UK
             "NL" -> AMAZON_NL
+            "DK" -> AMAZON_DE
+            "IS" -> AMAZON_UK
+            "NO" -> AMAZON_UK
+            "SE" -> AMAZON_SE
+            "FI" -> AMAZON_DE
+            "EE" -> AMAZON_DE
+            "LT" -> AMAZON_DE
+            "LV" -> AMAZON_DE
+            "CZ" -> AMAZON_DE
+            "SK" -> AMAZON_DE
+            "HU" -> AMAZON_DE
+            "BG" -> AMAZON_DE
+            "RO" -> AMAZON_DE
+            "GR" -> AMAZON_UK
+            "MT" -> AMAZON_UK
+            "CY" -> AMAZON_UK
             else -> ALIEXPRESS
         }
 

@@ -27,6 +27,7 @@ enum class BabyDanger(
     private val linkAmazonNL: Uri?,
     private val linkAmazonCOM: Uri?,
     private val linkAmazonCA: Uri?,
+    private val linkAmazonSE: Uri?,
     private val linkBabyWalzAT: Int?,
     private val linkBabyWalzDE: Int?,
     private val linkBabyWalzCH: Int?,
@@ -49,6 +50,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3rMmUhW"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3MtijcE"),
         linkAmazonCA = Uri.parse("https://amzn.to/3K9zXAC"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3LeTjFE"),
         null,
         null,
         null
@@ -67,6 +69,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3v7YJNd"),
         linkAmazonCOM = Uri.parse("https://amzn.to/390j3HC"),
         linkAmazonCA = Uri.parse("https://amzn.to/3ECMStJ"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3kcToxC"),
         null,
         null,
         null
@@ -85,6 +88,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3vJCpbX"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3vxN898"),
         linkAmazonCA = Uri.parse("https://amzn.to/3ECMStJ"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3k95xE4"),
         null,
         null,
         null
@@ -94,6 +98,7 @@ enum class BabyDanger(
         R.string.danger_furniture_fallingof_title,
         R.string.danger_furniture_fallingof_text,
         R.drawable.ic_burn,
+        null,
         null,
         null,
         null,
@@ -121,6 +126,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3ELbpgk"),
         linkAmazonCOM = Uri.parse("https://amzn.to/38iBwit"),
         linkAmazonCA = Uri.parse("https://amzn.to/38iUJ3z"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3vHbihn"),
         null,
         null,
         null
@@ -139,6 +145,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3OJVNhE"),
         linkAmazonCOM = Uri.parse("https://amzn.to/394M4C1"),
         linkAmazonCA = Uri.parse("https://amzn.to/3OvPApl"),
+        linkAmazonSE = Uri.parse("https://amzn.to/38lLAHu"),
         null,
         null,
         null
@@ -148,6 +155,7 @@ enum class BabyDanger(
         R.string.danger_plant_poison_title,
         R.string.danger_plant_poison_text,
         R.drawable.ic_poison,
+        null,
         null,
         null,
         null,
@@ -177,6 +185,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     PLANT_SOIL(
@@ -193,6 +202,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3OsfeeJ"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K8H5xd"),
         linkAmazonCA = Uri.parse("https://amzn.to/3v8Jnbp"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3OufWbr"),
         null,
         null,
         null
@@ -211,6 +221,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3OrQnrg"),
         linkAmazonCOM = Uri.parse("https://amzn.to/36CK1En"),
         linkAmazonCA = Uri.parse("https://amzn.to/3K87NWs"),
+        linkAmazonSE = Uri.parse("https://amzn.to/38lLAHu"),
         null,
         null,
         null
@@ -229,6 +240,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3EHt20a"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3MleSVi"),
         linkAmazonCA = Uri.parse("https://amzn.to/3s8g1Ij"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3k88dlb"),
         null,
         null,
         null
@@ -247,6 +259,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3k8KLEu"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3Oyind1"),
         linkAmazonCA = Uri.parse("https://amzn.to/3OwfZU8"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3kbjvFr"),
         null,
         null,
         null
@@ -265,6 +278,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3rN8tKu"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3MmBrsH"),
         linkAmazonCA = Uri.parse("https://amzn.to/3v3ObyC"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3vEUGai"),
         null,
         null,
         null
@@ -283,6 +297,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3rPMtPj"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K7PJf6"),
         linkAmazonCA = Uri.parse("https://amzn.to/3MoAK1X"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3vazKZB"),
         null,
         null,
         null
@@ -301,6 +316,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3Ms01Zf"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3rMml7R"),
         linkAmazonCA = Uri.parse("https://amzn.to/3vBOwHJ"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3Oy14Zq"),
         null,
         null,
         null
@@ -319,6 +335,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3Oz0nz1"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K1Ffhq"),
         linkAmazonCA = Uri.parse("https://amzn.to/3K81lPr"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3LbhIMr"),
         null,
         null,
         null
@@ -337,6 +354,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3EKMcCl"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K7JHvb"),
         linkAmazonCA = Uri.parse("https://amzn.to/3rM2OEx"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3k5ukZw"),
         null,
         null,
         null
@@ -355,6 +373,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3OyNLYU"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K6Ty4u"),
         linkAmazonCA = Uri.parse("https://amzn.to/3v5h7q0"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3k5LtCv"),
         null,
         null,
         null
@@ -373,6 +392,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3rMm052"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3OvjlGG"),
         linkAmazonCA = Uri.parse("https://amzn.to/37wrASx"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3KfcCgK"),
         null,
         null,
         null
@@ -391,6 +411,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3vcL3k9"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3EFu0KH"),
         linkAmazonCA = Uri.parse("https://amzn.to/3K9ogKf"),
+        linkAmazonSE = Uri.parse("https://amzn.to/36LbHHm"),
         null,
         null,
         null
@@ -409,6 +430,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3OxXyy6"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3vBCzSn"),
         linkAmazonCA = Uri.parse("https://amzn.to/3L35YLT"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3K5tK8R"),
         null,
         null,
         null
@@ -427,6 +449,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3vAxB8y"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K8NV5u"),
         linkAmazonCA = Uri.parse("https://amzn.to/37BwbTa"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3k5JVsb"),
         null,
         null,
         null
@@ -445,6 +468,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/36KgBo2"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K1FR6R"),
         linkAmazonCA = Uri.parse("https://amzn.to/3EFtI6f"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3K5lEgo"),
         null,
         null,
         null
@@ -454,6 +478,7 @@ enum class BabyDanger(
         R.string.danger_ropes_title,
         R.string.danger_ropes_text,
         R.drawable.ic_suffocation,
+        null,
         null,
         null,
         null,
@@ -481,6 +506,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3K59GmY"),
         linkAmazonCOM = Uri.parse("https://amzn.to/394BjQ5"),
         linkAmazonCA = Uri.parse("https://amzn.to/3K9CGdk"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3KiUhQc"),
         null,
         null,
         null
@@ -490,6 +516,7 @@ enum class BabyDanger(
         R.string.danger_hair_title,
         R.string.danger_hair_text,
         R.drawable.ic_hurt,
+        null,
         null,
         null,
         null,
@@ -519,6 +546,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     DISHWASHER(
@@ -535,6 +563,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3Mq8gEZ"),
         linkAmazonCOM = Uri.parse("https://amzn.to/394M4C1"),
         linkAmazonCA = Uri.parse("https://amzn.to/3OvPApl"),
+        linkAmazonSE = Uri.parse("https://amzn.to/38lLAHu"),
         null,
         null,
         null
@@ -553,6 +582,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3OxXqyC"),
         linkAmazonCOM = Uri.parse("https://amzn.to/36CKZk2"),
         linkAmazonCA = Uri.parse("https://amzn.to/3vWP3V9"),
+        linkAmazonSE = Uri.parse("https://amzn.to/38g73kX"),
         null,
         null,
         null
@@ -571,6 +601,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3v9bZRA"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3v4igOz"),
         linkAmazonCA = Uri.parse("https://amzn.to/3MqbOap"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3LbP8us"),
         null,
         null,
         null
@@ -589,6 +620,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3Mxisff"),
         linkAmazonCOM = Uri.parse("https://amzn.to/37z3w1k"),
         linkAmazonCA = Uri.parse("https://amzn.to/3v9GOpy"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3Lff1tb"),
         null,
         null,
         null
@@ -598,6 +630,7 @@ enum class BabyDanger(
         R.string.danger_bag_title,
         R.string.danger_bag_text,
         R.drawable.ic_suffocation,
+        null,
         null,
         null,
         null,
@@ -627,6 +660,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     SMALL_ITEMS(
@@ -634,6 +668,7 @@ enum class BabyDanger(
         R.string.danger_smallitems_title,
         R.string.danger_smallitems_text,
         R.drawable.ic_suffocation,
+        null,
         null,
         null,
         null,
@@ -663,6 +698,7 @@ enum class BabyDanger(
         null,
         null,
         null,
+        null,
         null
     ),
     CUTLERY(
@@ -679,6 +715,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3rOfiM6"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3xNjRKb"),
         linkAmazonCA = Uri.parse("https://amzn.to/3k5LIgF"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3EJ5jg7"),
         null,
         null,
         null
@@ -688,6 +725,7 @@ enum class BabyDanger(
         R.string.danger_cover_title,
         R.string.danger_cover_text,
         R.drawable.ic_suffocation,
+        null,
         null,
         null,
         null,
@@ -715,6 +753,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3vaxqBN"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3K7Mm89"),
         linkAmazonCA = Uri.parse("https://amzn.to/3Ms0R86"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3rJgQHd"),
         null,
         null,
         null
@@ -733,6 +772,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3K5gcu1"),
         linkAmazonCOM = Uri.parse("https://amzn.to/37ycwUr"),
         linkAmazonCA = Uri.parse("https://amzn.to/3EG87uD"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3v9rngL"),
         null,
         null,
         null
@@ -751,6 +791,7 @@ enum class BabyDanger(
         linkAmazonNL = Uri.parse("https://amzn.to/3vcGG8K"),
         linkAmazonCOM = Uri.parse("https://amzn.to/3OvwTCd"),
         linkAmazonCA = Uri.parse("https://amzn.to/3ECZQaN"),
+        linkAmazonSE = Uri.parse("https://amzn.to/3vclcc7"),
         null,
         null,
         null
@@ -847,6 +888,7 @@ enum class BabyDanger(
             ShoppingNetwork.AMAZON_NL -> linkAmazonNL
             ShoppingNetwork.AMAZON_COM -> linkAmazonCOM
             ShoppingNetwork.AMAZON_CA -> linkAmazonCA
+            ShoppingNetwork.AMAZON_SE -> linkAmazonSE
             ShoppingNetwork.ALIEXPRESS -> linkAliExpress
             else -> linkAmazonCOM
         }
