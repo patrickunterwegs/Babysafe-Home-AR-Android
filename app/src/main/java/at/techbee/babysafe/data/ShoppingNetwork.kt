@@ -113,10 +113,10 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
             "LT" -> AMAZON_DE
             "LV" -> AMAZON_DE
             "CZ" -> AMAZON_DE
-            "SK" -> AMAZON_DE
-            "HU" -> AMAZON_DE
-            "BG" -> AMAZON_DE
-            "RO" -> AMAZON_DE
+            "SK" -> ALIEXPRESS
+            "HU" -> ALIEXPRESS
+            "BG" -> ALIEXPRESS
+            "RO" -> ALIEXPRESS
             "GR" -> AMAZON_UK
             "MT" -> AMAZON_UK
             "CY" -> AMAZON_UK
