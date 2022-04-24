@@ -200,7 +200,10 @@ enum class SafetyTip(
      * @param [shoppingNetwork] for which the link should be returned
      * @param [pos] the position of the link in the list of links
      */
-    fun getShoppingUri(shoppingNetwork: ShoppingNetwork, pos: Int): ShoppingUri? {
+    fun getShoppingUri(shoppingNetwork: ShoppingNetwork, pos: Int?): ShoppingUri? {
+
+        if(pos == null)
+            return null
 
         return try {
             when (shoppingNetwork) {

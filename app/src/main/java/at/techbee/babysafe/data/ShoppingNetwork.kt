@@ -212,10 +212,11 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                     babyDanger?.getLink(model.shoppingNetwork!!)?.let {
                         context.startActivity(Intent(Intent.ACTION_VIEW, it))
                     }
-                    // coming from SafetyTipitemAdapter needs to open the link after selecting the shop
-                    safetyTip?.getShoppingUri(model.shoppingNetwork!!, safetyTipLinkPos!!)?.let {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, it.uri))
-                    } ?: context.startActivity(Intent(context, MainActivity::class.java))
+                    // coming from SafetyTipitemAdapter needs to open the link after selecting the shop, if the same link doesn't exist in the shop (shouldn't happen), we restart the app
+                    if(safetyTip != null)
+                        safetyTip.getShoppingUri(model.shoppingNetwork!!, safetyTipLinkPos)?.let {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, it.uri))
+                        } ?: context.startActivity(Intent(context, MainActivity::class.java))
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
