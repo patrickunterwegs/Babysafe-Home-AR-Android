@@ -120,8 +120,8 @@
 
                 <ImageView
                     android:id="@+id/about_app_techbee_logo"
-                    android:layout_width="150dp"
-                    android:layout_height="100dp"
+                    android:layout_width="200dp"
+                    android:layout_height="150dp"
                     android:layout_margin="8dp"
                     android:contentDescription="@string/link_techbee"
                     android:importantForAccessibility="no"
