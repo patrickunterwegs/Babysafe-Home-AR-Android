@@ -45,7 +45,7 @@ https://babysafe.techbee.at"</string>
 Babysafe Home AR"</string>
     <string name="intro_info_text">"Your little helper to make your home a safer place for your baby!"</string>
     <string name="intro_howto_header">"How it works"</string>
-    <string name="intro_howto_text">"Open the camera view through the button and move the camera preview to different places in your house. Once a possible danger was found, you will get an info and instructions on how to ban that danger. The found dangers are added to your list."</string>
+    <string name="intro_howto_text">"Open the camera view using the button and direct the camera preview to different places in your house. Once a possible danger is found, you will get an info and instructions on how to ban that danger. The found dangers are added to your list."</string>
     <string name="intro_tell_us_baby_name">"What do you call your toddler?"</string>
     <string name="intro_default_baby_name">"Your toddler"</string>
     <string name="score_badge_unlocked">"Detection Detective"</string>
@@ -71,7 +71,7 @@ Babysafe Home AR"</string>
     <string name="checklist_item_buy">"Buy"</string>
     <string name="checklist_unlock_button">"Unlock"</string>
     <string name="checklist_dialog_first_banned_title">"First danger banned!"</string>
-    <string name="checklist_dialog_first_banned_message">"Super! You have banned the first baby danger for %1$s from your home! Continue like this, unlock and ban all dangers you can find in your home!
+    <string name="checklist_dialog_first_banned_message">"Super! You have banned the first baby danger for %1$s from your home! Keep going, unlock and ban all dangers you can find in your home!
 By the way, some dangers can be banned with specific tools! Some of the dangers have a shop-link that bring you directly to a tool to ban the danger!"</string>
     <string name="checklist_banned_icon_content_desc">"Danger banned"</string>
     <string name="dialog_disclaimer_title">"Disclaimer"</string>
@@ -92,7 +92,7 @@ Note: As an Affiliate-Associates we earn from qualifying purchases."</string>
     <string name="menu_main_bottombar_about">"About"</string>
     <string name="menu_main_bottombar_support">"Support"</string>
     <string name="menu_main_bottombar_disclaimer">"Disclaimer"</string>
-    <string name="menu_main_bottombar_recommend">"Tell-a-friend"</string>
+    <string name="menu_main_bottombar_recommend">"Tell a friend"</string>
     <string name="menu_main_bottombar_shops">"Change shop"</string>
     <string name="articles_notification_channel_name">"Tips Notification Channel"</string>
     <string name="articles_notification_channel_description">"Tips Notification Channel for regular updates on new tip."</string>
@@ -119,7 +119,7 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_technical_support">"Technical Support"</string>
     <string name="about_privacy_policy">"Privacy Policy"</string>
     <string name="links">"Links"</string>
-    <string name="store_listing">"Babysafe Home AR is an app that helps you to make your home a safer place for your baby in a fun and innovative way by using elements of „Augmented Reality (AR)“. Use your camera to detect objects in your home, if the objects could be a possible danger for your toddler, Babysafe Home AR will notify and show you how you can avoid accidents! Keep track of what you have to take care of in a checklist and get additional, regular safety tips and advice! 
+    <string name="store_listing">"Babysafe Home AR is an app that helps you make your home a safer place for your baby in a fun and innovative way by using elements of „Augmented Reality (AR)“. Use your camera to detect objects in your home, and if the objects could be a possible danger for your toddler, Babysafe Home AR will notify and show you how you can avoid accidents! Keep track of what you have to take care of in a checklist and get additional, regular safety tips and advice! 
 
 *Features*
 - Use your camera to detect dangers: With the camera view you can point your cellphone at different objects in your home. Babysafe Home AR will inform you about possible dangers for your little one and how you can avoid accidents.
