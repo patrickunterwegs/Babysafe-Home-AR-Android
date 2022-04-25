@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- Strings used for fragments for navigation -->
     <string name="close">"Schließen"</string>
@@ -53,17 +53,17 @@ Babysafe Home AR"</string>
     <string name="score_badge_articles">"Responsible Reader"</string>
     <string name="score_score_header">"Punkte"</string>
     <string name="score_nothing_unlocked_header">"Auf geht's!"</string>
-    <string name="score_nothing_unlocked_text">"Der erste Schritt ist getan, du hast Babysafe Home AR installiert und damit die ersten 10 Punkte verdient! Starte die Kameraansicht, schalte alle möglichen Gefahren für %2$s frei um weiter Punkte zu erzielen!"</string>
+    <string name="score_nothing_unlocked_text">"Der erste Schritt ist getan, du hast Babysafe Home AR installiert und damit die ersten 10 Punkte verdient! Starte die Kameraansicht, schalte alle möglichen Gefahren für <xliff:g id="baby_name">%2$s</xliff:g> frei um weiter Punkte zu erzielen!"</string>
     <string name="score_first_unlocked_header">"Toller Start!"</string>
-    <string name="score_first_unlocked_text">"Du hast einige mögliche Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!"</string>
+    <string name="score_first_unlocked_text">"Du hast einige mögliche Gefahren für <xliff:g id="baby_name">%2$s</xliff:g> freigeschaltet und <xliff:g id="score">%1$d</xliff:g> Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!"</string>
     <string name="score_half_unlocked_header">"Gut gemacht!"</string>
-    <string name="score_half_unlocked_text">"Du hast mehr als die Hälfte der möglichen Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und finde alle Gefahren in deinem Zuhause!"</string>
+    <string name="score_half_unlocked_text">"Du hast mehr als die Hälfte der möglichen Gefahren für <xliff:g id="baby_name">%2$s</xliff:g> freigeschaltet und <xliff:g id="score">%1$d</xliff:g> Punkte erreicht! Mach weiter so und finde alle Gefahren in deinem Zuhause!"</string>
     <string name="score_all_unlocked_header">"Super!"</string>
-    <string name="score_all_unlocked_text">"Du hast alle Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Schaue dir die Liste der Gefahren durch und wie du sie vermeiden kannst!"</string>
+    <string name="score_all_unlocked_text">"Du hast alle Gefahren für <xliff:g id="baby_name">%2$s</xliff:g> freigeschaltet, die mit dieser App erkannt werden können und <xliff:g id="score">%1$d</xliff:g> Punkte erreicht! Schaue dir die Liste der Gefahren durch und wie du sie vermeiden kannst!"</string>
     <string name="score_half_banned_header">"Großartig!"</string>
-    <string name="score_half_banned_text">"Du hast mehr als die Hälfte der Gefahren für %2$s freigeschaltet, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Bleib dran und markiere alle möglichen Gefahren als gecheckt/gebannt um weitere Punkte zu erhalten!"</string>
+    <string name="score_half_banned_text">"Du hast mehr als die Hälfte der Gefahren für <xliff:g id="baby_name">%2$s</xliff:g> freigeschaltet, die mit dieser App erkannt werden können und <xliff:g id="score">%1$d</xliff:g> Punkte erreicht! Bleib dran und markiere alle möglichen Gefahren als gecheckt/gebannt um weitere Punkte zu erhalten!"</string>
     <string name="score_all_banned_header">"Glückwunsch!"</string>
-    <string name="score_all_banned_text">"Du hast alle möglichen Gefahren für %2$s gebannt, die mit dieser App erkannt werden können und %1$d Punkte erreicht! Eine App kann immer nur eine Hilfestellung bieten um mögliche Gefahren für Babys zu finden. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für %2$s zu halten!"</string>
+    <string name="score_all_banned_text">"Du hast alle möglichen Gefahren für <xliff:g id="baby_name">%2$s</xliff:g> gebannt, die mit dieser App erkannt werden können und <xliff:g id="score">%1$d</xliff:g> Punkte erreicht! Eine App kann immer nur eine Hilfestellung bieten um mögliche Gefahren für Babys zu finden. Bleib wachsam und halte weiterhin die Augen offen um dein Zuhause sicher für <xliff:g id="baby_name">%2$s</xliff:g> zu halten!"</string>
     <string name="checklist_header">"Entsperre Sicherheits-Tipps indem du Gefahren in deinem Zuhause findest!"</string>
     <string name="checklist_unlock_info">"Du hast einen Großteil der Gefahren entsperrt, die du mit dieser App finden kannst. Du hast jetzt die Möglichkeit, die restlichen Gefahren auf einmal freizuschalten!"</string>
     <string name="checklist_all_unlocked">"Super! Du hast alle Gefahren, die von dieser App erkannt werden können, freigeschaltet! Schaue die Checkliste durch und stelle sicher, dass alle möglichen Gefahren in deinem Zuhause gebannt sind!"</string>
@@ -71,7 +71,7 @@ Babysafe Home AR"</string>
     <string name="checklist_item_buy">"Kaufen"</string>
     <string name="checklist_unlock_button">"Freischalten"</string>
     <string name="checklist_dialog_first_banned_title">"Erste Gefahr gebannt!"</string>
-    <string name="checklist_dialog_first_banned_message">"Super! Du hast die erste Gefahr für %1$s als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!
+    <string name="checklist_dialog_first_banned_message">"Super! Du hast die erste Gefahr für <xliff:g id="baby_name">%1$s</xliff:g> als gebannt markiert! Mach weiter so entsperre und banne alle Gefahren, die du in deinem Zuhause finden kannst!
 Übrigens, manche Gefahren können mit speziellen Hilfsmitteln gebannt werden! Einige der Gefahren haben einen Shop-Link hinterlegt, der dich direkt zu einem Shop mit dem jeweiligen Hilfsmittel bringt!"</string>
     <string name="checklist_banned_icon_content_desc">"Gefahr gebannt"</string>
     <string name="dialog_disclaimer_title">"Haftungsausschluss"</string>
