@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- Strings used for fragments for navigation -->
     <string name="close">"Close"</string>
@@ -53,17 +53,17 @@ Babysafe Home AR"</string>
     <string name="score_badge_articles">"Responsible Reader"</string>
     <string name="score_score_header">"Score"</string>
     <string name="score_nothing_unlocked_header">"Ready, set, go!"</string>
-    <string name="score_nothing_unlocked_text">"The first step is done, you have installed Babysafe Home AR and earned your first 10 points! Go and start the camera view to unlock possible dangers for %2$s and earn more points!"</string>
+    <string name="score_nothing_unlocked_text">"The first step is done, you have installed Babysafe Home AR and earned your first 10 points! Go and start the camera view to unlock possible dangers for <xliff:g id="baby_name">%2$s</xliff:g> and earn more points!"</string>
     <string name="score_first_unlocked_header">"Good start!"</string>
-    <string name="score_first_unlocked_text">"You have unlocked some possible dangers for %2$s and reached a score of %1$d! Keep going, unlock and ban all possible dangers!"</string>
+    <string name="score_first_unlocked_text">"You have unlocked some possible dangers for <xliff:g id="baby_name">%2$s</xliff:g> and reached a score of <xliff:g id="score">%1$d</xliff:g>! Keep going, unlock and ban all possible dangers!"</string>
     <string name="score_half_unlocked_header">"Well done!"</string>
-    <string name="score_half_unlocked_text">"You have unlocked more than half of the possible dangers for %2$s and reached a score of %1$d! Keep going and find all possible dangers in your home!"</string>
+    <string name="score_half_unlocked_text">"You have unlocked more than half of the possible dangers for <xliff:g id="baby_name">%2$s</xliff:g> and reached a score of <xliff:g id="score">%1$d</xliff:g>! Keep going and find all possible dangers in your home!"</string>
     <string name="score_all_unlocked_header">"Super!"</string>
-    <string name="score_all_unlocked_text">"You have unlocked all of the possible dangers for %2$s that you can find with this app and reached a score of %1$d! Now go through the dangers and check how you can mitigate them!"</string>
+    <string name="score_all_unlocked_text">"You have unlocked all of the possible dangers for <xliff:g id="baby_name">%2$s</xliff:g> that you can find with this app and reached a score of <xliff:g id="score">%1$d</xliff:g>! Now go through the dangers and check how you can mitigate them!"</string>
     <string name="score_half_banned_header">"Super!"</string>
-    <string name="score_half_banned_text">"You have banned more than half of the possible dangers for %2$s and reached a score of %1$d! Keep going and ban all possible dangers to unlock the Mitigation Master badge!"</string>
+    <string name="score_half_banned_text">"You have banned more than half of the possible dangers for <xliff:g id="baby_name">%2$s</xliff:g> and reached a score of <xliff:g id="score">%1$d</xliff:g>! Keep going and ban all possible dangers to unlock the Mitigation Master badge!"</string>
     <string name="score_all_banned_header">"Congratulations!"</string>
-    <string name="score_all_banned_text">"You have banned all of the possible dangers for %2$s that you can detect with this app and reached a score of %1$d! However, an app can only guide you to finding all possible dangers for babies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for %2$s!"</string>
+    <string name="score_all_banned_text">"You have banned all of the possible dangers for <xliff:g id="baby_name">%2$s</xliff:g> that you can detect with this app and reached a score of <xliff:g id="score">%1$d</xliff:g>! However, an app can only guide you to finding all possible dangers for babies. It will be up to you to find the remaining dangers and stay attentive to keep your surroundings safe for <xliff:g id="baby_name">%2$s</xliff:g>!"</string>
     <string name="checklist_header">"Unlock baby security checks by finding potential dangers for your baby in your home!"</string>
     <string name="checklist_unlock_info">"You have unlocked most of the dangers that you can find with this app. You now have the option to unlock the all of the remaining ones at once!"</string>
     <string name="checklist_all_unlocked">"Great! You have unlocked all dangers that can be recognized by this app! Check all of them and make sure to ban all dangers from your house!"</string>
@@ -71,7 +71,7 @@ Babysafe Home AR"</string>
     <string name="checklist_item_buy">"Buy"</string>
     <string name="checklist_unlock_button">"Unlock"</string>
     <string name="checklist_dialog_first_banned_title">"First danger banned!"</string>
-    <string name="checklist_dialog_first_banned_message">"Super! You have banned the first baby danger for %1$s from your home! Keep going, unlock and ban all dangers you can find in your home!
+    <string name="checklist_dialog_first_banned_message">"Super! You have banned the first baby danger for <xliff:g id="baby_name">%1$s</xliff:g> from your home! Keep going, unlock and ban all dangers you can find in your home!
 By the way, some dangers can be banned with specific tools! Some of the dangers have a shop-link that bring you directly to a tool to ban the danger!"</string>
     <string name="checklist_banned_icon_content_desc">"Danger banned"</string>
     <string name="dialog_disclaimer_title">"Disclaimer"</string>
