@@ -3,7 +3,7 @@
     <string name="danger_power_title">"Installing socket fuses"</string>
     <string name="danger_power_text">"Baby and child fingers fit exactly into the holes of a socket. Therefore, there is a particular risk of fatal electric shock. Using socket protectors can prevent this. Little crawlers are sure to immediately find the unsecured sockets in your home."</string>
     <string name="danger_toiletwater_title">"Close toilet seat"</string>
-    <string name="danger_toiletwater_text">"Children can drown in very shallow water and colourful toilet blocks encourage toddlers to try them. You can prevent both with a toilet lid safety device. So %1$s can neither fall in nor eat the poisonous toilet stone."</string>
+    <string name="danger_toiletwater_text">"Children can drown in very shallow water and colourful toilet blocks encourage toddlers to try them. You can prevent both with a toilet lid safety device, so %1$s can neither fall in nor eat the poisonous toilet stone."</string>
     <string name="danger_furniture_tipover_title">"Attach anti-tilt device for furniture"</string>
     <string name="danger_furniture_tipover_text">"When little ones become mobile, they try to hold on to everything and climb up. Furniture can tip over and fall on %1$s as a result. An anti-tip device for furniture can prevent the worst from happening. Large appliances, such as a TV, could also tip over and fall onto %1$s. Try to secure them with the help of the anti-tip device as well."</string>
     <string name="danger_furniture_fallingof_title">"Remove tablecloths"</string>
@@ -13,7 +13,7 @@
     <!-- Gym mice is not really an English phrase, children could be a suitable replacement but I have used monkey, please feel free to find a different replacement if you think it is not an accurate translation of Turnmause -->
     <string name="danger_furniture_edges_text">"The little monkeys can hit their heads on corners and edges when learning to walk or when playing. To prevent injuries, use a corner and/or edge protector."</string>
     <string name="danger_furniture_drawer_title">"Lock drawers"</string>
-    <string name="danger_furniture_drawer_text">"Drawers can bring several dangers at once: on the one hand they are a climbing aid for %1$s, but also intriguing and dangerous. Small children's fingers can quickly become trapped in the drawer. That hurts! Smart remedies are magnetic locks."</string>
+    <string name="danger_furniture_drawer_text">"Drawers can bring several dangers at once: on the one hand they are a climbing aid for %1$s, but also intriguing and dangerous. Small children's fingers can quickly become trapped in the drawer. That hurts! A smart remedy is the use of magnetic locks."</string>
     <string name="danger_plant_poison_title">"Remove poisonous plants"</string>
     <string name="danger_plant_poison_text">"Some plants are poisonous. Fruits, leaves and flowers can cause poisoning if eaten. Other plants secrete liquid, which can be dangerous to %1$s. If you are unsure, consult a plant guide, ask at your local nursery, or use your own plant identification apps. The safest thing to do is to remove the plants."</string>
     <string name="danger_plant_sting_title">"Keep prickly plants out of reach"</string>
@@ -23,13 +23,13 @@
     <string name="danger_washingmachine_title">"Lock washing machine"</string>
     <string name="danger_washingmachine_text">"The washing machine or clothes dryer are often used by children as a hiding place. It is especially dangerous when the door locks %1$s inside. With a universal lock, the door remains closed and does not provide a hiding place."</string>
     <string name="danger_radiator_title">"Protect hot radiators"</string>
-    <string name="danger_radiator_text">"Attention hot! Radiators and pipes become very hot and can cause burns. Pipes could be insulated. You could also make the radiator inaccessible for %1$s."</string>
+    <string name="danger_radiator_text">"Attention, hot! Radiators and pipes become very hot and can cause burns. Pipes could be insulated. You could also make the radiator inaccessible for %1$s."</string>
     <string name="danger_lightbulb_title">"Eliminate hot light fixtures"</string>
     <string name="danger_lightbulb_text">"Conventional light bulbs or halogen lamps get hot. Protect your child's fingers and do something good for the environment: LED lamps do not get hot and are also energy-saving."</string>
     <string name="danger_door_pinch_title">"Prevent jamming at door"</string>
     <string name="danger_door_pinch_text">"Trapped fingers in doors are one of the most common injuries. You can use a foam doorstop to prevent %1$s from getting their fingers caught in the door. Be careful not to use heavy door stops for the floor, as little ones could get hurt with them. The foam doorstops are specially designed for children."</string>
     <string name="danger_door_pinchback_title">"Preventing pinching on door hinges"</string>
-    <string name="danger_door_pinchback_text">"There is also a risk of pinching little children's fingers on the hinge side of a door. A pinch guard can reduce this risk."</string>
+    <string name="danger_door_pinchback_text">"There is also a risk of pinching little children's fingers on the hinge of a door. A pinch guard can reduce this risk."</string>
     <string name="danger_door_lockout_title">"Securely lock front door"</string>
     <string name="danger_door_lockout_text">"Especially in the case of front doors, there is also the danger that the toddlers lock themselves out unnoticed. A door lock can prevent %1$s from opening the door."</string>
     <string name="danger_window_title">"Prevent window fall"</string>
@@ -39,7 +39,7 @@
     <string name="danger_hotwater_title">"Avoid scalding by hot water"</string>
     <string name="danger_hotwater_text">"Hot water can cause %1$s severe scalding. A remedy is a faucet with integrated mixed water shut-off and safety lock. You can also lower the heating temperature of your hot water boiler to prevent severe scalding."</string>
     <string name="danger_boiler_title">"Ensure clean drinking water"</string>
-    <string name="danger_boiler_text">"If you lower the heating temperature to avoid scalding, this can lead to the formation of bacteria such as legionella, which can harm you and your family. But also old pipes can contaminate the drinking water. You can check the quality of your drinking water by regular water tests."</string>
+    <string name="danger_boiler_text">"If you lower the heating temperature to avoid scalding, this can lead to the formation of bacteria such as legionella, which can harm you and your family. Old pipes can contaminate the drinking water. You can check the quality of your drinking water by regular water tests."</string>
     <string name="danger_cleaning_supplies_title">"Safely lock chemicals"</string>
     <string name="danger_cleaning_supplies_text">"Detergents, cleaning products, and cosmetics contain chemicals that are lethal or dangerous for %1$s, especially if they get into the eyes or mouth. Sometimes the containers have a safety cap, but it is better to store them out of reach of the little ones. If this is not possible, you can also lock the cabinets with a magnetic lock."</string>
     <string name="danger_sofa_title">"Prevent sofa / bed fall"</string>
@@ -59,9 +59,9 @@
     <string name="danger_railing_title">"Secure railing with bars with plexiglass"</string>
     <string name="danger_railing_text">"When using a grille or railing, make sure that the bars are no more than 65 mm apart. This way you can be sure that your child's head will not get stuck and %1$s will not suffocate. You can use plexiglass if the distance is greater."</string>
     <string name="danger_dishwasher_title">"Secure dishwasher"</string>
-    <string name="danger_dishwasher_text">"The little kitchen helpers can get scalded by hot steam when the dishwasher door is opened. If your dishwasher doesn't have an automatic shut-off, the hot water can also cause scalding. Here you can help yourself with universal latches, so %1$s can not open the dishwasher so easily."</string>
+    <string name="danger_dishwasher_text">"Little kitchen helpers can get scalded by hot steam when the dishwasher door is opened. If your dishwasher doesn't have an automatic shut-off, the hot water can also cause scalding. Here you can help with universal latches, so %1$s can not open the dishwasher so easily."</string>
     <string name="danger_cable_title">"Cable out of range"</string>
-    <string name="danger_cable_text">"The little explorers of the world like to put everything in their mouths and chew on it - especially when they are teething. Even cables are not safe from their mouths. These are not only dangerous because the little ones can strangle themselves with them - when biting on a cable, %1$s can suffer a fatal electric shock. Cable hoses can help keep the cables safely wrapped."</string>
+    <string name="danger_cable_text">"The little explorers of the world like to put everything in their mouths and chew on it - especially when they are teething. Even cables are not safe from their mouths. These are not only dangerous because the little ones can strangle themselves with them - when chewing on a cable, %1$s can even suffer a fatal electric shock. Cable hoses can help keep the cables safely wrapped."</string>
     <string name="danger_pool_title">"Secure pool and paddling pool"</string>
     <string name="danger_pool_text">"Pools and wading pools are particularly dangerous for little non-swimmers. Small children can drown in water that is only a few centimeters deep. Therefore, make sure that pools and paddling pools are inaccessible for %1$s."</string>
     <string name="danger_knife_title">"Clear away sharp and pointed objects"</string>
@@ -69,19 +69,19 @@
     <string name="danger_bag_title">"Plastic bags out of reach"</string>
     <string name="danger_bag_text">"Plastic bags are not only harmful to our environment, but can also be dangerous to our young children. If %1$s put a plastic bag over their head, they could easily suffocate. Therefore, keep plastic bags out of reach or use cloth bags instead."</string>
     <string name="danger_toy_title">"Check toys for harmful substances"</string>
-    <string name="danger_toy_text">"Yes, even children's toys can be dangerous for %1$s. On one hand, they may not be suitable for the age of your child, on the other hand, they can contain dangerous pollutants and plasticizers that are dangerous for %1$s in the long term. So when buying toys, look carefully at what materials the toy is made of and try to choose toys with natural materials."</string>
+    <string name="danger_toy_text">"Yes, even children's toys can be dangerous for %1$s. On one hand, they may not be suitable for the age of your child, and on the other hand, they can contain dangerous pollutants and plasticizers that are dangerous for %1$s in the long term. So when buying toys, look carefully at what materials the toy is made of and try to choose toys with natural materials."</string>
     <string name="danger_smallitems_title">"Store small parts out of reach"</string>
-    <string name="danger_smallitems_text">"The little world explorers first check their surroundings with their mouths, so any find goes right there first. If %1$s swallows the objects, the worst case is that the item clogs the airways and %1$s chokes on it. In the best case, the object comes to light again after some time, but it can still cause some damage in the body. Therefore, try to keep all small, round objects out of reach from your toddler."</string>
+    <string name="danger_smallitems_text">"The little world explorers first check their surroundings with their mouths, so anything they find goes right there first. If %1$s swallows the objects, the worst case is that the item clogs the airways and %1$s chokes on it. In the best case, the object comes to light again after some time, but it can still cause some damage in the body. Therefore, try to keep all small, round objects out of reach from your toddler."</string>
     <string name="danger_weapons_title">"Lock weapons"</string>
     <string name="danger_weapons_text">"It is undisputed that weapons are not for children. Lock up firearms and stabbing weapons, but also batons and the like from your toddler. After all, you don't want %1$s to play with them and hurt or even kill themselves or others."</string>
     <string name="danger_battery_title">"Batteries out of range"</string>
     <string name="danger_battery_text">"Batteries, especially button batteries, should be kept safe from your child. If %1$s swallows them, it's an emergency and you need to go to the hospital immediately. Button cells can cause serious damage to your child's esophagus."</string>
     <string name="danger_cutlery_title">"Use children's cutlery"</string>
-    <string name="danger_cutlery_text">"Knives, forks, scissors, flames, have no place in children's games! - so says the  old proverb. The danger with cutlery is mainly the tips of the fork but sharp knives can also hurt %1$s. But of course, even the youngest children like to use cutlery like the grown-ups. Therefore, special children's cutlery with rounded tips and blunt knives is suitable."</string>
+    <string name="danger_cutlery_text">"Knives, forks, scissors, flames, have no place in children's games! - so says the old proverb. The danger with cutlery is mainly the tips of the fork but sharp knives can also hurt %1$s. Of course, even the youngest children like to use cutlery like the grown-ups. Therefore, special children's cutlery with rounded tips and blunt knives is suitable."</string>
     <string name="danger_cover_title">"Create pad and blanket free sleeping environment"</string>
     <string name="danger_cover_text">"For babies, blankets and bolsters also pose some danger, as they cannot free themselves if the bolster and blanket lands on their face. So if %1$s is still very small, avoid cushions and blankets when sleeping and when %1$s is unattended."</string>
     <string name="danger_mirror_title">"Protect mirrors and glass from breakage"</string>
-    <string name="danger_mirror_text">"Mirrors or glass plates pose a great danger, especially if they break. So that %1$s doesn't get hurt by splinters, you can already make sure when buying that you buy shatterproof mirrors. These are especially suitable for the children's room. If you want to be on the safe side, you can also cover existing mirrors or glass surfaces with a special film."</string>
+    <string name="danger_mirror_text">"Mirrors or glass plates pose a great danger, especially if they break. So that %1$s doesn't get hurt by splinters, you can buy shatterproof mirrors. These are especially suitable for the children's room. If you want to be on the safe side, you can also cover existing mirrors or glass surfaces with a special film."</string>
     <string name="danger_fireplace_title">"Secure fireplaces"</string>
     <string name="danger_fireplace_text">"To protect %1$s against burns from a chimney or other fireplace in your home, a grate is can be very helpful. Unfortunately, normal grates are not suitable for this purpose, as they are often made of wood or plastic. A heat resistant safety grate will protect little curious kids from dangerous burns from fireplaces."</string>
 </resources>
