@@ -120,18 +120,18 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_privacy_policy">"Datenschutzerklärung"</string>
     <string name="links">"Links"</string>
 
-    <string name="store_listing">"Babysafe Home AR is an app that helps you make your home a safer place for your baby in a fun and innovative way by using elements of „Augmented Reality (AR)“. Use your camera to detect objects in your home, and if the objects could be a possible danger for your toddler, Babysafe Home AR will notify and show you how you can avoid accidents! Keep track of what you have to take care of in a checklist and get additional, regular safety tips and advice!
+    <string name="store_listing">"Babysafe Home AR ist eine App, die Ihnen hilft, Ihr Zuhause auf unterhaltsame und innovative Weise mit Elementen der "Augmented Reality (AR)" zu einem sichereren Ort für Ihr Baby zu machen. Verwenden Sie Ihre Kamera, um Objekte in Ihrem Zuhause zu erkennen. Wenn die Objekte eine mögliche Gefahr für Ihr Kleinkind darstellen könnten, wird Babysafe Home AR Sie benachrichtigen und Ihnen zeigen, wie Sie Unfälle vermeiden können! Behalten Sie in einer Checkliste den Überblick, worauf Sie achten müssen, und erhalten Sie zusätzliche Sicherheitstipps und Ratschläge!
 
 *Features*
-- Use your camera to detect dangers: With the camera view you can point your cellphone at different objects in your home. Babysafe Home AR will inform you about possible dangers for your little one and how you can avoid accidents.
-- Use the checklist to mark dangers as banned: Once you have detected possible dangers for your baby with the camera, the danger is automatically added to your checklist. Once you have banned the possible danger from your house, you can mark the entries as checked!
-- Get daily tips, infos and recommendations: Get tips and further recommendations how to make your home a safer place for your baby!
+- Nutzen Sie Ihre Kamera, um Gefahren zu erkennen: Mit der Kameraansicht können Sie Ihr Handy auf verschiedene Objekte in Ihrem Zuhause richten. Babysafe Home AR informiert Sie über mögliche Gefahren für Ihr Kind und wie Sie Unfälle vermeiden können.
+- Nutzen Sie die Checkliste, um Gefahren als gebannt zu markieren: Sobald Sie mögliche Gefahren für Ihr Baby mit der Kamera erkannt haben, wird die Gefahr automatisch zu Ihrer Checkliste hinzugefügt. Sobald Sie die mögliche Gefahr aus Ihrem Haus gebannt haben, können Sie die Einträge als geprüft markieren!
+- Erhalten Sie Tipps, Infos und Empfehlungen: Erhalten Sie weitere Tipps und Empfehlungen, wie Sie Ihr Zuhause zu einem sicheren Ort für Ihr Baby machen können!
 
-*How it works*
-Open the camera in Babysafe Home AR to use our object detection functionalities. Point the camera at different objects in your home. Make sure to cover single, full objects on the screen. If the object could cause accidents or be a possible danger for your little one, Babysafe will notify you and give you advice how to avoid possible accidents.
+*Wie es funktioniert*
+Öffnen Sie die Kamera in Babysafe Home AR, um unsere Objekterkennungsfunktionen zu nutzen. Richten Sie die Kamera auf verschiedene Objekte in Ihrem Zuhause. Achten Sie darauf, dass Sie einzelne, vollständige Objekte auf dem Bildschirm abdecken. Wenn das Objekt Unfälle verursachen oder eine mögliche Gefahr für Ihr Kind darstellen könnte, wird Babysafe Sie benachrichtigen und Ihnen Tipps geben, wie Sie mögliche Unfälle vermeiden können.
 
 
-*Disclaimer*
-Babysafe Home AR can give you advice and raise awareness for the safety of your baby. Even though you might have marked all dangers discovered by the app as banned, we cannot guarantee that nothing will happen. Watch out, every home has individual dangers for the little ones and it is your responsibility to make your home a safe place for your baby!"</string>
+*Haftungsausschluss*
+Babysafe Home AR kann Ihnen Ratschläge geben und das Bewusstsein für die Sicherheit Ihres Babys schärfen. Auch wenn Sie alle von der App entdeckten Gefahren als verboten markiert haben, können wir nicht garantieren, dass nichts passieren kann. Passen Sie auf, jedes Zuhause birgt individuelle Gefahren für die Kleinen und es liegt in Ihrer Verantwortung, Ihr Zuhause zu einem sicheren Ort für Ihr Baby zu machen!"</string>
 
 </resources>
