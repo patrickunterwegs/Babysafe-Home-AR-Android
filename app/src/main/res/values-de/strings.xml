@@ -119,4 +119,19 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_technical_support">"Technischer Support"</string>
     <string name="about_privacy_policy">"Datenschutzerklärung"</string>
     <string name="links">"Links"</string>
+
+    <string name="store_listing">"Babysafe Home AR is an app that helps you make your home a safer place for your baby in a fun and innovative way by using elements of „Augmented Reality (AR)“. Use your camera to detect objects in your home, and if the objects could be a possible danger for your toddler, Babysafe Home AR will notify and show you how you can avoid accidents! Keep track of what you have to take care of in a checklist and get additional, regular safety tips and advice!
+
+*Features*
+- Use your camera to detect dangers: With the camera view you can point your cellphone at different objects in your home. Babysafe Home AR will inform you about possible dangers for your little one and how you can avoid accidents.
+- Use the checklist to mark dangers as banned: Once you have detected possible dangers for your baby with the camera, the danger is automatically added to your checklist. Once you have banned the possible danger from your house, you can mark the entries as checked!
+- Get daily tips, infos and recommendations: Get tips and further recommendations how to make your home a safer place for your baby!
+
+*How it works*
+Open the camera in Babysafe Home AR to use our object detection functionalities. Point the camera at different objects in your home. Make sure to cover single, full objects on the screen. If the object could cause accidents or be a possible danger for your little one, Babysafe will notify you and give you advice how to avoid possible accidents.
+
+
+*Disclaimer*
+Babysafe Home AR can give you advice and raise awareness for the safety of your baby. Even though you might have marked all dangers discovered by the app as banned, we cannot guarantee that nothing will happen. Watch out, every home has individual dangers for the little ones and it is your responsibility to make your home a safe place for your baby!"</string>
+
 </resources>
