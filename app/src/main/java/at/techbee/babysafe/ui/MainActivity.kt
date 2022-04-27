@@ -39,8 +39,6 @@ class MainActivity : AppCompatActivity() {
         const val TAB_INDEX_SCORE = 2
         const val TAB_INDEX_TIPS = 3
 
-        const val SETTING_SHOPPING_NETWORK = "setting_shop_network"
-        const val SETTING_SHOPPING_COUNTRY = "setting_shop_country"
         const val SETTING_THEME = "setting_theme"
         private const val THEME_DEFAULT = 0
         const val THEME_YELLOW = 1

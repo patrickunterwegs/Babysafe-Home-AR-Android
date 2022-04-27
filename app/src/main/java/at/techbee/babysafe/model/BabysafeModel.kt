@@ -1,7 +1,6 @@
 package at.techbee.babysafe.model
 
 import android.app.Application
-import android.content.Context
 import android.content.SharedPreferences
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
@@ -12,7 +11,6 @@ import at.techbee.babysafe.R
 import at.techbee.babysafe.data.BabyDanger
 import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.data.ShoppingNetwork
-import at.techbee.babysafe.ui.MainActivity
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
@@ -20,7 +18,7 @@ import java.util.concurrent.TimeUnit
 
 class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
-    private val prefs: SharedPreferences = application.getSharedPreferences(PREFS_MODEL, Context.MODE_PRIVATE)
+    private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(getApplication())
 
     var babyDangers: MutableLiveData<MutableList<BabyDanger>> = MutableLiveData(BabyDanger.values().toMutableList())
     var safetyTips: MutableLiveData<MutableList<SafetyTip>> = MutableLiveData(SafetyTip.values().toMutableList())
@@ -38,24 +36,24 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     var newDangerDetected = MutableLiveData(false)
 
 
-    var newSafetyTip = MutableLiveData(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
+    var newSafetyTip = MutableLiveData(prefs.getString(PREFS_SAFETYTIPS_UNLOCKED_NEW, null))
 
     var babyName = MutableLiveData(prefs.getString(PREFS_MODEL_BABY_NAME, application.getString(R.string.intro_default_baby_name)))
 
-    var shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
-    private var shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
+    var shoppingCountry = prefs.getString(PREFS_SHOPPING_COUNTRY, ShoppingNetwork.getDefaultShoppingCountry(application))
+    private var shoppingNetworkName = prefs.getString(PREFS_SHOPPING_NETWORK, ShoppingNetwork.getDefaultShoppingNetwork(application).name)
     var shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
 
     companion object {
-        const val PREFS_MODEL = "prefsBabysafeModel"
-        const val PREFS_MODEL_BABY_NAME = "setting_baby_name"
-        const val PREFS_MODEL_CHECKLIST_DANGERS_BANNED = "prefsBabysafeModelChecklistDangersBanned"
-        const val PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED = "prefsBabysafeModelChecklistDangersUnlocked"
-        const val PREFS_MODEL_SAFETYTIP_UNLOCK_TIME = "prefsBabysafeModelArticleUnlockTime"
-        const val PREFS_MODEL_SAFETYTIPS_UNLOCKED = "prefsBabysafeModelSafetyTipsUnlocked"
-        const val PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW = "prefsBabysafeModelSafetyTipsUnlockedNew"
-        const val PREFS_MODEL_SAFETYTIPS_READ = "prefsBabysafeModelSafetyTipsRead"
-
+        const val PREFS_MODEL_BABY_NAME = "baby_name"
+        const val PREFS_SHOPPING_NETWORK = "shop_network"
+        const val PREFS_SHOPPING_COUNTRY = "shop_country"
+        const val PREFS_DANGERS_BANNED = "dangers_banned"
+        const val PREFS_DANGERS_UNLOCKED = "dangers_unlocked"
+        const val PREFS_SAFETYTIP_UNLOCK_TIME = "article_unlock_time"
+        const val PREFS_SAFETYTIPS_UNLOCKED = "safetytips_unlocked"
+        const val PREFS_SAFETYTIPS_UNLOCKED_NEW = "safetytips_unlocked_new"
+        const val PREFS_SAFETYTIPS_READ = "safetytips_read"
 
         const val UNLOCK_ALL_THRESHOLD = 0.7F
 
@@ -73,8 +71,8 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      */
     fun loadFromPrefs() {
         // load Danger status
-        val babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, setOf("POWER"))?.toMutableList())
-        val babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, null)?.toMutableList())
+        val babyDangersUnlocked = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_DANGERS_UNLOCKED, setOf("POWER"))?.toMutableList())
+        val babyDangersBanned = BabyDanger.getDangersFromStringList(prefs.getStringSet(PREFS_DANGERS_BANNED, null)?.toMutableList())
 
         babyDangers.value?.forEach { danger ->
             if(babyDangersUnlocked.contains(danger))
@@ -84,8 +82,8 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         }
         babyDangers.value?.sortBy { it.isBanned }
 
-        val safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
-        val safetyTipsRead = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_MODEL_SAFETYTIPS_READ, null)?.toMutableList())
+        val safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
+        val safetyTipsRead = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(PREFS_SAFETYTIPS_READ, null)?.toMutableList())
 
         safetyTips.value?.forEach { tip ->
             if(safetyTipsUnlocked.contains(tip))
@@ -94,11 +92,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
                 tip.isRead = true
         }
 
-        newSafetyTip.postValue(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
+        newSafetyTip.postValue(prefs.getString(PREFS_SAFETYTIPS_UNLOCKED_NEW, null))
 
         // Shopping Network
-        shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
-        shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
+        shoppingCountry = prefs.getString(PREFS_SHOPPING_COUNTRY, null)
+        shoppingNetworkName = prefs.getString(PREFS_SHOPPING_NETWORK, null)
         shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
 
         // notify observers
@@ -111,12 +109,19 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putString(PREFS_MODEL_BABY_NAME, name).apply()
     }
 
+    fun saveShopSettings(newCountry: String, newShoppingNetwork: ShoppingNetwork) {
+        prefs.edit().putString(PREFS_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
+        shoppingNetwork = newShoppingNetwork
+        prefs.edit().putString(PREFS_SHOPPING_COUNTRY, newCountry).apply()
+        shoppingCountry = newCountry
+    }
+
 
     fun saveBabyDangers() {
         val unlocked = babyDangers.value?.filter { it.isUnlocked }
         val banned = babyDangers.value?.filter { it.isBanned }
-        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED, BabyDanger.getStringListFromBabyDangers(unlocked)).apply()
-        prefs.edit().putStringSet(PREFS_MODEL_CHECKLIST_DANGERS_BANNED, BabyDanger.getStringListFromBabyDangers(banned)).apply()
+        prefs.edit().putStringSet(PREFS_DANGERS_UNLOCKED, BabyDanger.getStringListFromBabyDangers(unlocked)).apply()
+        prefs.edit().putStringSet(PREFS_DANGERS_BANNED, BabyDanger.getStringListFromBabyDangers(banned)).apply()
         babyDangers.postValue(babyDangers.value)
     }
 
@@ -124,8 +129,8 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         val unlocked = safetyTips.value?.filter { it.isUnlocked }
         val read = safetyTips.value?.filter { it.isRead }
 
-        prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(unlocked)).apply()
-        prefs.edit().putStringSet(PREFS_MODEL_SAFETYTIPS_READ, SafetyTip.getStringListFromBabySafetyTip(read)).apply()
+        prefs.edit().putStringSet(PREFS_SAFETYTIPS_UNLOCKED, SafetyTip.getStringListFromBabySafetyTip(unlocked)).apply()
+        prefs.edit().putStringSet(PREFS_SAFETYTIPS_READ, SafetyTip.getStringListFromBabySafetyTip(read)).apply()
 
         safetyTips.postValue(safetyTips.value)
     }
@@ -136,7 +141,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * @return true if a new article was unlocked, else false
      */
     fun unlockArticleIfApplicable(): Boolean {
-        if (prefs.getLong(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME, 0L) < System.currentTimeMillis() && safetyTipsProgress.value?:0f < 1.0) {
+        if (prefs.getLong(PREFS_SAFETYTIP_UNLOCK_TIME, 0L) < System.currentTimeMillis() && safetyTipsProgress.value?:0f < 1.0) {
 
             val next = getNextSafetyTipToUnlock()
             if(next?.isUnlocked == false) {
@@ -151,7 +156,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
                 val tomorrow = ZonedDateTime.of(now.year, now.monthValue, now.dayOfMonth, 0, 0, 0, 0, ZoneId.systemDefault())
                 tomorrow.plusDays(1).toInstant().toEpochMilli()
             }
-            prefs.edit().putLong(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME, nextUnlockTime).apply()
+            prefs.edit().putLong(PREFS_SAFETYTIP_UNLOCK_TIME, nextUnlockTime).apply()
             return true
         }
         return false
@@ -166,11 +171,11 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun resetAll() {
-        prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED).apply()
-        prefs.edit().remove(PREFS_MODEL_CHECKLIST_DANGERS_BANNED).apply()
-        prefs.edit().remove(PREFS_MODEL_SAFETYTIP_UNLOCK_TIME).apply()
-        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED).apply()
-        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_READ).apply()
+        prefs.edit().remove(PREFS_DANGERS_UNLOCKED).apply()
+        prefs.edit().remove(PREFS_DANGERS_BANNED).apply()
+        prefs.edit().remove(PREFS_SAFETYTIP_UNLOCK_TIME).apply()
+        prefs.edit().remove(PREFS_SAFETYTIPS_UNLOCKED).apply()
+        prefs.edit().remove(PREFS_SAFETYTIPS_READ).apply()
         loadFromPrefs()
         unlockArticleIfApplicable()
     }
@@ -178,7 +183,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     fun unlockAllSafetyTips() {
         safetyTips.value?.forEach { it.isUnlocked = true }
         saveSafetyTips()
-        prefs.edit().remove(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW).apply()
+        prefs.edit().remove(PREFS_SAFETYTIPS_UNLOCKED_NEW).apply()
     }
 
     fun unlockAllBabyDangers() {

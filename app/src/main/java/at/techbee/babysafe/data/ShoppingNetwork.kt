@@ -8,7 +8,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import androidx.preference.PreferenceManager
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.DialogShopSelectBinding
 import at.techbee.babysafe.model.BabysafeModel
@@ -129,7 +128,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
          * If the country is not a defined country for a shopping network, Locale.ROOT.country is returned, this should
          * be interpreted as World.
          */
-        private fun getDefaultShoppingCountry(context: Context): String {
+        fun getDefaultShoppingCountry(context: Context): String {
 
             val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
             val country = when {
@@ -221,11 +220,8 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                 .setPositiveButton(R.string.save) { _, _, ->
                     val newIndex = dialogShopSelectBinding.dialogShopSelectSpinner.selectedItemPosition
                     val newShoppingNetwork = curShoppingNetworks[newIndex]
-                    PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_NETWORK, newShoppingNetwork.name).apply()
-                    model.shoppingNetwork = newShoppingNetwork
 
-                    PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MainActivity.SETTING_SHOPPING_COUNTRY, curCountry).apply()
-                    model.shoppingCountry = curCountry
+                    model.saveShopSettings(curCountry, newShoppingNetwork)
 
                     // coming from ChecklistItemAdapter needs to open the link after selecting the shop
                     babyDanger?.getLink(model.shoppingNetwork!!)?.let {

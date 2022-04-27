@@ -13,6 +13,7 @@ import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.preference.PreferenceManager
 import at.techbee.babysafe.data.SafetyTip
 import at.techbee.babysafe.model.BabysafeModel
 
@@ -30,14 +31,14 @@ class NotificationPublisher : BroadcastReceiver() {
             val curSafetyTip = SafetyTip.values()[safetyTipId]
 
             // get the unlocked articles to doublecheck if it is already there
-            val prefs = context.getSharedPreferences(BabysafeModel.PREFS_MODEL, Context.MODE_PRIVATE)
-            val safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(BabysafeModel.PREFS_MODEL_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
+            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+            val safetyTipsUnlocked = SafetyTip.getBabySafetyTipFromStringList(prefs.getStringSet(BabysafeModel.PREFS_SAFETYTIPS_UNLOCKED, null)?.toMutableList())
 
             if(safetyTipsUnlocked.contains(curSafetyTip))
                 notificationManager.cancel(safetyTipId)
             else {
                 notificationManager.notify(safetyTipId, notification)
-                prefs.edit().putString(BabysafeModel.PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, curSafetyTip.name).apply()
+                prefs.edit().putString(BabysafeModel.PREFS_SAFETYTIPS_UNLOCKED_NEW, curSafetyTip.name).apply()
 
             }
         }
