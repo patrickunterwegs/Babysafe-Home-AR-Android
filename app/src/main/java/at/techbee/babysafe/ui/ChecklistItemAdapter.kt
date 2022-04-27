@@ -38,7 +38,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
         val curBabyDanger = currentList[pos]
         holder.title.text = context.getString(curBabyDanger.title)
-        holder.description.text = context.getString(curBabyDanger.description, model.babyName)
+        holder.description.text = context.getString(curBabyDanger.description, model.babyName.value)
 
         val babyDangerUri = curBabyDanger.getLink(model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context))
         if(babyDangerUri != null) {
@@ -52,7 +52,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
         }
 
         holder.shareButton.setOnClickListener {
-            context.startActivity(curBabyDanger.getShareIntent(context, model.babyName, model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
+            context.startActivity(curBabyDanger.getShareIntent(context, model.babyName.value ?: context.getString(R.string.intro_default_baby_name), model.shoppingNetwork ?: ShoppingNetwork.getDefaultShoppingNetwork(context)))
         }
 
         holder.card.isChecked = curBabyDanger.isBanned
@@ -106,7 +106,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
     private fun showFirstDangerBannedDialog() {
 
         val dialogBinding = DialogFirstBannedBinding.inflate(LayoutInflater.from(parentViewGroup?.context), parentViewGroup, false)
-        dialogBinding.dialogFirstBannedText.text =  context.getString(R.string.checklist_dialog_first_banned_message, model.babyName)
+        dialogBinding.dialogFirstBannedText.text =  context.getString(R.string.checklist_dialog_first_banned_message, model.babyName.value)
 
         MaterialAlertDialogBuilder(context)
             .setView(dialogBinding.root)

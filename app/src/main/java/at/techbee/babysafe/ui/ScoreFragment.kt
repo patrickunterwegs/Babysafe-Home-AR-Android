@@ -117,12 +117,17 @@ class ScoreFragment : Fragment() {
             updateScore()
         }
 
+        model.babyName.observe(viewLifecycleOwner) {
+            updateScore()
+        }
+
         return binding!!.root
     }
 
     override fun onResume() {
         super.onResume()
         model.loadFromPrefs()
+        updateScore()     // Also updates baby name if changed!
     }
 
 
@@ -192,9 +197,6 @@ class ScoreFragment : Fragment() {
 
     private fun updateScore() {
 
-        if(curScore == getScore())
-            return   // we continue only when all values are set by the observers
-
         curScore = getScore() ?: return
 
         if(lastScore != curScore && curScore != 0) {
@@ -236,43 +238,43 @@ class ScoreFragment : Fragment() {
 
 
         binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
-        binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, curScore, model.babyName)
+        binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, curScore, model.babyName.value)
 
         when {
             model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0 == 1.0f -> {   // all dangers unlocked and banned
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_king)
                 binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
-                binding?.scoreText?.text = getString(R.string.score_all_banned_text, curScore, model.babyName)
+                binding?.scoreText?.text = getString(R.string.score_all_banned_text, curScore, model.babyName.value)
             }
             /* percentBanned == 1.0F -> {          // All of the dangers banned
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
                 binding?.scoreHeader?.text = getString(R.string.score_all_banned_header)
-                binding?.scoreText?.text = getString(R.string.score_all_banned_header, score, model.babyName)
+                binding?.scoreText?.text = getString(R.string.score_all_banned_header, score, model.babyName.value)
             } */
             model.bannedProgress.value?:0f in 0.5 .. 0.99 -> {          // Half of the dangers banned
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_hero)
                 binding?.scoreHeader?.text = getString(R.string.score_half_banned_header)
-                binding?.scoreText?.text = getString(R.string.score_half_banned_text, curScore, model.babyName)
+                binding?.scoreText?.text = getString(R.string.score_half_banned_text, curScore, model.babyName.value)
             }
             model.unlockedProgress.value?:0f == 1.0F -> {          // All dangers unlocked
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_posing)
                 binding?.scoreHeader?.text = getString(R.string.score_all_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_all_unlocked_text, curScore, model.babyName)
+                binding?.scoreText?.text = getString(R.string.score_all_unlocked_text, curScore, model.babyName.value)
             }
             model.unlockedProgress.value?:0f in 0.5 .. 0.99 -> {          // Half of the dangers unlocked
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_flying)
                 binding?.scoreHeader?.text = getString(R.string.score_half_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_half_unlocked_text, curScore, model.babyName)
+                binding?.scoreText?.text = getString(R.string.score_half_unlocked_text, curScore, model.babyName.value)
             }
             model.unlockedProgress.value?:0f in 0.1 .. 0.5 -> {          // Half of the dangers unlocked
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_jumping)
                 binding?.scoreHeader?.text = getString(R.string.score_first_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_first_unlocked_text, curScore, model.babyName)
+                binding?.scoreText?.text = getString(R.string.score_first_unlocked_text, curScore, model.babyName.value)
             }
             else ->  {                // No dangers unlocked
                 binding?.scoreBottomImage?.setImageResource(R.drawable.ic_astronaut_phone)
                 binding?.scoreHeader?.text = getString(R.string.score_nothing_unlocked_header)
-                binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, curScore, model.babyName)
+                binding?.scoreText?.text = getString(R.string.score_nothing_unlocked_text, curScore, model.babyName.value)
             }
         }
         binding?.scoreBottomImage?.visibility = View.VISIBLE

@@ -40,17 +40,15 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
 
     var newSafetyTip = MutableLiveData(prefs.getString(PREFS_MODEL_SAFETYTIPS_UNLOCKED_NEW, null))
 
-    var babyName: String = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_BABY_NAME, null) ?: application.getString(R.string.intro_default_baby_name)
-        set(value) {
-            PreferenceManager.getDefaultSharedPreferences(getApplication()).edit().putString(MainActivity.SETTING_BABY_NAME, value).apply()
-            field = value
-        }
+    var babyName = MutableLiveData(prefs.getString(PREFS_MODEL_BABY_NAME, application.getString(R.string.intro_default_baby_name)))
+
     var shoppingCountry = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_COUNTRY, null)
     private var shoppingNetworkName = PreferenceManager.getDefaultSharedPreferences(getApplication()).getString(MainActivity.SETTING_SHOPPING_NETWORK, null)
     var shoppingNetwork = shoppingNetworkName?.let { ShoppingNetwork.valueOf(it) }
 
     companion object {
         const val PREFS_MODEL = "prefsBabysafeModel"
+        const val PREFS_MODEL_BABY_NAME = "setting_baby_name"
         const val PREFS_MODEL_CHECKLIST_DANGERS_BANNED = "prefsBabysafeModelChecklistDangersBanned"
         const val PREFS_MODEL_CHECKLIST_DANGERS_UNLOCKED = "prefsBabysafeModelChecklistDangersUnlocked"
         const val PREFS_MODEL_SAFETYTIP_UNLOCK_TIME = "prefsBabysafeModelArticleUnlockTime"
@@ -107,6 +105,10 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
         safetyTips.postValue(safetyTips.value)
         babyDangers.value?.sortBy { it.isBanned }
         babyDangers.postValue(babyDangers.value)
+    }
+
+    fun saveBabyName(name: String) {
+        prefs.edit().putString(PREFS_MODEL_BABY_NAME, name).apply()
     }
 
 

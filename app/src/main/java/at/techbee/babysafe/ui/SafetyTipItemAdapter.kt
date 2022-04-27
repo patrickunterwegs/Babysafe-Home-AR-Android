@@ -33,7 +33,7 @@ class SafetyTipItemAdapter(var context: Context, private var model: BabysafeMode
 
         val curTip = currentList[pos]
         holder.title.text = context.getString(curTip.title)
-        holder.content.text = context.getString(curTip.description, model.babyName)
+        holder.content.text = context.getString(curTip.description, model.babyName.value)
 
         if(curTip.image == null)
             holder.featureImage.visibility = View.GONE

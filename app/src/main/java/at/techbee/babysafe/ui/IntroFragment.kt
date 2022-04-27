@@ -5,8 +5,6 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,9 +26,7 @@ class IntroFragment : Fragment() {
     private var _binding: FragmentIntroBinding? = null
     private val model: BabysafeModel by activityViewModels()
 
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
+    // This property is only valid between onCreateView and onDestroyView.
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -39,6 +35,8 @@ class IntroFragment : Fragment() {
     ): View {
 
         _binding = FragmentIntroBinding.inflate(inflater, container, false)
+        binding.lifecycleOwner = viewLifecycleOwner
+        binding.model = model
 
         binding.introColorfabYellow.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_YELLOW)     }
         binding.introColorfabPink.setOnClickListener { restartActivityWithTheme(MainActivity.THEME_PINK)   }
@@ -64,22 +62,16 @@ class IntroFragment : Fragment() {
             binding.introColorfabStandard.backgroundTintList = ColorStateList.valueOf((ContextCompat.getColor(requireContext(), R.color.md_theme_light_primaryContainer_contrast)))
         }
 
-        binding.introNameEdittext.addTextChangedListener(object: TextWatcher {
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {    }
-            override fun onTextChanged(text: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                model.babyName = text.toString()
-            }
-            override fun afterTextChanged(p0: Editable?) {  }
-        })
+        model.babyName.observe(viewLifecycleOwner) {
+            if(it?.isNotEmpty() == true)
+                model.saveBabyName(it)
+        }
+
         binding.introNameEdittext.setOnFocusChangeListener { _, hasFocus ->
-            if(model.babyName.isBlank()) {
-                model.babyName = getString(R.string.intro_default_baby_name)
-                binding.introNameEdittext.setText(R.string.intro_default_baby_name)
+            if(model.babyName.value.isNullOrBlank()) {
+                model.babyName.postValue(getString(R.string.intro_default_baby_name))
             }
-            if(hasFocus)
-                binding.introNameSave.visibility = View.VISIBLE
-            else
-                binding.introNameSave.visibility = View.GONE
+            binding.introNameSave.visibility = if(hasFocus) View.VISIBLE else View.GONE
         }
         binding.introNameSave.setOnClickListener {
             binding.introNameEdittext.clearFocus()
@@ -87,28 +79,7 @@ class IntroFragment : Fragment() {
             imm?.hideSoftInputFromWindow(requireView().windowToken, 0)
         }
 
-        binding.introNameEdittext.setText(model.babyName)
-
-        /*
-        binding.firstBabyAnmiation.addValueCallback(
-            KeyPath("cloud outline Outlines", "**"),
-            LottieProperty.COLOR_FILTER
-        ) {
-            PorterDuffColorFilter(
-                Color.CYAN,
-                PorterDuff.Mode.SRC_ATOP
-            )
-        }
-
-         */
-
         return binding.root
-    }
-
-    override fun onPause() {
-        super.onPause()
-        if(model.babyName.isBlank())
-            model.babyName = getString(R.string.intro_default_baby_name)
     }
 
     override fun onDestroyView() {

@@ -49,6 +49,10 @@ class SafetytipFragment : Fragment() {
         binding.fragmentSafetytipRecycler.adapter = safetyTipItemAdapter
         binding.fragmentSafetytipRecycler.scheduleLayoutAnimation()
 
+        model.babyName.observe(viewLifecycleOwner) {
+            safetyTipItemAdapter.notifyDataSetChanged()    // rebuild list if babyname changed!
+        }
+
         return binding.root
     }
 

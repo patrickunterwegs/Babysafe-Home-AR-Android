@@ -68,6 +68,10 @@ class ChecklistFragment : Fragment() {
             }
         }
 
+        model.babyName.observe(viewLifecycleOwner) {
+            checklistItemAdapter.notifyDataSetChanged()   // make sure the baby name gets updated!
+        }
+
         return binding.root
     }
 

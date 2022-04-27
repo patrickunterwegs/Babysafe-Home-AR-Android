@@ -41,7 +41,6 @@ class MainActivity : AppCompatActivity() {
 
         const val SETTING_SHOPPING_NETWORK = "setting_shop_network"
         const val SETTING_SHOPPING_COUNTRY = "setting_shop_country"
-        const val SETTING_BABY_NAME = "setting_baby_name"
         const val SETTING_THEME = "setting_theme"
         private const val THEME_DEFAULT = 0
         const val THEME_YELLOW = 1
