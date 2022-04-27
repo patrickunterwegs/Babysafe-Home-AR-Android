@@ -19,8 +19,8 @@ class ShoppingNetworkTest {
     fun testGetShoppingNetworksForCountry_AT() {
         val sn = ShoppingNetwork.getShoppingNetworksForCountry("at")
         assertTrue(sn.contains(ShoppingNetwork.AMAZON_DE))
-        assertTrue(sn.contains(ShoppingNetwork.BABY_WALZ_AT))
-        assertTrue(sn.contains(ShoppingNetwork.ALIEXPRESS))
+//        assertTrue(sn.contains(ShoppingNetwork.BABY_WALZ_AT))
+//        assertTrue(sn.contains(ShoppingNetwork.ALIEXPRESS))
     }
 
     @Test
