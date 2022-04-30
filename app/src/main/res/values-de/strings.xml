@@ -53,7 +53,7 @@ Babysafe Home AR"</string>
     <string name="score_badge_articles">"Responsible Reader"</string>
     <string name="score_score_header">"Punkte"</string>
     <string name="score_nothing_unlocked_header">"Auf geht's!"</string>
-    <string name="score_nothing_unlocked_text">"Der erste Schritt ist getan, du hast Babysafe Home AR installiert und damit die ersten 10 Punkte verdient! Starte die Kameraansicht, schalte alle möglichen Gefahren für %2$s frei um weiter Punkte zu erzielen!"</string>
+    <string name="score_nothing_unlocked_text">"Der erste Schritt ist getan, du hast Babysafe Home AR installiert und damit die ersten %1$d Punkte verdient! Starte die Kameraansicht, schalte alle möglichen Gefahren für %2$s frei um weiter Punkte zu erzielen!"</string>
     <string name="score_first_unlocked_header">"Toller Start!"</string>
     <string name="score_first_unlocked_text">"Du hast einige mögliche Gefahren für %2$s freigeschaltet und %1$d Punkte erreicht! Mach weiter so und schalte alle möglichen Gefahren frei!"</string>
     <string name="score_half_unlocked_header">"Gut gemacht!"</string>
@@ -119,19 +119,17 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_technical_support">"Technischer Support"</string>
     <string name="about_privacy_policy">"Datenschutzerklärung"</string>
     <string name="links">"Links"</string>
-
-    <string name="store_listing">"Babysafe Home AR ist eine App, die Ihnen hilft, Ihr Zuhause auf unterhaltsame und innovative Weise mit Elementen der "Augmented Reality (AR)" zu einem sichereren Ort für Ihr Baby zu machen. Verwenden Sie Ihre Kamera, um Objekte in Ihrem Zuhause zu erkennen. Wenn die Objekte eine mögliche Gefahr für Ihr Kleinkind darstellen könnten, wird Babysafe Home AR Sie benachrichtigen und Ihnen zeigen, wie Sie Unfälle vermeiden können! Behalten Sie in einer Checkliste den Überblick, worauf Sie achten müssen, und erhalten Sie zusätzliche Sicherheitstipps und Ratschläge!
+    <string name="store_listing">"Babysafe Home AR ist eine App, die dir hilft, dein Zuhause auf unterhaltsame und innovative Weise mit Elementen der Augmented Reality (AR) zu einem sichereren Ort für dein Baby zu machen. Verwende deine Kamera, um Objekte in deinem Zuhause zu erkennen. Wenn die Objekte eine mögliche Gefahr für dein Baby darstellen könnten, wird Babysafe Home AR dich benachrichtigen und dir zeigen, wie du Unfälle vermeiden kannst! Behalte in einer Checkliste den Überblick und erhalte zusätzliche Sicherheitstipps und Ratschläge!
 
 *Features*
-- Nutzen Sie Ihre Kamera, um Gefahren zu erkennen: Mit der Kameraansicht können Sie Ihr Handy auf verschiedene Objekte in Ihrem Zuhause richten. Babysafe Home AR informiert Sie über mögliche Gefahren für Ihr Kind und wie Sie Unfälle vermeiden können.
-- Nutzen Sie die Checkliste, um Gefahren als gebannt zu markieren: Sobald Sie mögliche Gefahren für Ihr Baby mit der Kamera erkannt haben, wird die Gefahr automatisch zu Ihrer Checkliste hinzugefügt. Sobald Sie die mögliche Gefahr aus Ihrem Haus gebannt haben, können Sie die Einträge als geprüft markieren!
-- Erhalten Sie Tipps, Infos und Empfehlungen: Erhalten Sie weitere Tipps und Empfehlungen, wie Sie Ihr Zuhause zu einem sicheren Ort für Ihr Baby machen können!
+- Nutze deine Kamera, um Gefahren zu erkennen: Mit der Kameraansicht kannst du dein Handy auf verschiedene Objekte in deinem Zuhause richten. Babysafe Home AR informiert dich über mögliche Gefahren für dein Kind und wie du Unfälle vermeiden kannst.
+- Nutze die Checkliste, um Gefahren als gebannt zu markieren: Sobald du mögliche Gefahren für dein Baby mit der Kamera erkannt hast, wird die Gefahr automatisch zu deiner Checkliste hinzugefügt. Sobald du die mögliche Gefahr aus deinem Haus gebannt hast, kannst du die Einträge als geprüft markieren!
+- Erhalte Tipps, Infos und Empfehlungen: Erhalte weitere Tipps und Empfehlungen, wie du dein Zuhause zu einem sicheren Ort für dein Baby machen kannst!
 
 *Wie es funktioniert*
-Öffnen Sie die Kamera in Babysafe Home AR, um unsere Objekterkennungsfunktionen zu nutzen. Richten Sie die Kamera auf verschiedene Objekte in Ihrem Zuhause. Achten Sie darauf, dass Sie einzelne, vollständige Objekte auf dem Bildschirm abdecken. Wenn das Objekt Unfälle verursachen oder eine mögliche Gefahr für Ihr Kind darstellen könnte, wird Babysafe Sie benachrichtigen und Ihnen Tipps geben, wie Sie mögliche Unfälle vermeiden können.
+Öffne die Kamera in Babysafe Home AR, um die Objekterkennungsfunktion zu nutzen. Richte die Kamera auf verschiedene Objekte in deinem Zuhause. Achte darauf, dass du einzelne, vollständige Objekte auf dem Bildschirm abdeckst. Wenn das Objekt Unfälle verursachen oder eine mögliche Gefahr für dein Kind darstellen könnte, wird Babysafe dich benachrichtigen und dir Tipps geben, wie du mögliche Unfälle vermeiden kannst.
 
 
 *Haftungsausschluss*
-Babysafe Home AR kann Ihnen Ratschläge geben und das Bewusstsein für die Sicherheit Ihres Babys schärfen. Auch wenn Sie alle von der App entdeckten Gefahren als verboten markiert haben, können wir nicht garantieren, dass nichts passieren kann. Passen Sie auf, jedes Zuhause birgt individuelle Gefahren für die Kleinen und es liegt in Ihrer Verantwortung, Ihr Zuhause zu einem sicheren Ort für Ihr Baby zu machen!"</string>
-
+Babysafe Home AR kann dir Ratschläge geben und das Bewusstsein für die Sicherheit deines Babys schärfen. Auch wenn du alle von der App entdeckten Gefahren als verboten markiert hast, können wir nicht garantieren, dass nichts passieren kann. Pass auf, jedes Zuhause birgt individuelle Gefahren für die Kleinen und es liegt in deiner Verantwortung, dein Zuhause zu einem sicheren Ort für dein Baby zu machen!"</string>
 </resources>
