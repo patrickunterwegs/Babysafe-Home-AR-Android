@@ -87,40 +87,42 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
             return displayNames.toList()
         }
 
+        fun getDefaultShoppingNetwork(context: Context) = getDefaultShoppingNetwork(getDefaultShoppingCountry(context))
+
         /**
          * @return a default shopping network for a specific country or a fallsback shopping network
          */
-        fun getDefaultShoppingNetwork(context: Context) = when(getDefaultShoppingCountry(context)) {
-            "AT" -> AMAZON_DE
-            "DE" -> AMAZON_DE
-            "CH" -> AMAZON_DE
-            "FR" -> AMAZON_FR
-            "BE" -> AMAZON_FR
-            "LU" -> AMAZON_FR
-            "IT" -> AMAZON_IT
-            "ES" -> AMAZON_ES
-            "PT" -> AMAZON_ES
-            "UK" -> AMAZON_UK
-            "IE" -> AMAZON_UK
-            "NL" -> AMAZON_NL
-            "DK" -> AMAZON_SE
-            "IS" -> AMAZON_UK
-            "NO" -> AMAZON_SE
-            "SE" -> AMAZON_SE
-            "FI" -> AMAZON_DE
-            "EE" -> AMAZON_DE
-            "LT" -> AMAZON_DE
-            "LV" -> AMAZON_DE
-            "CZ" -> AMAZON_DE
-            "SK" -> ALIEXPRESS
-            "HU" -> ALIEXPRESS
-            "BG" -> ALIEXPRESS
-            "RO" -> ALIEXPRESS
-            "GR" -> AMAZON_UK
-            "MT" -> AMAZON_UK
-            "CY" -> AMAZON_UK
-            else -> ALIEXPRESS
-        }
+        fun getDefaultShoppingNetwork(countryCode: String) = when (countryCode) {
+                "AT" -> AMAZON_DE
+                "DE" -> AMAZON_DE
+                "CH" -> AMAZON_DE
+                "FR" -> AMAZON_FR
+                "BE" -> AMAZON_FR
+                "LU" -> AMAZON_FR
+                "IT" -> AMAZON_IT
+                "ES" -> AMAZON_ES
+                "PT" -> AMAZON_ES
+                "UK" -> AMAZON_UK
+                "IE" -> AMAZON_UK
+                "NL" -> AMAZON_NL
+                "DK" -> AMAZON_SE
+                "IS" -> AMAZON_UK
+                "NO" -> AMAZON_SE
+                "SE" -> AMAZON_SE
+                "FI" -> AMAZON_DE
+                "EE" -> AMAZON_DE
+                "LT" -> AMAZON_DE
+                "LV" -> AMAZON_DE
+                "CZ" -> AMAZON_DE
+                "SK" -> ALIEXPRESS
+                "HU" -> ALIEXPRESS
+                "BG" -> ALIEXPRESS
+                "RO" -> ALIEXPRESS
+                "GR" -> AMAZON_UK
+                "MT" -> AMAZON_UK
+                "CY" -> AMAZON_UK
+                else -> ALIEXPRESS
+            }
 
         /**
          * This function checks the telephony manager first and checks if the sim country can be determined.
@@ -196,7 +198,7 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
             var curShoppingNetworks = getShoppingNetworksForCountry(curCountry)
             val arrayAdapterShoppingNetworks = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, getDisplayNames(curShoppingNetworks))
             dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapterShoppingNetworks
-            dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(curShoppingNetworks.indexOf(model.shoppingNetwork ?: getDefaultShoppingNetwork(context)))
+            //dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(curShoppingNetworks.indexOf(model.shoppingNetwork ?: getDefaultShoppingNetwork(curCountry)))
 
             // we update the shop spinner according to the selected country
             dialogShopSelectBinding.dialogShopCountrySelectSpinner.onItemSelectedListener = object: AdapterView.OnItemSelectedListener {
@@ -208,8 +210,10 @@ enum class ShoppingNetwork(val displayName: String, val countries: List<String>)
                     dialogShopSelectBinding.dialogShopSelectSpinner.adapter = arrayAdapterNewShoppingNetworks
 
                     // additionally we need to set the selection of the shop again here (if available)
-                    dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(curShoppingNetworks.indexOf(model.shoppingNetwork ?: getDefaultShoppingNetwork(context)))
-
+                    var position = curShoppingNetworks.indexOf(model.shoppingNetwork)
+                    if(position == -1)
+                        position = curShoppingNetworks.indexOf(getDefaultShoppingNetwork(curCountry))
+                    dialogShopSelectBinding.dialogShopSelectSpinner.setSelection(position)
                 }
                 override fun onNothingSelected(p0: AdapterView<*>?) {    }
             }
