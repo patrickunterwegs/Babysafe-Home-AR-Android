@@ -3,13 +3,15 @@ package at.techbee.babysafe.data
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import at.techbee.babysafe.R
 
 
 enum class SafetyTip(
-    val title: Int,
-    val description: Int,
-    val image: Int?,
+    @StringRes val title: Int,
+    @StringRes val description: Int,
+    @DrawableRes val image: Int?,
     private val linkAliExpress: List<ShoppingUri>,
     private val linkAmazonDE: List<ShoppingUri>,
     private val linkAmazonFR: List<ShoppingUri>,

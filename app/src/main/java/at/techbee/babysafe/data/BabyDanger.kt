@@ -3,6 +3,8 @@ package at.techbee.babysafe.data
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import at.techbee.babysafe.R
 
 /**
@@ -15,9 +17,9 @@ import at.techbee.babysafe.R
  */
 enum class BabyDanger(
     val objectIds: List<Int>,
-    val title: Int,
-    val description: Int,
-    val image: Int,
+    @StringRes val title: Int,
+    @StringRes val description: Int,
+    @DrawableRes val image: Int,
     private val linkAliExpress: Uri?,
     private val linkAmazonDE: Uri?,
     private val linkAmazonFR: Uri?,
