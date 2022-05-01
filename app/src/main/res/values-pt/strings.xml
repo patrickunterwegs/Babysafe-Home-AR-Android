@@ -78,7 +78,7 @@ A propósito, alguns perigos podem ser eliminados com ferramentas específicas! 
     <string name="dialog_disclaimer_message">"Babysafe Home AR pode dar-te conselhos e sensibilizar-te para a segurança do teu bebé. Mesmo que tenhas marcado todos os perigos descobertos pela aplicação como proibidos, não podemos garantir que nada irá acontecer. Cuidado, cada casa tem perigos individuais para os mais pequenos e é da tua responsabilidade fazer da tua casa um lugar seguro para o teu bebé!"</string>
     <string name="dialog_camera_permission_denied_title">"Autorização de câmara necessária"</string>
     <string name="dialog_camera_permission_denied_message">"Esta aplicação usa realidade aumentada para detectar objectos na tua casa. Para usares esta funcionalidade, por favor concede acesso à tua câmara."</string>
-    <string name="dialog_camera_permission_denied_permissions_button">"Autorizações."</string>
+    <string name="dialog_camera_permission_denied_permissions_button">"Autorizações"</string>
     <string name="dialog_camera_permission_denied_return_button">"Voltar"</string>
     <string name="dialog_first_time_title">"Começar"</string>
     <string name="dialog_first_time_message">"Aponta a câmara para objectos da tua casa. Certifica-te de que a câmara cobre objectos inteiros sem cortar partes dos mesmos e evita apontar para vários objectos ao mesmo tempo!"</string>
