@@ -134,5 +134,18 @@ Ouvrez la caméra dans Babysafe Home AR pour utiliser nos fonctionnalités de d�
 
 
 *Avis de non-responsabilité
-Babysafe Home AR peut vous donner des conseils et vous sensibiliser à la sécurité de votre bébé. Même si vous avez marqué tous les dangers découverts par l'application comme étant supprimés, nous ne pouvons pas garantir que rien ne se produira. Attention, chaque maison présente des dangers individuels pour les petits et il est de votre responsabilité de faire de votre maison un endroit sûr pour votre bébé !"</string>
+Babysafe Home AR peut vous donner des conseils et vous sensibiliser à la sécurité de votre bébé. Même si vous avez marqué tous les dangers découverts par l'application comme étant supprimés, nous ne pouvons pas garantir que rien ne se produira. Attention, chaque maison présente des dangers individuels pour les petits et il est de votre responsabilité de faire de votre maison un endroit sûr pour votre bébé !
+
+
+*FAQ*
+
+Comment tout cela fonctionne-t-il ? 
+Babysafe Home AR utilise la bibliothèque MLKit de Google pour détecter les objets. En arrière-plan, il y a un modèle de détection d'objets, qui définit une liste de classifications pour les objets détectés. Babysafe Home AR utilise cette technologie pour détecter et classer les objets dans votre maison et vous donne des informations pertinentes sur la façon d'éviter les accidents avec les bébés pour les objets donnés. 
+
+Mes données sont-elles envoyées à n'importe quel serveur ? 
+NON. Vos images ou tout ce qui est détecté dans votre maison restent sur votre appareil, aucune donnée personnalisée ou générée n'est envoyée à un serveur ou à un autre emplacement. Comme indiqué précédemment, Babysafe Home AR utilise la bibliothèque MLKit de Google. Google peut envoyer des informations sur le matériel, des données d'utilisation et des statistiques à ses serveurs, mais ces données ne contiennent aucune donnée personnelle ni image de votre domicile.
+Babysafe Home AR fonctionne également hors ligne sans connexion Internet. 
+
+Pourquoi l'application ne reconnaît-elle pas certains objets ? 
+La détection d'objets et la classification d'images est un domaine de recherche en constante amélioration. Babysafe Home AR utilise une bibliothèque et un modèle de détection d'objets et de classification d'images à la pointe de la technologie. Cependant, les objets se présentent sous différentes formes et variations - tous les objets ne sont peut-être pas reconnus. Les conditions d'éclairage et la qualité de la caméra peuvent également avoir un impact sur le processus de reconnaissance."</string>
 </resources>
