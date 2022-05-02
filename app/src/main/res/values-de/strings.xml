@@ -131,5 +131,18 @@ https://www.freepik.com/catalyststuff"</string>
 
 
 *Haftungsausschluss*
-Babysafe Home AR kann dir Ratschläge geben und das Bewusstsein für die Sicherheit deines Babys schärfen. Auch wenn du alle von der App entdeckten Gefahren als verboten markiert hast, können wir nicht garantieren, dass nichts passieren kann. Pass auf, jedes Zuhause birgt individuelle Gefahren für die Kleinen und es liegt in deiner Verantwortung, dein Zuhause zu einem sicheren Ort für dein Baby zu machen!"</string>
+Babysafe Home AR kann dir Ratschläge geben und das Bewusstsein für die Sicherheit deines Babys schärfen. Auch wenn du alle von der App entdeckten Gefahren als verboten markiert hast, können wir nicht garantieren, dass nichts passieren kann. Pass auf, jedes Zuhause birgt individuelle Gefahren für die Kleinen und es liegt in deiner Verantwortung, dein Zuhause zu einem sicheren Ort für dein Baby zu machen!
+
+
+*Häufig gestellte Fragen*
+
+Wie funktioniert das Ganze? 
+Babysafe Home AR verwendet die MLKit-Bibliothek von Google, um Objekte zu erkennen. Im Hintergrund gibt es ein Objekterkennungsmodell, das eine Liste von Klassifikationen für erkannte Objekte definiert. Babysafe Home AR verwendet diese Technologie, um Objekte in Ihrem Zuhause zu erkennen und zu klassifizieren, und gibt Ihnen relevante Informationen darüber, wie Sie Unfälle mit Babys für die angegebenen Objekte vermeiden können. 
+
+Werden meine Daten an einen beliebigen Server gesendet? 
+NEIN. Ihre Bilder oder alles, was in Ihrem Zuhause erkannt wird, bleibt auf Ihrem Gerät, es werden keine personalisierten oder generierten Daten an einen Server oder einen anderen Ort gesendet. Wie bereits erwähnt, verwendet Babysafe Home AR die MLKit-Bibliothek von Google. Google sendet möglicherweise Hardwareinformationen, Nutzungsdaten und Statistiken an seine Server, aber diese Daten enthalten keine personenbezogenen Daten oder Bilder Ihres Zuhauses.
+Babysafe Home AR funktioniert auch offline ohne Internetverbindung. 
+
+Warum erkennt die App bestimmte Objekte nicht? 
+Objekterkennung und Bildklassifizierung ist ein Forschungsgebiet, das ständig verbessert wird. Babysafe Home AR verwendet eine hochmoderne Bibliothek und ein Modell zur Objekterkennung und Bildklassifizierung. Objekte gibt es jedoch in unterschiedlichen Formen und Variationen – möglicherweise werden nicht alle Objekte erkannt. Auch Lichtverhältnisse und Kameraqualität können sich auf den Erkennungsprozess auswirken."</string>
 </resources>
