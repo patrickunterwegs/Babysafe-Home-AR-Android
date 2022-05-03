@@ -47,7 +47,7 @@
     <string name="danger_ovenswitch_title">"Herdknöpfe absichern"</string>
     <string name="danger_ovenswitch_text">"Mit den Drehknöpfen am Herd wird von den kleinen Küchenhelfern gerne gespielt. Wird aber unbemerkt die Herdplatte eingeschaltet, steht schnell die gesamte Küche in Brand. Die passenden Sicherungen können verhindern, dass %1$s daran herum drehen kann."</string>
     <string name="danger_ropes_title">"Gardinenkordeln und andere Seile entfernen"</string>
-    <string name="danger_ropes_text">"Seile, Kordeln, Ketten, Kabeln aber auch Vorhänge, die länger als 22cm sind, stellt eine Gefahr für %1$s dar. Die kleinen wickeln sich diese Dinge gerne um den Kopf oder Hals und können sich dabei strangulieren. Achte daher darauf diese Dinge bei euch Zuhause gut zu sichern."</string>
+    <string name="danger_ropes_text">"Seile, Kordeln, Ketten, Kabeln aber auch Vorhänge, die länger als 22cm sind, stellt eine Gefahr für %1$s dar. Die Kleinen wickeln sich diese Dinge gerne um den Kopf oder Hals und können sich dabei strangulieren. Achte daher darauf diese Dinge bei euch Zuhause gut zu sichern."</string>
     <string name="danger_candle_title">"Kerzen und Duftöle vermeiden"</string>
     <string name="danger_candle_text">"Kerzen und Feuer stellen natürlich immer eine Gefahr dar. Da sich %1$s daran verbrennen kann, solltest du diese unerreichbar aufbewahren. Durftkerzen und Duftöle solltest du bei Babys immer nur mit Vorsicht verwenden, da die kleinen Näschen sehr empfindlich sind. Möchtest du darauf nicht verzichten, so wähle biologische Öle oder verwende einen biologischen Raumspray stattdessen."</string>
     <string name="danger_hair_title">"Tourniquet-Syndrom vermeiden"</string>
