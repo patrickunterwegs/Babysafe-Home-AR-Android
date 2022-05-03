@@ -1,2 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+
+    <!-- Strings used for fragments for navigation -->
+    <string name="close">"Chiudere"</string>
+    <string name="save">"Salvare"</string>
+    <string name="cancel">"Chiudere"</string>
+    <string name="back">"Indietro"</string>
+    <string name="share">"Condividere"</string>
+    <string name="info">"Info"</string>
+    <string name="settings">"Impostazioni"</string>
+    <string name="more">"Più"</string>
+    <string name="cont1nue">"Continuare"</string>
+    <string name="open_link">"Aprire link"</string>
+    <string name="start_ar_view">"Avviare la macchina fotografica"</string>
+    <string name="main_tab_intro">"Intro"</string>
+    <string name="main_tab_checklist">"Lista"</string>
+    <string name="main_tab_score">"Punti"</string>
+    <string name="main_tab_tips">"Suggerimenti"</string>
+    <string name="about_tab_app">"App"</string>
+    <string name="about_tab_libraries">"Biblioteche"</string>
+    <string name="about_tab_attributions">"Fonti"</string>
+    <string name="about_tab_thanks">"Riconoscimento"</string>
+    <string name="ar_drag_handle">"Tirare su/giù"</string>
+    <string name="ar_found_dangers">"Pericoli trovati"</string>
+    <string name="ar_ignore_banned">"Ignorare i pericoli banditi"</string>
+    <string name="ar_ignore_unlocked">"Ignorare i pericoli sbloccati"</string>
+    <string name="ar_toast_new_dangers_unlocked">"Nuovi pericoli sbloccati!"</string>
+    <string name="ar_ignore_banned_message">"Se attivi queste opzioni, non sarai più avvisato quando viene trovato un oggetto il cui pericolo è già stato sbloccato o i cui pericoli sono già stati sbloccati come banditi."</string>
+    <string name="ar_camera">"Macchina fotografica AR"</string>
+    <string name="settings_camera">"Macchina fotografica"</string>
+    <string name="share_brought_to_you_by">"Fornito da Babysafe Home AR:
+https://babysafe.techbee.at"</string>
+    <string name="share_app_subject">"Prova Babysafe Home AR!"</string>
+    <string name="share_app_text">"Guarda che app ho trovato: *Babysafe Home AR*!
+Può aiutarti a rendere la tua casa più sicura per il tuo bambino!
+Ecco il link:
+https://babysafe.techbee.at"</string>
+    <string name="about_app_terms">"AGBs"</string>
+    <string name="about_app_all_rights_reserved">"Tutti i diritti riservati"</string>
+    <string name="about_app_in_collab_with">"in collaborazione con"</string>
+    <string name="about_app_version">"Versione: %1$s (%2$d)"</string>
+    <string name="about_app_codename">"Nome in codice: %1$s"</string>
+    <string name="intro_info_header">"Benvenuti a
+Babysafe Home AR"</string>
+    <string name="intro_info_text">"Il tuo piccolo aiutante per rendere la tua casa più sicura per i piccoli bambini!"</string>
+    <string name="intro_howto_header">"Cosa devo fare?"</string>
+    <string name="intro_howto_text">"Apri la telecamera tramite il pulsante e puntatela su vari oggetti della tua casa. Non appena viene trovato un oggetto potenzialmente pericoloso, appaiono delle informazioni, comprese le istruzioni su come eliminare il pericolo! I pericoli trovati vengono aggiunti alla tua lista di controllo."</string>
+    <string name="intro_tell_us_baby_name">"Come chiami il tuo bebè?"</string>
+    <string name="intro_default_baby_name">"Il tuo bebè"</string>
+    <string name="score_badge_unlocked">"Detective di rilevamento"</string>
+    <string name="score_badge_banned">"Maestro di mitigazione"</string>
+    <string name="score_badge_articles">"Lettore responsabile"</string>
+    <string name="score_score_header">"Punti"</string>
+    <string name="score_nothing_unlocked_header">"Andiamo!"</string>
+    <string name="score_nothing_unlocked_text">"Il primo passo è fatto, hai installato Babysafe Home AR e guadagnato i primi 10 punti! Avvia la vista della telecamera, sblocca tutti i pericoli possibili per %2$s per segnare più punti!"</string>
+    <string name="score_first_unlocked_header">"Grande inizio!"</string>
+    <string name="score_first_unlocked_text">"Hai sbloccato alcuni possibili pericoli per %2$s e segnato %1$d punti! Continua così e sblocca tutti i pericoli possibili!"</string>
+    <string name="score_half_unlocked_header">"Ben fatto!"</string>
+    <string name="score_half_unlocked_text">"Hai sbloccato più della metà dei pericoli possibili per %2$s e hai ottenuto %1$d punti! Continua il buon lavoro e trova tutti i pericoli nella tua casa!"</string>
+    <string name="score_all_unlocked_header">"Super!"</string>
+    <string name="score_all_unlocked_text">"Hai sbloccato tutti i %2$s pericoli che possono essere rilevati con questa applicazione e hai segnato %1$d punti! Guarda la lista dei pericoli e come evitarli!"</string>
+    <string name="score_half_banned_header">"Grande!"</string>
+    <string name="score_half_banned_text">"Hai sbloccato più della metà dei pericoli per %2$s che possono essere rilevati con questa app e hai ottenuto %1$d punti! Rimani sintonizzato e segna tutti i possibili pericoli come controllati/bannati per ottenere più punti!"</string>
+    <string name="score_all_banned_header">"Congratulazioni!"</string>
+    <string name="score_all_banned_text">"Hai eliminato tutti i possibili pericoli per %2$s che possono essere rilevati con questa app e hai ottenuto %1$d punti! Un'app può solo aiutare a trovare possibili pericoli per i bambini. Rimani allerta e tieni gli occhi aperti per mantenere la vostra casa sicura per %2$s!"</string>
+    <string name="checklist_header">"Sblocca i consigli di sicurezza trovando i pericoli in casa tua!"</string>
+    <string name="checklist_unlock_info">"Hai sbloccato la maggior parte dei pericoli che puoi trovare con questa applicazione. Ora hai la possibilità di sbloccare il resto dei pericoli in una volta sola!"</string>
+    <string name="checklist_all_unlocked">"Super! Hai sbloccato tutti i pericoli che possono essere rilevati da questa app! Controlla la lista e assicurati che tutti i possibili pericoli nella tua casa siano banditi!"</string>
+    <string name="checklist_all_banned">"Grande! Hai segnato tutti i pericoli come banditi! Ora sei un vero supereroe Babysafe Home AR!"</string>
+    <string name="checklist_item_buy">"Compra"</string>
+    <string name="checklist_unlock_button">"Sblocca"</string>
+    <string name="checklist_dialog_first_banned_title">"Primo pericolo scongiurato!"</string>
+    <string name="checklist_dialog_first_banned_message">"Super! Hai segnato il primo pericolo per %1$s come bandito! Continua il buon lavoro e sblocca e scaccia tutti i pericoli che puoi trovare nella tua casa!
+A proposito, alcuni pericoli possono essere banditi con strumenti speciali! Alcuni dei pericoli hanno un link al negozio che ti porterà direttamente a un negozio con il rispettivo strumento!"</string>
+    <string name="checklist_banned_icon_content_desc">"Pericolo scongiurato"</string>
+    <string name="dialog_disclaimer_title">"Disclaimer"</string>
+    <string name="dialog_disclaimer_message">"Babysafe Home AR può fornire consigli e sensibilizzare sulla sicurezza dei bambini. Anche se i pericoli sono segnati come evitati in questa applicazione, non c'è garanzia che qualcosa non accada. Tieni gli occhi aperti, ogni casa ha i suoi pericoli per i piccoli e sta a te rendere la tua casa un posto sicuro per il tuo bambino!"</string>
+    <string name="dialog_camera_permission_denied_title">"Autorizzazione della macchina fotografica richiesta"</string>
+    <string name="dialog_camera_permission_denied_message">"Questa app utilizza la realtà aumentata per rilevare gli oggetti nella tua casa. Per utilizzare questa funzione, garantisci il permesso di accesso alla tua fotocamera."</string>
+    <string name="dialog_camera_permission_denied_permissions_button">"Autorizzazioni"</string>
+    <string name="dialog_camera_permission_denied_return_button">"Indietro"</string>
+    <string name="dialog_first_time_title">"Ecco come funziona"</string>
+    <string name="dialog_first_time_message">"Punta la tua telecamera sugli oggetti della tua casa. Assicurati che l'immagine includa oggetti interi senza tagliare parti di essi ed evita di avere più oggetti nell'immagine contemporaneamente!"</string>
+    <string name="dialog_shop_select_title">"La tua piattaforma di shopping"</string>
+    <string name="dialog_shop_select_message">"Babysafe Home AR ti dà raccomandazioni per i prodotti sui negozi online. Se preferisci usare un paese o una piattaforma diversa, seleziona la tua alternativa.
+Nota: come partner affiliato, guadagniamo soldi sugli acquisti qualificati."</string>
+    <string name="dialog_shop_select_message2">"Se i prodotti non sono disponibili nel tuo negozio preferito, possiamo consigliarti prodotti di altri negozi."</string>
+    <string name="dialog_shop_select_country">"Paese"</string>
+    <string name="dialog_shop_country_world">"Mondo"</string>
+    <string name="dialog_shop_select_shop">"Negozio"</string>
+    <string name="menu_main_bottombar_about">"Info"</string>
+    <string name="menu_main_bottombar_support">"Aiuto/Supporto"</string>
+    <string name="menu_main_bottombar_disclaimer">"Disclaimer"</string>
+    <string name="menu_main_bottombar_recommend">"Condividi"</string>
+    <string name="menu_main_bottombar_shops">"Cambiare negozio"</string>
+    <string name="articles_notification_channel_name">"Suggerimenti Canale di notifica"</string>
+    <string name="articles_notification_channel_description">"Canale di notifica dei suggerimenti per aggiornamenti regolari sui suggerimenti."</string>
+    <string name="articles_notification_title">"Nuovo suggerimento disponibile!"</string>
+    <string name="articles_notification_firstreminder_title">"Un nuovo suggerimento ti sta aspettando!"</string>
+    <string name="articles_notification_secondreminder_title">"Non perdere l'ultimo suggerimento!"</string>
+    <string name="articles_header_info">"Controlla regolarmente per sbloccare nuovi consigli!"</string>
+    <string name="thanks_header">"Grazie"</string>
+    <string name="thanks_text">"Grazie Sophie-Katharina per la tua dolce risata, le tue parole spontanee e l'ispirazione per questa app!"</string>
+    <string name="attributions_header">"Riferimenti"</string>
+    <string name="attributions_text">"Questa applicazione utilizza grafica/animazioni gratuite e sotto licenza. In questa pagina vogliamo evidenziare gli artisti che hanno fornito materiali utilizzati in questa applicazione."</string>
+    <string name="attributions_lottie_animations_text">"Questa applicazione utilizza animazioni disponibili al pubblico dalla Lottie Library."</string>
+    <string name="attributions_graphics">"Grafica"</string>
+    <string name="attributions_graphics_text">"Questa applicazione utilizza grafica su licenza di freepik, compresa la grande grafica di catalyststuff
+https://www.freepik.com/catalyststuff"</string>
+    <string name="attributions_animations">"Animazioni"</string>
+    <string name="product_recommendations">"Link"</string>
+    <string name="checklist_tap_to_ban">"Tocca le carte per segnare i pericoli come banditi!"</string>
+    <string name="libraries_header">"Biblioteche"</string>
+    <string name="libraries_text">"Questa applicazione utilizza librerie di codice libero e open source. In questa pagina vogliamo evidenziare gli sviluppatori e i progetti che hanno fornito i materiali utilizzati in questa applicazione."</string>
+    <string name="about_app">"App"</string>
+    <string name="about_app_info">"Informazioni sull'applicazione"</string>
+    <string name="about_legal_support">"Legale e supporto"</string>
+    <string name="about_technical_support">"Supporto tecnico"</string>
+    <string name="about_privacy_policy">"Politica sulla privacy"</string>
+    <string name="links">"Link"</string>
+    <string name="store_listing">"Babysafe Home AR è un'applicazione che ti aiuta a rendere la tua casa un luogo più sicuro per il tuo bambino in modo divertente e innovativo con elementi di realtà aumentata (AR). Usa la tua telecamera per rilevare gli oggetti nella tua casa. Se gli oggetti potrebbero rappresentare un potenziale pericolo per il tuo bambino, Babysafe Home AR ti avviserà e ti mostrerà come evitare incidenti! Tieni traccia di tutto in una lista di controllo e ottieni ulteriori consigli e suggerimenti sulla sicurezza!
+
+*Caratteristiche*
+- Usa la tua macchina fotografica per individuare il pericolo: Con la vista della telecamera, puoi puntare il tuo cellulare su vari oggetti nella tua casa. Babysafe Home AR ti informa sui possibili pericoli per il tuo bambino e su come puoi evitare incidenti.
+- Usa la lista di controllo per segnare i pericoli come evitati: Non appena hai individuato possibili pericoli per il tuo bambino con la telecamera, il pericolo viene automaticamente aggiunto alla tua lista di controllo. Non appena hai eliminato il potenziale pericolo dalla tua casa, puoi segnare le voci come controllate!
+- Ottieni consigli, informazioni e raccomandazioni: Ottieni più consigli e raccomandazioni su come rendere la tua casa un posto sicuro per il tuo bambino!
+
+*Come funziona*
+Apra la telecamera in Babysafe Home AR per utilizzare la funzione di rilevamento degli oggetti. Punta la telecamera su diversi oggetti della tua casa. Assicurati di coprire oggetti singoli e completi sullo schermo. Se l'oggetto potrebbe causare incidenti o rappresentare un possibile pericolo per il tuo bambino, Babysafe ti informerà e ti darà consigli su come evitare possibili incidenti.
+
+
+*Disclaimer
+Babysafe Home AR può darti consigli e sensibilizzarti sulla sicurezza del tuo bambino. Anche se hai contrassegnato tutti i pericoli rilevati dall'app come banditi, non possiamo garantire che non possa succedere nulla. Fai attenzione, ogni casa ha pericoli individuali per i piccoli ed è tua responsabilità rendere la tua casa un posto sicuro per il tuo bambino!
+
+
+*Domande frequenti*
+
+Come funziona tecnicamente?
+Babysafe Home AR utilizza la libreria MLKit di Google per riconoscere gli oggetti. Sullo sfondo, c'è un modello di riconoscimento degli oggetti che definisce una lista di classificazioni per gli oggetti riconosciuti. Babysafe Home AR utilizza questa tecnologia per rilevare e classificare gli oggetti nella tua casa e ti dà informazioni pertinenti su come evitare incidenti con i bambini per gli oggetti specificati.
+
+I miei dati saranno inviati a qualche server?
+NO. Le tue immagini o qualsiasi cosa rilevata nella tua casa rimane sul tuo dispositivo, nessun dato personalizzato o generato viene inviato a qualsiasi server o altrove. Come accennato in precedenza, Babysafe Home AR utilizza la libreria MLKit di Google. Google può inviare informazioni sull'hardware, dati di utilizzo e statistiche ai suoi server, ma questi dati non includono dati personali o immagini della vostra casa.
+Babysafe Home AR funziona anche offline senza una connessione internet.
+
+Perché l'app non riconosce certi oggetti?
+Il riconoscimento degli oggetti e la classificazione delle immagini è un'area di ricerca che viene costantemente migliorata. Babysafe Home AR utilizza una libreria e un modello all'avanguardia per il riconoscimento degli oggetti e la classificazione delle immagini. Tuttavia, gli oggetti sono disponibili in diverse forme e variazioni - non tutti gli oggetti possono essere riconosciuti. Anche le condizioni di illuminazione e la qualità della fotocamera possono influenzare il processo di riconoscimento."</string>
+</resources>
