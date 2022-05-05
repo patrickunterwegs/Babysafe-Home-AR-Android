@@ -16,14 +16,14 @@
     <string name="main_tab_intro">"Intro"</string>
     <string name="main_tab_checklist">"Liste"</string>
     <string name="main_tab_score">"Score"</string>
-    <string name="main_tab_tips">"Conseils"</string>
+    <string name="main_tab_tips">"Tuyaux"</string>
     <string name="about_tab_app">"App"</string>
     <string name="about_tab_libraries">"Bibliothèques"</string>
     <string name="about_tab_attributions">"Sources"</string>
     <string name="about_tab_thanks">"Remerciements"</string>
     <string name="ar_drag_handle">"Faire glisser vers le haut/bas"</string>
     <string name="ar_found_dangers">"Dangers trouvés"</string>
-    <string name="ar_ignore_banned">"Ignore les dangers éliminés"</string>
+    <string name="ar_ignore_banned">"Ignorer les dangers éliminés"</string>
     <string name="ar_ignore_unlocked">"Ignorer les dangers non verrouillés"</string>
     <string name="ar_toast_new_dangers_unlocked">"De nouveaux dangers débloqués !"</string>
     <string name="ar_ignore_banned_message">"En activant ces paramètres, si tous les dangers pour l'objet détecté sont déjà déverrouillés ou éliminés, l'info avec les dangers possibles ne s'affichera plus."</string>
@@ -43,10 +43,10 @@ https://babysafe.techbee.at"</string>
     <string name="about_app_codename">"Nom de code : %1$s"</string>
     <string name="intro_info_header">"Bienvenue sur
 Babysafe Home AR"</string>
-    <string name="intro_info_text">"Ton petit assistant  pour faire de ta maison un endroit plus sûr pour ton bout de chou !"</string>
+    <string name="intro_info_text">"Ton petit assistant  pour faire de ta maison un endroit plus sûr pour ton bambin !"</string>
     <string name="intro_howto_header">"Comment ça marche?"</string>
     <string name="intro_howto_text">"Active ta caméra à l'aide du bouton et dirige l'objectif de la caméra vers différents endroits de ta maison. Lorsqu'un danger est trouvé, tu reçois une info et des instructions sur la façon d'éliminer ce danger. Les dangers trouvés sont ajoutés à ta liste."</string>
-    <string name="intro_tell_us_baby_name">"Comment s’appelle ton tout-petit ?"</string>
+    <string name="intro_tell_us_baby_name">"Comment s’appelle ton enfant ?"</string>
     <string name="intro_default_baby_name">"Ton bout de chou"</string>
     <string name="score_badge_unlocked">"Détection Détective"</string>
     <string name="score_badge_banned">"Mitigation Master"</string>
@@ -61,13 +61,13 @@ Babysafe Home AR"</string>
     <string name="score_all_unlocked_header">"Super !"</string>
     <string name="score_all_unlocked_text">"Tu as débloqué tous les dangers possibles pour %2$s que tu peux trouver avec cette application et tu as atteint un score de %1$d ! Maintenant, passe en revue les dangers et vérifie comment tu peux les atténuer !"</string>
     <string name="score_half_banned_header">"Bravo!"</string>
-    <string name="score_half_banned_text">"Tu as banni plus de la moitié des dangers possibles pour %2$s et atteint un score de %1$d ! Continue et bannis tous les dangers possibles!"</string>
+    <string name="score_half_banned_text">"Tu as identifié plus de la moitié des dangers possibles pour %2$s et atteint un score de %1$d ! Continue et trouve tous les dangers possibles!"</string>
     <string name="score_all_banned_header">"Félicitations !"</string>
     <string name="score_all_banned_text">"Tu as éliminé tous les dangers pour %2$s que tu peux détecter avec cette application et tu as atteint un score de %1$d ! Cependant, une appli ne peut que te guider pour trouver tous les dangers possibles pour béné. A toi de trouver les dangers restants et de rester attentif pour garder ton environnement sûr pour %2$s !"</string>
     <string name="checklist_header">"Débloque les contrôles de sécurité pour les bébés en trouvant les dangers potentiels pour bébé dans ta maison !"</string>
     <string name="checklist_unlock_info">"Tu as déverrouillé la plupart des dangers que tu peux trouver avec cette application. Tu as maintenant la possibilité de déverrouiller tous ceux qui restent en une seule fois !"</string>
     <string name="checklist_all_unlocked">"Super ! Tu as déverrouillé tous les dangers qui peuvent être reconnus par cette application ! Vérifie-les tous et assure-toi de supprimer tous les dangers de ta maison !"</string>
-    <string name="checklist_all_banned">"Génial ! Tu as coché tous les dangers comme supprimés ! Tu es un vrai héros de Babysafe Home AR !"</string>
+    <string name="checklist_all_banned">"Génial ! Tu as coché tous les dangers à éliminer ! Tu es un vrai héros de Babysafe Home AR !"</string>
     <string name="checklist_item_buy">"Acheter"</string>
     <string name="checklist_unlock_button">"Déverrouiller"</string>
     <string name="checklist_dialog_first_banned_title">"Premier danger supprimé !"</string>
@@ -75,12 +75,12 @@ Babysafe Home AR"</string>
 Au fait, certains dangers peuvent être supprimés avec des outils spécifiques ! Certains des dangers ont un lien vers un magasin qui t'amène directement à un outil pour supprimer le danger !"</string>
     <string name="checklist_banned_icon_content_desc">"Danger supprimé"</string>
     <string name="dialog_disclaimer_title">"Clause de non-responsabilité"</string>
-    <string name="dialog_disclaimer_message">"Babysafe Home AR peut te donner des conseils et te sensibiliser à la sécurité de ton bébé. Même si tu as coché tous les dangers découverts comme éliminés, nous ne pouvons pas garantir que rien ne se passera. Fais attention, chaque maison présente des dangers individuels pour les petits et il est de ta responsabilité de faire de ta maison un endroit sûr pour bébé !"</string>
+    <string name="dialog_disclaimer_message">"Babysafe Home AR peut te donner des conseils et te sensibiliser à la sécurité de ton enfant. Même si tu as coché tous les dangers à découvrir dans l’app comme étant éliminés, nous ne pouvons pas garantir que d’autres risques ne se présenteront pas. Fais attention, chaque maison présente des dangers individuels pour les petits et il est de ta responsabilité de faire de ta maison un endroit sûr pour bébé !"</string>
     <string name="dialog_camera_permission_denied_title">"Autorisation de caméra requise"</string>
     <string name="dialog_camera_permission_denied_message">"Cette application utilise la réalité augmentée pour détecter les objets dans ta maison. Pour pouvoir utiliser cette fonction, tu dois autoriser l'accès à ta caméra."</string>
-    <string name="dialog_camera_permission_denied_permissions_button">"Permissions"</string>
+    <string name="dialog_camera_permission_denied_permissions_button">"Autorisations"</string>
     <string name="dialog_camera_permission_denied_return_button">"Retourner"</string>
-    <string name="dialog_first_time_title">"Lance-toi"</string>
+    <string name="dialog_first_time_title">"Lance-toi!"</string>
     <string name="dialog_first_time_message">"Pointe ta caméra vers des objets de ta maison. Assure-toi que la caméra couvre des objets entiers sans en couper des parties et évite de pointer plusieurs objets à la fois !"</string>
     <string name="dialog_shop_select_title">"Ta plateforme d'achat"</string>
     <string name="dialog_shop_select_message">"Babysafe Home AR te donne des recommandations de produits sur des plateformes d'achat comme Amazon. Si tu préfères un autre pays ou une autre plateforme d'achat, choisis ton alternative.
@@ -92,13 +92,13 @@ Remarque : En tant qu'affilié, nous gagnons de l'argent sur les achats admissib
     <string name="menu_main_bottombar_about">"À propos de"</string>
     <string name="menu_main_bottombar_support">"Aide"</string>
     <string name="menu_main_bottombar_disclaimer">"Clause de non-responsabilité"</string>
-    <string name="menu_main_bottombar_recommend">"Dis-le à un ami"</string>
+    <string name="menu_main_bottombar_recommend">"Partager "</string>
     <string name="menu_main_bottombar_shops">"Changer de magasin
 
 
 "</string>
     <string name="articles_notification_channel_name">"Canal de notification des conseils"</string>
-    <string name="articles_notification_channel_description">"Canal de notification des astuces pour être régulièrement informé des nouvelles astuces."</string>
+    <string name="articles_notification_channel_description">"Canal de notification des conseils pour être régulièrement informé des nouvelles astuces."</string>
     <string name="articles_notification_title">"Nouvelle astuce débloquée !"</string>
     <string name="articles_notification_firstreminder_title">"Une astuce déverrouillée t'attend !"</string>
     <string name="articles_notification_secondreminder_title">"Ne rate pas ton astuce déverrouillée !"</string>
@@ -122,11 +122,11 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_technical_support">"Soutien technique"</string>
     <string name="about_privacy_policy">"Politique de confidentialité"</string>
     <string name="links">"Liens"</string>
-    <string name="store_listing">"Babysafe Home AR est une application qui vous aide à rendre votre maison plus sûre pour votre bébé d'une manière amusante et innovante en utilisant des éléments de \"réalité augmentée (AR)\". Utilisez votre caméra pour détecter les objets dans votre maison, et si ces objets peuvent représenter un danger potentiel pour votre enfant, Babysafe Home AR vous en informera et vous montrera comment éviter les accidents ! Gardez une trace de ce dont vous devez vous occuper dans une liste de contrôle et recevez régulièrement des conseils de sécurité supplémentaires !
+    <string name="store_listing">"Babysafe Home AR est une application qui vous aide à rendre votre maison plus sûre pour votre bébé d'une manière amusante et innovante en utilisant des éléments de \"réalité augmentée (AR)\". Utilisez votre caméra pour détecter les objets dans votre maison, et si ces objets peuvent représenter un danger potentiel pour votre enfant, Babysafe Home AR vous en informe et vous montre comment éviter les accidents ! Gardez une trace de ce dont vous devez vous soucier dans une liste de contrôle et recevez régulièrement des conseils de sécurité supplémentaires !
 
 *Caractéristiques
-- Utilisez votre caméra pour détecter les dangers : Avec la vue caméra, vous pouvez pointer votre téléphone portable sur différents objets de votre maison. Babysafe Home AR vous informera des dangers possibles pour votre enfant et de la manière dont vous pouvez éviter les accidents.
-- Utilisez la liste de contrôle pour marquer les dangers comme interdits : Une fois que vous avez détecté des dangers possibles pour votre bébé avec la caméra, le danger est automatiquement ajouté à votre liste de contrôle. Une fois que vous avez banni le danger potentiel de votre maison, vous pouvez marquer les entrées comme vérifiées !
+- Utilisez votre caméra pour détecter les dangers : Avec la vue caméra, vous pouvez pointer votre téléphone portable sur différents objets de votre maison. Babysafe Home AR vous informe des dangers environnants possibles pour votre enfant et de la manière dont vous pouvez éviter les accidents.
+- Utilisez la liste de contrôle pour marquer les dangers identifiés : Une fois que vous avez détecté des dangers potentiels pour votre bébé avec la caméra, le danger est automatiquement ajouté à votre liste de contrôle. Une fois que vous avez identifié/supprimé le danger potentiel de votre maison, vous pouvez marquer les entrées comme vérifiées !
 - Recevez chaque jour des conseils, des informations et des recommandations : Obtenez des conseils et des recommandations supplémentaires pour faire de votre maison un endroit plus sûr pour votre bébé !
 
 *Comment ça marche ?
@@ -134,7 +134,7 @@ Ouvrez la caméra dans Babysafe Home AR pour utiliser nos fonctionnalités de d�
 
 
 *Avis de non-responsabilité
-Babysafe Home AR peut vous donner des conseils et vous sensibiliser à la sécurité de votre bébé. Même si vous avez marqué tous les dangers découverts par l'application comme étant supprimés, nous ne pouvons pas garantir que rien ne se produira. Attention, chaque maison présente des dangers individuels pour les petits et il est de votre responsabilité de faire de votre maison un endroit sûr pour votre bébé !
+Babysafe Home AR peut vous donner des conseils et vous sensibiliser à la sécurité de votre bébé. Même si vous avez marqué tous les dangers à découvrir par l'application comme étant supprimés, nous ne pouvons pas garantir l’absence totale de tout autre danger. Attention, chaque maison présente des dangers individuels pour les petits et il est de votre responsabilité de faire de votre maison un endroit sûr pour votre bébé !
 
 
 *FAQ*
