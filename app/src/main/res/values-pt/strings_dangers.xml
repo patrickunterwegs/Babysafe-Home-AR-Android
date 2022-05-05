@@ -21,7 +21,7 @@
     <string name="danger_washingmachine_title">"Fechar a máquina de lavar"</string>
     <string name="danger_washingmachine_text">"A máquina de lavar ou a máquina de secar roupa são frequentemente usadas pelas crianças como esconderijo. É especialmente perigoso quando a porta fecha o/a %1$s por dentro. Com uma fechadura universal, a porta permanece fechada e deixa de ser um esconderijo."</string>
     <string name="danger_radiator_title">"Proteger radiadores quentes"</string>
-    <string name="danger_radiator_text">"Atenção, quente! Radiadores e canos ficam muito quentes e podem causar queimaduras. As tubagens podem ser isoladas. Podes também tornar o radiador inacessível para o…"</string>
+    <string name="danger_radiator_text">"Atenção, quente! Radiadores e canos ficam muito quentes e podem causar queimaduras. As tubagens podem ser isoladas. Podes também tornar o radiador inacessível para o/a %1$s."</string>
     <string name="danger_lightbulb_title">"Eliminar luminárias quentes"</string>
     <string name="danger_lightbulb_text">"As lâmpadas convencionais ou de halogéneo aquecem. Protege os dedos do teu filho e faz algo de bom para o ambiente: As lâmpadas LED não aquecem e também poupam energia."</string>
     <string name="danger_door_pinch_title">"Prevenir o entalamento na porta"</string>
