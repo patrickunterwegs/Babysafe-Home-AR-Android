@@ -53,7 +53,7 @@ Babysafe Home AR"</string>
     <string name="score_badge_articles">"Lettore responsabile"</string>
     <string name="score_score_header">"Punteggio"</string>
     <string name="score_nothing_unlocked_header">"Pronti, partenza, via!"</string>
-    <string name="score_nothing_unlocked_text">"Il primo passo è fatto, hai installato Babysafe Home AR e guadagnato i tuoi primi 10 punti! Prosegui e avvia la telecamera per sbloccare tutti i possibili pericoli per %2$s e guadagnare più punti!"</string>
+    <string name="score_nothing_unlocked_text">"Il primo passo è fatto, hai installato Babysafe Home AR e guadagnato i tuoi primi  %1$d punti! Prosegui e avvia la telecamera per sbloccare tutti i possibili pericoli per %2$s e guadagnare più punti!"</string>
     <string name="score_first_unlocked_header">"Ottimo inizio!"</string>
     <string name="score_first_unlocked_text">"Hai sbloccato alcuni possibili pericoli per %2$s e raggiunto %1$d punti! Continua così e sblocca tutti i pericoli possibili!"</string>
     <string name="score_half_unlocked_header">"Ben fatto!"</string>
