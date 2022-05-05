@@ -51,7 +51,7 @@
     <string name="danger_candle_title">"Evita candele e oli profumati"</string>
     <string name="danger_candle_text">"Candele e fuoco sono, ovviamente, sempre un pericolo. Poiché %1$s può bruciarsi con esse, dovresti tenerle fuori dalla sua portata. Le candele e gli oli profumati con bambini nei paraggi vanno usati sempre con cautela, data la sensibilità dei loro nasini. Se non volete farne a meno, scegliete oli biologici o uno spray per ambienti biologico."</string>
     <string name="danger_hair_title">"Evitare la Sindrome del Laccio emostatico"</string>
-    <string name="danger_hair_text">"I capelli lunghi possono avvolgere le dita delle mani o dei piedi del tuo bambino e impedire il giusto apporto di sangue, causando cancrena delle dita delle mani o dei piedi. In termini tecnici, questa si chiama Sindrome del Laccio emostatico. Controlla spesso le dita delle mani e dei piedi del tuo bimbo/a."</string>
+    <string name="danger_hair_text">"I capelli lunghi possono avvolgere le dita delle mani o dei piedi del tuo bambino e impedire il giusto apporto di sangue, causando cancrena delle dita delle mani o dei piedi. In termini tecnici, questa si chiama Sindrome del Laccio emostatico. Controlla spesso le dita delle mani e di %1$s."</string>
     <string name="danger_railing_title">"Fissare la ringhiera con barre in plexiglass"</string>
     <string name="danger_railing_text">"Quando si utilizza una grata o una ringhiera, assicurarti che le barre non siano più distanti di 65 mm. In questo modo, sarete certo che la testa del tuo bambino non rimarrà incastrata e che  %1$s non soffocherà. Potete usare del plexiglass se la distanza fosse maggiore."</string>
     <string name="danger_dishwasher_title">"Rendi sicura la lavastoviglie"</string>
