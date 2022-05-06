@@ -24,7 +24,7 @@
     <string name="ar_drag_handle">"Trascina su/giù"</string>
     <string name="ar_found_dangers">"Pericoli rilevati"</string>
     <string name="ar_ignore_banned">"Ignora pericoli bloccati"</string>
-    <string name="ar_ignore_unlocked">"Ignora pericoli sbloccate"</string>
+    <string name="ar_ignore_unlocked">"Ignora pericoli sbloccati"</string>
     <string name="ar_toast_new_dangers_unlocked">"Nuovi pericoli sbloccati!"</string>
     <string name="ar_ignore_banned_message">"Attivando queste impostazioni, non riceverai più avvisi con le possibili minacce se tutti i pericoli dell'oggetto individuato sono stati già bloccati o sbloccati."</string>
     <string name="ar_camera">"Fotocamera AR"</string>
@@ -48,9 +48,14 @@ Babysafe Home AR"</string>
     <string name="intro_howto_text">"Apri la fotocamera premendo il pulsante e puntala in vari punti della casa, visionando l'anteprima. Non appena una possibile minaccia viene individuata, riceverai un avviso contenente informazioni e istruzioni su come eliminare il pericolo. I pericoli trovati verranno aggiusti alla tua lista di controllo."</string>
     <string name="intro_tell_us_baby_name">"Come chiami il tuo bimbo o bimba?"</string>
     <string name="intro_default_baby_name">"Il tuo bimbo/a"</string>
-    <string name="score_badge_unlocked">"Detective di rilevamento"</string>
-    <string name="score_badge_banned">"Maestro di mitigazione"</string>
-    <string name="score_badge_articles">"Lettore responsabile"</string>
+
+    <!-- Investigatore /Investigatore di Pericoli -->
+    <string name="score_badge_unlocked">"Detection Detective"</string>
+
+    <!-- Maestro della Sicurezza / Campione in Sicurezza/ Esperto in Sicurezza 
+(Master of Safety /Champion of Safety / Expert in Safety) -> just some suggestions -->
+    <string name="score_badge_banned">"Mitigation Master"</string>
+    <string name="score_badge_articles">"Lettore Responsabile"</string>
     <string name="score_score_header">"Punteggio"</string>
     <string name="score_nothing_unlocked_header">"Pronti, partenza, via!"</string>
     <string name="score_nothing_unlocked_text">"Il primo passo è fatto, hai installato Babysafe Home AR e guadagnato i tuoi primi  %1$d punti! Prosegui e avvia la telecamera per sbloccare tutti i possibili pericoli per %2$s e guadagnare più punti!"</string>
@@ -69,15 +74,15 @@ Babysafe Home AR"</string>
     <string name="checklist_header">"Sblocca nuovi suggerimenti sulla sicurezza individuando potenziali pericoli  in casa per i tuoi bambini!"</string>
     <string name="checklist_unlock_info">"Hai sbloccato la maggior parte dei pericoli che puoi trovare con questa app. Ora hai la possibilità di sbloccare tutti i pericoli rimanenti in una volta sola!"</string>
     <string name="checklist_all_unlocked">"Ottimo! Hai sbloccato tutti i pericoli che possono essere rilevati da questa app! Controlla la lista e assicurati che tutti i possibili pericoli in casa tua siano stati bloccati!"</string>
-    <string name="checklist_all_banned">"Fantastico! Hai contrassegnato tutti i pericoli come bloccati! Ora sei un vero supereroe Babysafe Home AR!"</string>
+    <string name="checklist_all_banned">"Fantastico! Hai contrassegnato tutti i pericoli come bloccati! Ora sei un vero Supereroe Babysafe Home AR!"</string>
     <string name="checklist_item_buy">"Acquista"</string>
     <string name="checklist_unlock_button">"Sblocca"</string>
     <string name="checklist_dialog_first_banned_title">"Primo pericolo bloccato!"</string>
     <string name="checklist_dialog_first_banned_message">"Super! Hai contrassegnato il primo pericolo per %1$s come bloccato! Continua così, sblocca ed elimina tutti i pericoli che riesci ad individuare in casa!
 A proposito, alcuni pericoli possono essere scongiurati con strumenti specifici! Troverai su alcuni dei pericoli dei link che ti indirizzeranno direttamente al negozio per acquistarli!"</string>
-    <string name="checklist_banned_icon_content_desc">"Pericolo scongiurato"</string>
+    <string name="checklist_banned_icon_content_desc">"Pericolo bloccato"</string>
     <string name="dialog_disclaimer_title">"Disclaimer"</string>
-    <string name="dialog_disclaimer_message">"Babysafe Home AR può fornire consigli e sensibilizzare sulla sicurezza dei bambini in casa. Anche se i pericoli sono contrassegnati come bloccati, non possiamo garantire che non accada nulla. Tieni gli occhi aperti, ogni casa può avere pericoli particolari per i più piccoli, ed è tua responsabilità rendere la casa un ambiente sicuro per il tuo bimbo o la tua bimba!"</string>
+    <string name="dialog_disclaimer_message">"Babysafe Home AR può fornire consigli e sensibilizzare sulla sicurezza dei bambini in casa. Anche se i pericoli sono contrassegnati come bloccati, non possiamo garantire che non accada nulla. Tieni gli occhi aperti, ogni casa può avere pericoli nascosti e specifici per i più piccoli, ed è tua responsabilità rendere la casa un ambiente sicuro per il tuo bimbo o la tua bimba!"</string>
     <string name="dialog_camera_permission_denied_title">"Autorizzazione alla fotocamera richiesta"</string>
     <string name="dialog_camera_permission_denied_message">"Questa app utilizza la realtà aumentata per rilevare gli oggetti presenti nella tua abitazione. Per poter usufruire di questa funzione, consenti l'accesso alla tua fotocamera."</string>
     <string name="dialog_camera_permission_denied_permissions_button">"Autorizzazioni"</string>
@@ -87,7 +92,7 @@ A proposito, alcuni pericoli possono essere scongiurati con strumenti specifici!
     <string name="dialog_shop_select_title">"La tua piattaforma per lo shopping"</string>
     <string name="dialog_shop_select_message">"Babysafe Home AR raccomanda l'acquisto di prodotti su piattaforme come Amazont. Se preferisci fare riferimento a un altro paese o ad altre piattaforme per l'acquisto online, per favore seleziona la tua scelta.
 Nota: come partner affiliato, guadagniamo soldi sugli acquisti consigliati."</string>
-    <string name="dialog_shop_select_message2">"Se i prodotti non sono disponibili nel tuo negozio online preferito, possiamo consigliarti prodotti di altri negozi."</string>
+    <string name="dialog_shop_select_message2">"Se i prodotti non sono disponibili nel tuo negozio online preferito, possiamo consigliarti prodotti presenti in altri negozi."</string>
     <string name="dialog_shop_select_country">"Paese"</string>
     <string name="dialog_shop_country_world">"Mondo"</string>
     <string name="dialog_shop_select_shop">"Negozio"</string>
@@ -124,7 +129,7 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="store_listing">"Babysafe Home AR è un'applicazione che ti aiuta a rendere la tua casa un ambiente più sicuro per il tuo bambino in modo divertente e innovativo utilizzando elementi di realtà aumentata (AR). Usa la tua fotocamera per rilevare gli oggetti nella tua casa e se dovessero rappresentare rappresentare un potenziale pericolo per il tuo bambino, Babysafe Home AR ti avviserà e ti mostrerà come evitare incidenti! Tieni traccia di cosa dovresti preoccuparti sulla tua lista e ricevi regolarmente consigli e suggerimenti sulla sicurezza!
 
 *Caratteristiche*
-- Usa la tua macchina fotografica per individuare il pericolo: Con la vista della telecamera, puoi puntare il tuo cellulare su vari oggetti nella tua casa. Babysafe Home AR ti informa sui possibili pericoli per il tuo bambino e su come evitare incidenti.
+- Usa la tua macchina fotografica per individuare il pericolo: con la visuale della telecamera, puoi puntare il tuo cellulare su vari oggetti nella tua casa. Babysafe Home AR ti informa sui possibili pericoli per il tuo bambino e su come evitare incidenti.
 - Usa la lista per contrassegnare i pericoli come evitati: Non appena avrai individuato possibili pericoli per il tuo bambino con la fotocamera, il pericolo verrà automaticamente aggiunto alla tua lista di elementi da controllare. Una volta eliminato il potenziale pericolo dalla casa, potrai contrassegnare le voci come controllate!
 - Ottieni consigli giornalieri, informazioni e raccomandazioni: Ottieni più suggerimenti e raccomandazioni su come rendere la tua casa un ambiente sicuro per il tuo bambino!
 
@@ -133,7 +138,7 @@ Apra la telecamera in Babysafe Home AR per utilizzare la funzione di rilevamento
 
 
 *Disclaimer
-Babysafe Home AR può dare consigli e sensibilizzare sulla sicurezza del tuo bambino. Anche se hai contrassegnato tutti i pericoli rilevati dall'app come bloccati, non possiamo garantire che non possa succedere nulla. Tieni gli occhi aperti, ogni casa può avere pericoli particolari per i più piccoli ed è tua responsabilità rendere la casa un ambiente sicuro per il tuo bambino!
+Babysafe Home AR può dare consigli e sensibilizzare sulla sicurezza del tuo bambino. Anche se hai contrassegnato tutti i pericoli rilevati dall'app come bloccati, non possiamo garantire che non possa succedere nulla. Tieni gli occhi aperti, ogni casa può avere pericoli nascosti e specifici per i più piccoli ed è tua responsabilità rendere la casa un ambiente sicuro per il tuo bambino!
 
 
 *Domande frequenti*
