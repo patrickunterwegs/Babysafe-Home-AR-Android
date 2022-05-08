@@ -29,10 +29,10 @@
     <string name="ar_ignore_banned_message">"By activating these settings, if all dangers for the detected object are already unlocked or banned, the info with possible dangers will not pop up anymore."</string>
     <string name="ar_camera">"AR Camera"</string>
     <string name="settings_camera">"Camera"</string>
-    <string name="share_brought_to_you_by">"Brought to you by Babysafe Home AR:
+    <string name="share_brought_to_you_by">"Brought to you by Baby-Safe Home AR:
 https://babysafe.techbee.at"</string>
-    <string name="share_app_subject">"Check out Babysafe Home AR!"</string>
-    <string name="share_app_text">"Look at this great app I found: *Babysafe Home AR*!
+    <string name="share_app_subject">"Check out Baby-Safe Home AR!"</string>
+    <string name="share_app_text">"Look at this great app I found: *Baby-Safe Home AR*!
 It helps you make your home a safer place for your baby.
 Check it out here:
 https://babysafe.techbee.at"</string>
