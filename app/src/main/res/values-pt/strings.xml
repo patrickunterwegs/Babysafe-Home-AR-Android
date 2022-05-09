@@ -144,4 +144,5 @@ O Baby-Safe Home AR também funciona offline sem conexão com a internet.
 
 Por que o aplicativo não reconhece determinados objetos? 
 A detecção de objetos e classificação de imagens é uma área de pesquisa que está em constante aprimoramento. O Baby-Safe Home AR usa uma biblioteca e modelo de detecção de objetos e classificação de imagens de última geração. No entanto, os objetos vêm em diferentes formas e variações – nem todos os objetos podem ser reconhecidos. As condições de luz e a qualidade da câmera também podem afetar o processo de reconhecimento."</string>
+    <string name="menu_main_bottombar_wishlist">"Criar uma lista do bebé"</string>
 </resources>
