@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="danger_power_title">"Instalación de los enchufes eléctricos"</string>
+    <string name="danger_power_text">"Los dedos de los bebés y los niños encajan exactamente en los agujeros del enchufe. Por lo tanto, existe un riesgo potencial de una descarga eléctrica mortal. Utilice protectores de enchufes que puedan evitarlo. Las pequeñas arañas seguro que encuentran los enchufes desprotegidos de su casa inmediatamente."</string>
+    <string name="danger_toiletwater_title">"Cerrar la tapa del inodoro"</string>
+    <string name="danger_toiletwater_text">"Los niños pueden ahogarse incluso en aguas muy bajas y las pastillas desodorizantes de colores animan a los ratones a probarlos. Puede evitar ambas cosas con un dispositivo de seguridad para la tapa del inodoro. De esta manera, %1$s no puede caer ni comer la piedra venenosa del inodoro."</string>
+    <string name="danger_furniture_tipover_title">"Colocación de dispositivos antivuelco en los muebles"</string>
+    <string name="danger_furniture_tipover_text">"Cuando los pequeños empiezan a moverse, intentan agarrarse a todas partes y trepar. Esto puede hacer que los muebles se vuelquen y caigan sobre %1$s. Un dispositivo antivuelco para los muebles puede evitar lo peor. Los electrodomésticos grandes, como un televisor, también se podrían volcar y caer sobre %1$s. Intenta asegurarlos con la ayuda del dispositivo antivuelco."</string>
+    <string name="danger_furniture_fallingof_title">"Retirar los manteles"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_furniture_fallingof_text">"Durante sus primeros intentos de caminar, %1$s se agarrarán a cualquier cosa. Los manteles, en particular, son muy peligrosos, ya que los pequeños no solo pueden hacerse daño con los objetos que caen, sino que también pueden escaldarse con la sopa caliente, por ejemplo. Por lo tanto, no utilice manteles y compruebe qué objetos podría dañar a %1$ si se caen."</string>
+    <string name="danger_furniture_edges_title">"Proteger las esquinas y los bordes"</string>
+    <string name="danger_furniture_edges_text">"Los pequeños ratones gimnásticos pueden golpear rápidamente su cabeza contra las esquinas y los bordes cuando aprenden a caminar o cuando juegan. Para evitar lesiones, utilice un protector de esquinas y/o bordes."</string>
+    <string name="danger_furniture_drawer_title">"Bloquear los cajones"</string>
+    <string name="danger_furniture_drawer_text">"Los cajones pueden suponer varios peligros a la vez: por un lado, son, por supuesto, una ayuda para escalar %1$s, pero también son interesantes y peligrosos. Los dedos de los niños pequeños pueden quedar rápidamente atrapados en el cajón. ¡Eso duele! Una solución inteligente son las cerraduras magnéticas."</string>
+    <string name="danger_plant_poison_title">"Elimina las plantas venenosas"</string>
+    <string name="danger_plant_poison_text">"Algunas plantas son venenosas. Los frutos, las hojas y las flores pueden provocar una intoxicación si se comen. Otras plantas segregan un líquido que puede ser peligroso para %1$s. Si no está seguro, consulte una guía de plantas, pregunte en su vivero local o utilice sus propias aplicaciones de identificación de plantas. Lo más seguro es eliminar las plantas."</string>
+    <string name="danger_plant_sting_title">"Deja a la plantas espinosas fuera de alcance"</string>
+    <string name="danger_plant_sting_text">"Algunas plantas tienen espinas o espinillas. Para evitar que los pequeños gnomos se pinchen los dedos, es mejor colocarlos fuera del alcance de %1$s."</string>
+    <string name="danger_plant_soil_title">"Hacer inaccesible el suelo de las plantas"</string>
+    <string name="danger_plant_soil_text">"La tierra para macetas o los gránulos suelen contener fertilizantes y, por tanto, son perjudiciales para los %1$s. Extiende una red de protección de plantas sobre la maceta y la tierra y protege a los pequeños exploradores de plantas de la intoxicación."</string>
+    <string name="danger_washingmachine_title">"Bloqueo de la lavadora"</string>
+    <string name="danger_washingmachine_text">"A los niños les gusta utilizar la lavadora o la secadora como escondite. Es especialmente peligroso si la puerta cae en la cerradura detrás de %1$s. Con una cerradura universal, la puerta permanece cerrada y no proporciona un escondite."</string>
+    <string name="danger_radiator_title">"Proteger los radiadores calientes"</string>
+    <string name="danger_radiator_text">"¡Atención al calor! Los radiadores y las tuberías se calientan mucho y pueden causar quemaduras. Las tuberías podrían estar aisladas. Tal vez también pueda hacer que el radiador sea inaccesible para %1$s."</string>
+    <string name="danger_lightbulb_title">"Eliminar las luminarias calientes"</string>
+    <string name="danger_lightbulb_text">"Las bombillas convencionales o las halógenas se calientan. Proteja los dedos de su hijo y haga algo bueno por el medio ambiente: las lámparas LED no se calientan y además ahorran energía."</string>
+    <string name="danger_door_pinch_title">"Evitar los atascos en la puerta"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_door_pinch_text">"Los dedos atrapados en las puertas son una lesión común. Puedes evitar que los %1$s se pillen los dedos con la puerta utilizando un tope de espuma. Ten cuidado de no utilizar topes pesados para el suelo, ya que los pequeños podrían hacerse daño con ellos. Los topes de espuma para puertas están especialmente diseñados para los niños."</string>
+    <string name="danger_door_pinchback_title">"Prevención de pellizcos en las bisagras de las puertas"</string>
+    <string name="danger_door_pinchback_text">"En el lado de las bisagras de una puerta, también existe el riesgo de pellizcar los dedos pequeños de los niños. Un protector contra pellizcos puede reducir este riesgo."</string>
+    <string name="danger_door_lockout_title">"Cerrar bien la puerta de entrada"</string>
+    <string name="danger_door_lockout_text">"Especialmente con las puertas delanteras, también existe el peligro de que los ratoncitos se encierren en ellas sin darse cuenta. Una cerradura de puerta puede impedir que %1$s abra la puerta."</string>
+    <string name="danger_window_title">"Evitar el colapso de las ventanas"</string>
+    <string name="danger_window_text">"Las caídas desde las ventanas ponen en peligro la vida. Puede evitarlo utilizando dispositivos de seguridad para ventanas y puertas de balcones. Asegúrate también de que los más pequeños no puedan trepar por el alféizar."</string>
+    <string name="danger_stairs_title">"Cómo evitar una caída por las escaleras"</string>
+    <string name="danger_stairs_text">"Cuando los pequeños exploradores del mundo se mueven, se sienten atraídos mágicamente por las escaleras. Para evitar que %1$s se caiga por las escaleras, una barrera para escaleras puede ayudar a prevenir este peligro. Pero también puede ayudar a mantener a los más pequeños alejados de otros peligros."</string>
+    <string name="danger_hotwater_title">"Evite las quemaduras con agua caliente"</string>
+    <string name="danger_hotwater_text">"El agua caliente puede %1$s causar graves quemaduras. Un remedio es un grifo con cierre de agua mixto integrado y bloqueo de seguridad. También puedes bajar la temperatura de calentamiento de tu caldera de agua caliente para evitar quemaduras graves."</string>
+    <string name="danger_boiler_title">"Garantizar el agua potable"</string>
+    <string name="danger_boiler_text">"Si baja la temperatura de la calefacción para evitar quemaduras, puede provocar la formación de bacterias como la legionela, que pueden perjudicarle a usted y a su familia. Pero las tuberías viejas también pueden contaminar el agua potable. Puede comprobar la calidad de su agua potable al hacer análisis periódicos del agua."</string>
+    <string name="danger_cleaning_supplies_title">"Guarde con seguridad los productos químicos"</string>
+    <string name="danger_cleaning_supplies_text">"Los detergentes, los productos de limpieza y los cosméticos contienen sustancias químicas inadecuadas o incluso peligrosas para %1$s, especialmente si entran en los ojos o la boca. A veces los contenedores tienen un tapón de seguridad, pero es mejor guardarlos fuera del alcance de los más pequeños. Si no es posible, también puedes cerrar los armarios con una cerradura magnética."</string>
+    <string name="danger_sofa_title">"Evitar la caída del sofá/cama"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_sofa_text">"Para evitar que %1$s se lesione al caerse de la cama o del sofá, no debes dejar a %1$s sin vigilancia. Para evitar que los %1$s se caiga de la cama, puede utilizar una rejilla de altura regulable. Sin embargo, tenga en cuenta que los niños mayores suelen arrastrarse por la rejilla, lo que aumenta la altura de la caída y el riesgo de lesiones. Por lo tanto, utilice las barandillas de la cama solo si tiene sentido."</string>
+    <string name="danger_oven_title">"Cocina segura"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_oven_text">"En la parte superior de la cocina caliente, %1$s pueden quemarse muy rápidamente e incluso atrapar %1$s el mango de una olla. Existe el peligro de sufrir una escaldadura grave por el contenido caliente. Para evitarlo, puede ser útil una rejilla de seguridad para la cocina. Si no quieres utilizar una rejilla de seguridad, intenta siempre girar los mangos de tus ollas y sartenes hacia atrás, fuera de tu alcance."</string>
+    <string name="danger_ovenswitch_title">"Asegurar los pomos de la cocina"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_ovenswitch_text">"A los pequeños ayudantes de cocina les encanta jugar con los pomos de la cocina. Pero si la placa de cocción se enciende de forma inadvertida, toda la cocina puede incendiarse rápidamente. Los fusibles apropiados pueden evitar que %1$s se conviertan."</string>
+    <string name="danger_ropes_title">"Retirar los cordones de las cortinas y otras cuerdas"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_ropes_text">"Las cuerdas, los cordones, las cadenas, los cables y también las cortinas de más de 22 cm son un peligro para los %1$s. A los pequeños les gusta enrollarse estas cosas en la cabeza o en el cuello y pueden estrangularse. Por lo tanto, asegúrese de que estas cosas estén bien aseguradas en su casa."</string>
+    <string name="danger_candle_title">"Evite las velas y los aceites perfumados"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_candle_text">"Las velas y el fuego son, por supuesto, siempre un peligro. Como los %1$ puede quemarse con ellos, debes mantenerlos fuera de su alcance. Siempre hay que utilizar las velas y los aceites perfumados con los bebés con precaución, ya que sus pequeñas narices son muy sensibles. Si no quiere prescindir de ellos, elija aceites orgánicos o utilice un spray ambiental orgánico en su lugar."</string>
+    <string name="danger_hair_title">"Evitar el síndrome del torniquete"</string>
+    <string name="danger_hair_text">"Los pelos largos pueden envolver los dedos de las manos o de los pies del bebé y cortar el suministro de sangre, provocando la muerte de los dedos de las manos o de los pies. Esto se llama el síndrome del torniquete. Sigue comprobando los dedos de los pies y de las manos de tu bebé."</string>
+    <string name="danger_railing_title">"Asegurar las barandillas con varillas con plexiglás"</string>
+    <string name="danger_railing_text">"Si tiene una rejilla o barandilla, asegúrese de que las barras no estén separadas más de 65 mm. De este modo, puede estar seguro de que la cabeza de su hijo no se atascará y %1$s no se asfixiará. Si la distancia es mayor, se puede instalar plexiglás."</string>
+    <string name="danger_dishwasher_title">"Lavavajillas seguro"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_dishwasher_text">"Los pequeños ayudantes de cocina pueden salir escaldados por el vapor caliente al abrir la puerta del lavavajillas. Si su lavavajillas no tiene cierre automático, el agua caliente también puede provocar quemaduras. Aquí puedes ayudarte con cerraduras universales para que %1$s no puedan abrir el lavavajillas sin más."</string>
+    <string name="danger_cable_title">"Cable fuera de rango"</string>
+    <string name="danger_cable_text">"A los pequeños exploradores del mundo les gusta meterse todo en la boca y masticarlo, sobre todo cuando les están saliendo los dientes. Ni siquiera los cables están a salvo de sus bocas. Sin embargo, no sólo son peligrosos porque los pequeños pueden estrangularse con ellos, sino que también pueden sufrir una descarga eléctrica mortal si muerden un cable. Las mangueras para cables pueden ayudar a empaquetar los cables de forma segura."</string>
+    <string name="danger_pool_title">"Piscina segura y piscina infantil"</string>
+    <string name="danger_pool_text">"Las piscinas y los chapoteaderos son especialmente peligrosos para los pequeños no nadadores. Los niños pequeños pueden ahogarse en agua de pocos centímetros de profundidad. Por lo tanto, asegúrese de que las piscinas y los estanques infantiles sean inaccesibles para %1$s."</string>
+    <string name="danger_knife_title">"Aleja los objetos afilados y puntiagudos"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_knife_text">"Por supuesto, los objetos afilados y puntiagudos pueden herir a %1$s si los manejan sin supervisión. Por lo tanto, no deje en su casa cuchillos, tenedores, tijeras, herramientas y otros objetos afilados o puntiagudos, mejor mantenlos guardados."</string>
+    <string name="danger_bag_title">"Bolsas de plástico fuera del alcance"</string>
+    <string name="danger_bag_text">"Las bolsas de plástico no solo son perjudiciales para el medio ambiente, sino que también pueden ser peligrosas para nuestros hijos pequeños. Si %1$s se pone una bolsa de plástico en la cabeza, %1$s puede atragantarse fácilmente. Por lo tanto, mantenga las bolsas de plástico fuera de su alcance o utilice bolsas de tela en su lugar."</string>
+    <string name="danger_toy_title">"Comprobar si los juguetes contienen sustancias nocivas"</string>
+    <string name="danger_toy_text">"Sí, incluso los juguetes de los niños pueden ser peligrosos para %1$s. Por un lado, si no son adecuados para la edad de su hijo, por otro, si contienen contaminantes y suavizantes peligrosos para %1$s a largo plazo. Cuando compres juguetes, fíjate bien en los materiales con los que están hechos y procura utilizar materiales naturales."</string>
+    <string name="danger_smallitems_title">"Guarda los objetos pequeños fuera de su alcance"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_smallitems_text">"Los pequeños exploradores del mundo comprueban primero su entorno con la boca, por lo que todo hallazgo va primero por ahí. En el peor de los casos, el objeto obstruye las vías respiratorias y %1$s pueden ahogarse con él. Si %1$s se traga los objetos, en el mejor de los casos vuelven a salir a la luz después de algún tiempo, pero pueden causar algún daño en el cuerpo. Por lo tanto, trate de mantener todos los objetos pequeños y redondos fuera del alcance de su mascota."</string>
+    <string name="danger_weapons_title">"Armas de bloqueo"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_weapons_text">"Es indiscutible que las armas no son para los niños. Mantén las armas de fuego y las armas blancas, pero también las porras y similares, bien alejadas de tu pequeño. Después de todo, no quieres que %1$s jueguen con ellos y se hagan daño o incluso se maten a sí mismos o a otros."</string>
+    <string name="danger_battery_title">"Baterías fuera de rango"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_battery_text">"Las pilas, especialmente las de botón, deben mantenerse a salvo del niño. Porque si %1$s se los traga, es una emergencia y hay que ir al hospital inmediatamente. Las botoneras pueden causar graves daños en el esófago de su mascota."</string>
+    <string name="danger_cutlery_title">"Utilizar los cubiertos de los niños"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_cutlery_text">"El cuchillo, el tenedor, las tijeras y la luz no son para niños pequeños. - dice un viejo proverbio. El peligro con los cubiertos proviene principalmente de las puntas del tenedor, e incluso con cuchillos afilados, %1$s pueden resultar heridos. Sin embargo, la mayoría de los pequeños quieren usar los cubiertos como los mayores. Por ello, son adecuados los cubiertos especiales para niños con puntas redondeadas y cuchillos sin filo."</string>
+    <string name="danger_cover_title">"Crear un entorno para dormir libre de almohadas y mantas"</string>
+    <string name="danger_cover_text">"Las mantas y los cojines también suponen un cierto peligro para los bebés, ya que no pueden liberarse si el cojín y la manta caen sobre su cara. Por lo tanto, si %1$s es todavía muy pequeño, evita los cojines y las mantas cuando duerme y cuando %1$s está desatendido."</string>
+    <string name="danger_mirror_title">"Proteja los espejos y los cristales de las roturas"</string>
+
+    <!-- Fuzzy -->
+    <string name="danger_mirror_text">"Los espejos o las placas de cristal suponen un gran peligro, sobre todo si se rompen. Para evitar que %1$s se lesionen con las astillas, puede asegurarse de comprar espejos inastillables. Son especialmente adecuados para las habitaciones de los niños. Si quieres ir sobre seguro, también puedes cubrir los espejos o superficies de cristal existentes con una película especial."</string>
+    <string name="danger_fireplace_title">"Chimeneas seguras"</string>
+    <string name="danger_fireplace_text">"Para proteger a %1$s de las quemaduras causadas por una chimenea u otro tipo de fuego en su casa, una rejilla es sin duda muy útil. Por desgracia, las rejillas normales no son adecuadas para este fin, ya que suelen ser de madera o plástico. Una rejilla de seguridad resistente al calor protege a los pequeños curiosos de las peligrosas quemaduras de las chimeneas."</string>
+</resources>
