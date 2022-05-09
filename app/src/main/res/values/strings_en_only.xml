@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name" translatable="false">Babysafe Home AR</string>
+    <string name="app_name" translatable="false">Baby-Safe Home AR</string>
     <string name="about_app_copyright" translatable="false">© Techbee e.U.</string>
     <string name="transition_safety_tip" translatable="false">transition_safety_tip</string>
 
@@ -9,7 +9,7 @@
     <string name="link_congeso" translatable="false">http://www.congeso.at/</string>
     <string name="about_app_terms_link" translatable="false">https://babysafe.techbee.at/terms-conditions</string>
 
-    <string name="share_subject" translatable="false">"Babysafe Home AR: %1$s"</string>
+    <string name="share_subject" translatable="false">"Baby-Safe Home AR: %1$s"</string>
 
     <string name="attributions_lottie_animations_startblast" translatable="false">Star Blast (Selva Kumar S S)\nhttps://lottiefiles.com/61280-star-blast</string>
     <string name="attributions_lottie_animations_rainbow" translatable="false">Rainbow (Jorge César)\nhttps://lottiefiles.com/24448-rainbow</string>

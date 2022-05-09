@@ -29,10 +29,10 @@
     <string name="ar_ignore_banned_message">"Ao activares estas definições, se todos os perigos para o objecto detectado já estiverem desbloqueados ou afastados, a informação relativa a perigos potenciais deixa de aparecer."</string>
     <string name="ar_camera">"Câmara AR"</string>
     <string name="settings_camera">"Câmara"</string>
-    <string name="share_brought_to_you_by">"Disponibilizado pela Babysafe Home AR:
+    <string name="share_brought_to_you_by">"Disponibilizado pela Baby-Safe Home AR:
 https://babysafe.techbee.at"</string>
-    <string name="share_app_subject">"Experimenta o Babysafe Home AR!"</string>
-    <string name="share_app_text">"Descobre esta fantástica aplicação que encontrei: *Babysafe Home AR*!
+    <string name="share_app_subject">"Experimenta o Baby-Safe Home AR!"</string>
+    <string name="share_app_text">"Descobre esta fantástica aplicação que encontrei: *Baby-Safe Home AR*!
 Ajuda-te a fazer da tua casa um lugar mais seguro para o teu bebé.
 Vê aqui:
 https://babysafe.techbee.at"</string>
@@ -42,7 +42,7 @@ https://babysafe.techbee.at"</string>
     <string name="about_app_version">"Versão: %1$s (%2$d)"</string>
     <string name="about_app_codename">"Nome de código: %1$s"</string>
     <string name="intro_info_header">"Bem-vindo ao
-Babysafe Home AR"</string>
+Baby-Safe Home AR"</string>
     <string name="intro_info_text">"O teu pequeno assistente para fazer da tua casa um lugar mais seguro para o teu bebé!"</string>
     <string name="intro_howto_header">"Como funciona?"</string>
     <string name="intro_howto_text">"Activa a câmara e aponta a objectiva para diferentes locais da tua casa. Uma vez encontrado um perigo potencial, receberás uma informação e instruções sobre como afastar esse perigo. Os perigos encontrados são adicionados à tua lista."</string>
@@ -53,7 +53,7 @@ Babysafe Home AR"</string>
     <string name="score_badge_articles">"Leitor Responsável"</string>
     <string name="score_score_header">"Pontuação"</string>
     <string name="score_nothing_unlocked_header">"Vamos a isso!"</string>
-    <string name="score_nothing_unlocked_text">"O primeiro passo está dado, já instalaste o Babysafe Home AR e ganhaste os teus primeiros %1$d pontos! Segue e desbloqueia mais perigos potenciais por %2$s e ganharás mais pontos!"</string>
+    <string name="score_nothing_unlocked_text">"O primeiro passo está dado, já instalaste o Baby-Safe Home AR e ganhaste os teus primeiros %1$d pontos! Segue e desbloqueia mais perigos potenciais por %2$s e ganharás mais pontos!"</string>
     <string name="score_first_unlocked_header">"Bom começo!"</string>
     <string name="score_first_unlocked_text">"Desbloqueaste alguns perigos possíveis por %2$s e atingiste uma pontuação de %1$d! Continua, desbloqueia e elimina todos os perigos possíveis!"</string>
     <string name="score_half_unlocked_header">"Muito bem!"</string>
@@ -67,7 +67,7 @@ Babysafe Home AR"</string>
     <string name="checklist_header">"Desbloqueia as verificações de segurança do bebé encontrando potenciais perigos em casa!"</string>
     <string name="checklist_unlock_info">"Desbloqueaste a maioria dos perigos que podes encontrar com esta aplicação. Agora tens a opção de desbloquear todos os restantes de uma só vez!"</string>
     <string name="checklist_all_unlocked">"Óptimo! Desbloqueaste todos os perigos que podem ser reconhecidos por esta aplicação! Verifica todos eles e certifica-te de que afastas todos os perigos da tua casa!"</string>
-    <string name="checklist_all_banned">"Fantástico! Marcaste todos os perigos como estando eliminados! És um verdadeiro herói da Babysafe Home AR!"</string>
+    <string name="checklist_all_banned">"Fantástico! Marcaste todos os perigos como estando eliminados! És um verdadeiro herói da Baby-Safe Home AR!"</string>
     <string name="checklist_item_buy">"Comprar"</string>
     <string name="checklist_unlock_button">"Desbloquear"</string>
     <string name="checklist_dialog_first_banned_title">"Primeiro perigo afastado!"</string>
@@ -75,7 +75,7 @@ Babysafe Home AR"</string>
 A propósito, alguns perigos podem ser eliminados com ferramentas específicas! Alguns dos perigos têm um link de loja que te leva directamente a uma ferramenta para eliminar o perigo!"</string>
     <string name="checklist_banned_icon_content_desc">"Perigo eliminado"</string>
     <string name="dialog_disclaimer_title">"Declaração de exoneração de responsabilidade"</string>
-    <string name="dialog_disclaimer_message">"Babysafe Home AR pode dar-te conselhos e sensibilizar-te para a segurança do teu bebé. Mesmo que tenhas marcado todos os perigos descobertos pela aplicação como proibidos, não podemos garantir que nada irá acontecer. Cuidado, cada casa tem perigos individuais para os mais pequenos e é da tua responsabilidade fazer da tua casa um lugar seguro para o teu bebé!"</string>
+    <string name="dialog_disclaimer_message">"Baby-Safe Home AR pode dar-te conselhos e sensibilizar-te para a segurança do teu bebé. Mesmo que tenhas marcado todos os perigos descobertos pela aplicação como proibidos, não podemos garantir que nada irá acontecer. Cuidado, cada casa tem perigos individuais para os mais pequenos e é da tua responsabilidade fazer da tua casa um lugar seguro para o teu bebé!"</string>
     <string name="dialog_camera_permission_denied_title">"Autorização de câmara necessária"</string>
     <string name="dialog_camera_permission_denied_message">"Esta aplicação usa realidade aumentada para detectar objectos na tua casa. Para usares esta funcionalidade, por favor concede acesso à tua câmara."</string>
     <string name="dialog_camera_permission_denied_permissions_button">"Autorizações"</string>
@@ -83,7 +83,7 @@ A propósito, alguns perigos podem ser eliminados com ferramentas específicas! 
     <string name="dialog_first_time_title">"Começar"</string>
     <string name="dialog_first_time_message">"Aponta a câmara para objectos da tua casa. Certifica-te de que a câmara cobre objectos inteiros sem cortar partes dos mesmos e evita apontar para vários objectos ao mesmo tempo!"</string>
     <string name="dialog_shop_select_title">"A tua plataforma de compras"</string>
-    <string name="dialog_shop_select_message">"Babysafe Home AR dá-te recomendações de produtos em plataformas de compras como a Amazon. Se preferes outro país ou outra plataforma de compras, escolhe por favor a tua alternativa.
+    <string name="dialog_shop_select_message">"Baby-Safe Home AR dá-te recomendações de produtos em plataformas de compras como a Amazon. Se preferes outro país ou outra plataforma de compras, escolhe por favor a tua alternativa.
 Nota: Como Afiliados-Associados, ganhamos com compras qualificadas."</string>
     <string name="dialog_shop_select_message2">"Se os produtos não estiverem disponíveis na tua plataforma de compras preferida, podemos recomendar produtos em outras lojas."</string>
     <string name="dialog_shop_select_country">"País"</string>
@@ -119,29 +119,29 @@ https://www.freepik.com/catalyststuff"</string>
     <string name="about_technical_support">"Suporte Técnico"</string>
     <string name="about_privacy_policy">"Política de Privacidade"</string>
     <string name="links">"Ligações"</string>
-    <string name="store_listing">"Babysafe Home AR é uma aplicação que te ajuda a tornar a tua casa mais segura para o teu bebé de uma forma divertida e inovadora, utilizando elementos de \"Realidade Aumentada (AR)\". Usa a tua câmara para detectar objectos em casa, e se os objectos puderem ser um possível perigo para o seu bebé, a Babysafe Home AR irá notificá-lo e mostrar-te como podes evitar acidentes! Mantém-te informado sobre o que tens de fazer numa lista de verificação e recebe conselhos e dicas de segurança adicionais e regulares!
+    <string name="store_listing">"Baby-Safe Home AR é uma aplicação que te ajuda a tornar a tua casa mais segura para o teu bebé de uma forma divertida e inovadora, utilizando elementos de \"Realidade Aumentada (AR)\". Usa a tua câmara para detectar objectos em casa, e se os objectos puderem ser um possível perigo para o seu bebé, a Baby-Safe Home AR irá notificá-lo e mostrar-te como podes evitar acidentes! Mantém-te informado sobre o que tens de fazer numa lista de verificação e recebe conselhos e dicas de segurança adicionais e regulares!
 
 *Características*
-- Usa a tua máquina fotográfica para detectar perigos: aponta a objectiva do teu telemóvel para diferentes objectos da casa. Babysafe Home AR irá informar-te sobre possíveis perigos para o teu filhote e como podes evitar acidentes.
+- Usa a tua máquina fotográfica para detectar perigos: aponta a objectiva do teu telemóvel para diferentes objectos da casa. Baby-Safe Home AR irá informar-te sobre possíveis perigos para o teu filhote e como podes evitar acidentes.
 - Usa a lista de verificação para marcar os perigos como proibidos: Depois de teres detectado possíveis perigos para o bebé com a câmara, o perigo é automaticamente acrescentado à lista de verificação. Uma vez afastado o possível perigo de casa, podes marcar as entradas como verificadas!
 - Recebe diariamente dicas, infos e recomendações: Obtém dicas e mais recomendações sobre como fazer da casa um lugar mais seguro para o teu bebé!
 
 *Como funciona*
-Activa a câmara em Babysafe Home AR para utilizar as nossas funcionalidades de detecção de objectos. Aponta a câmara para diferentes objectos da casa. Certifica-te de que foca objectos únicos e completos no ecrã. Se o objecto puder causar acidentes ou ser um possível perigo para o teu filho, Babysafe notificar-te-á e dar-te-á conselhos sobre como evitar possíveis acidentes.
+Activa a câmara em Baby-Safe Home AR para utilizar as nossas funcionalidades de detecção de objectos. Aponta a câmara para diferentes objectos da casa. Certifica-te de que foca objectos únicos e completos no ecrã. Se o objecto puder causar acidentes ou ser um possível perigo para o teu filho, Babysafe notificar-te-á e dar-te-á conselhos sobre como evitar possíveis acidentes.
 
 *Cláusula de não responsabilidade*
-Babysafe Home AR pode dar-te conselhos e aumentar a sensibilização para a segurança do teu bebé. Embora possas ter marcado todos os perigos descobertos pela aplicação como afastados, não podemos garantir que nada irá acontecer. Cuidado, cada casa tem perigos individuais para os mais pequenos e é responsabilidade tua fazer da casa um lugar seguro para o bebé!
+Baby-Safe Home AR pode dar-te conselhos e aumentar a sensibilização para a segurança do teu bebé. Embora possas ter marcado todos os perigos descobertos pela aplicação como afastados, não podemos garantir que nada irá acontecer. Cuidado, cada casa tem perigos individuais para os mais pequenos e é responsabilidade tua fazer da casa um lugar seguro para o bebé!
 
 
 *Perguntas frequentes*
 
 Como essa coisa toda funciona? 
-O Babysafe Home AR usa a biblioteca MLKit do Google para detectar objetos. Em segundo plano há um modelo de detecção de objetos, que define uma lista de classificações para os objetos detectados. Babysafe Home AR usa essa tecnologia para detectar e classificar objetos de casa e fornece informações relevantes sobre como evitar acidentes com bebês para os objetos fornecidos. 
+O Baby-Safe Home AR usa a biblioteca MLKit do Google para detectar objetos. Em segundo plano há um modelo de detecção de objetos, que define uma lista de classificações para os objetos detectados. Baby-Safe Home AR usa essa tecnologia para detectar e classificar objetos de casa e fornece informações relevantes sobre como evitar acidentes com bebês para os objetos fornecidos. 
 
 Os meus dados são enviados para algum servidor? 
-NÃO. As imagens ou qualquer coisa detectada na tua casa ficam no teu dispositivo, nenhum dado pessoal ou gerado é enviado para qualquer servidor ou outro local. Como indicado anteriormente, o Babysafe Home AR usa a biblioteca MLKit do Google. O Google pode enviar informações de hardware, dados de uso e estatísticas para seus servidores, mas esses dados não contêm dados pessoais ou imagens da tua casa.
-O Babysafe Home AR também funciona offline sem conexão com a internet. 
+NÃO. As imagens ou qualquer coisa detectada na tua casa ficam no teu dispositivo, nenhum dado pessoal ou gerado é enviado para qualquer servidor ou outro local. Como indicado anteriormente, o Baby-Safe Home AR usa a biblioteca MLKit do Google. O Google pode enviar informações de hardware, dados de uso e estatísticas para seus servidores, mas esses dados não contêm dados pessoais ou imagens da tua casa.
+O Baby-Safe Home AR também funciona offline sem conexão com a internet. 
 
 Por que o aplicativo não reconhece determinados objetos? 
-A detecção de objetos e classificação de imagens é uma área de pesquisa que está em constante aprimoramento. O Babysafe Home AR usa uma biblioteca e modelo de detecção de objetos e classificação de imagens de última geração. No entanto, os objetos vêm em diferentes formas e variações – nem todos os objetos podem ser reconhecidos. As condições de luz e a qualidade da câmera também podem afetar o processo de reconhecimento."</string>
+A detecção de objetos e classificação de imagens é uma área de pesquisa que está em constante aprimoramento. O Baby-Safe Home AR usa uma biblioteca e modelo de detecção de objetos e classificação de imagens de última geração. No entanto, os objetos vêm em diferentes formas e variações – nem todos os objetos podem ser reconhecidos. As condições de luz e a qualidade da câmera também podem afetar o processo de reconhecimento."</string>
 </resources>
