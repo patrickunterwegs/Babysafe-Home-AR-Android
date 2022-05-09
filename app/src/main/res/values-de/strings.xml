@@ -145,4 +145,5 @@ Baby-Safe Home AR funktioniert auch offline ohne Internetverbindung.
 
 Warum erkennt die App bestimmte Objekte nicht? 
 Objekterkennung und Bildklassifizierung ist ein Forschungsgebiet, das ständig verbessert wird. Baby-Safe Home AR verwendet eine hochmoderne Bibliothek und ein Modell zur Objekterkennung und Bildklassifizierung. Objekte gibt es jedoch in unterschiedlichen Formen und Variationen – möglicherweise werden nicht alle Objekte erkannt. Auch Lichtverhältnisse und Kameraqualität können sich auf den Erkennungsprozess auswirken."</string>
+    <string name="menu_main_bottombar_wishlist">"Baby-Wunschliste erstellen"</string>
 </resources>
