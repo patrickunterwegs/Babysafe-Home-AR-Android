@@ -94,6 +94,7 @@ Note: As an Affiliate-Associates we earn from qualifying purchases."</string>
     <string name="menu_main_bottombar_disclaimer">"Disclaimer"</string>
     <string name="menu_main_bottombar_recommend">"Tell a friend"</string>
     <string name="menu_main_bottombar_shops">"Change shop"</string>
+    <string name="menu_main_bottombar_wishlist">"Create a wishlist"</string>
     <string name="articles_notification_channel_name">"Tips Notification Channel"</string>
     <string name="articles_notification_channel_description">"Tips Notification Channel for regular updates on new tip."</string>
     <string name="articles_notification_title">"New tip unlocked!"</string>

@@ -115,6 +115,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.menu_main_bottombar_disclaimer -> openDisclaimerDialog()
                 R.id.menu_main_bottombar_support -> this.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://babysafe.techbee.at/support")))
                 R.id.menu_main_bottombar_recommend -> startRecommendIntent()
+                R.id.menu_main_bottombar_wishlist -> startWishlistIntent()
                 R.id.menu_main_bottombar_shops -> ShoppingNetwork.openChangeShopDialog(this, model)
             }
             true
@@ -189,6 +190,23 @@ class MainActivity : AppCompatActivity() {
         }
         startActivity(shareIntent)
     }
+
+
+    private fun startWishlistIntent() = when(model.shoppingNetwork) {
+            ShoppingNetwork.AMAZON_DE -> Uri.parse("https://www.amazon.de/baby-reg?tag=techbee03-21")
+            ShoppingNetwork.AMAZON_FR -> Uri.parse("http://www.amazon.fr/baby-reg/homepage?tag=techbee05e-21")
+            ShoppingNetwork.AMAZON_IT -> Uri.parse("http://www.amazon.it/baby-reg/homepage?tag=techbee067-21")
+            ShoppingNetwork.AMAZON_ES -> Uri.parse("http://www.amazon.es/baby-reg/homepage?tag=techbee093-21")
+            ShoppingNetwork.AMAZON_UK -> Uri.parse("http://www.amazon.co.uk/baby-reg?tag=techbee061-21")
+            ShoppingNetwork.AMAZON_NL -> Uri.parse("https://www.amazon.nl/hz/wishlist/intro?tag=techbee0f-21") //TODO
+            ShoppingNetwork.AMAZON_COM -> Uri.parse("https://www.amazon.com/gp/baby/homepage?ref_=assoc_tag_ph_1402131859555&_encoding=UTF8&camp=1789&creative=9325&linkCode=pf4&tag=techbee07-20&linkId=68c02a0aa83214019a288afb5e7e494e")
+            ShoppingNetwork.AMAZON_CA -> Uri.parse("https://www.amazon.ca/baby-reg?ref=ca_br_aac_221&_encoding=UTF8&linkCode=ib1&tag=techbee0c-20&linkId=fecf8e4b27aae77a5aebd6bd9d8c2192&ref_=ihub_curatedcontent_f7b0911c-cc88-4f4d-a812-41f53a0e8253")
+            ShoppingNetwork.AMAZON_SE -> Uri.parse("https://www.amazon.se/hz/wishlist/intro?tag=babysafe00-21") //TODO!
+            else -> Uri.parse("https://www.amazon.com/gp/baby/homepage?ref_=assoc_tag_ph_1402131859555&_encoding=UTF8&camp=1789&creative=9325&linkCode=pf4&tag=techbee07-20&linkId=68c02a0aa83214019a288afb5e7e494e")
+        }.let {
+        startActivity(Intent(Intent.ACTION_VIEW, it))
+    }
+
 
     /**
      * Requests a rating in the google play store
