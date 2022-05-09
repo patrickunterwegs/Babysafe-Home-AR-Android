@@ -26,16 +26,13 @@
     <string name="ar_drag_handle">"Subir/bajar"</string>
 
     <!-- Is not a literal translation, but I think it works better and sounds more natural. -->
-    <!-- Fuzzy -->
-    <string name="ar_found_dangers">"Se detectaron objetos peligrosos"</string>
-
-    <!-- Fuzzy -->
-    <string name="ar_ignore_banned">"Ignorar los objetos prohibidos"</string>
+    <string name="ar_found_dangers">"Peligros encontrados"</string>
+    <string name="ar_ignore_banned">"Ignorar los peligros desterrados"</string>
 
     <!-- The same for these two translations, they are more understandable this way from my perspective -->
-    <string name="ar_ignore_unlocked">"Ignorar los objetos desbloqueados"</string>
-    <string name="ar_toast_new_dangers_unlocked">"¡Nuevos objetos peligrosos desbloqueados!"</string>
-    <string name="ar_ignore_banned_message">"Al activar estas opciones, ya no se te notificará cuando se encuentre un objeto cuyo peligro ya haya sido desbloqueado o cuyos peligros ya hayan sido marcados como prohibidos."</string>
+    <string name="ar_ignore_unlocked">"Ignorar los peligros desbloqueados"</string>
+    <string name="ar_toast_new_dangers_unlocked">"¡Nuevos peligros desbloqueados!"</string>
+    <string name="ar_ignore_banned_message">"Si activas estas opciones, ya no se te notificará cuando se encuentre un objeto cuyo peligro ya haya sido desbloqueado o cuyos peligros ya hayan sido marcados como desterrados."</string>
     <string name="ar_camera">"Cámara AR"</string>
     <string name="settings_camera">"Cámara"</string>
     <string name="share_brought_to_you_by">"Proporcionado por Baby-Safe Home AR:
@@ -72,7 +69,7 @@ Baby-Safe Home AR"</string>
     <string name="score_half_banned_header">"¡Genial!"</string>
     <string name="score_half_banned_text">"¡Has desbloqueado más de la mitad de los peligros para %2$s que se pueden detectar con esta aplicación y has conseguido %1$d puntos! Permanezca atento y marque todos los posibles peligros como comprobados/prohibidos para obtener más puntos."</string>
     <string name="score_all_banned_header">"¡Enhorabuena!"</string>
-    <string name="score_all_banned_text">"¡Has eliminado todos los posibles peligros %2$s que se pueden detectar con esta app y has conseguido %1$d puntos! Una aplicación solo puede ayudarte a encontrar posibles peligros para los bebés. ¡Manténgase alerta y con los ojos bien abiertos para mantener su casa segura para %2$s!"</string>
+    <string name="score_all_banned_text">"¡Has eliminado todos los posibles peligros para %2$s que se pueden detectar con esta app y has conseguido %1$d puntos! Una aplicación solo puede ayudarte a encontrar posibles peligros para los bebés. ¡Manténgase alerta y con los ojos bien abiertos para mantener su casa segura para %2$s!"</string>
     <string name="checklist_header">"¡Desbloquea los consejos de seguridad encontrando los peligros en tu casa!"</string>
     <string name="checklist_unlock_info">"Has desbloqueado la mayoría de los peligros que puedes encontrar con esta aplicación. ¡Ahora tienes la oportunidad de desbloquear el resto de los peligros de una vez!"</string>
     <string name="checklist_all_unlocked">"¡Súper! ¡Has desbloqueado todos los peligros que puede detectar esta aplicación! Compruebe la lista de comprobación y asegúrese de que todos los posibles peligros de su casa están desterrados."</string>
@@ -80,6 +77,8 @@ Baby-Safe Home AR"</string>
     <string name="checklist_item_buy">"Comprar"</string>
     <string name="checklist_unlock_button">"Desbloquear"</string>
     <string name="checklist_dialog_first_banned_title">"¡Primer peligro evitado!"</string>
+
+    <!-- Fuzzy -->
     <string name="checklist_dialog_first_banned_message">"¡Súper! ¡Has marcado el primer peligro para %1$s como desterrado! ¡Sigue trabajando y desbloquea y destierra todos los peligros que puedas encontrar en tu casa!
 Por cierto, ¡algunos peligros se pueden evitar con herramientas especiales! Algunos de los peligros tienen un enlace que te llevará directamente a una tienda con la herramienta respectiva."</string>
     <string name="checklist_banned_icon_content_desc">"Peligro evitado"</string>
@@ -160,4 +159,5 @@ Baby-Safe Home AR también funciona sin conexión a Internet.
 
 ¿Por qué la aplicación no reconoce ciertos objetos?
 El reconocimiento de objetos y la clasificación de imágenes es un área de investigación que se perfecciona constantemente. Baby-Safe Home AR utiliza una biblioteca y un modelo de última generación para el reconocimiento de objetos y la clasificación de imágenes. Sin embargo, los objetos tienen diferentes formas y variaciones, por lo que es posible que no se reconozcan todos los objetos. Las condiciones de iluminación y la calidad de la cámara también pueden afectar durante el proceso de reconocimiento."</string>
+    <string name="menu_main_bottombar_wishlist">"Crea una liste de nacimiento"</string>
 </resources>
