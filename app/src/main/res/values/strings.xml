@@ -94,7 +94,6 @@ Note: As an Affiliate-Associates we earn from qualifying purchases."</string>
     <string name="menu_main_bottombar_disclaimer">"Disclaimer"</string>
     <string name="menu_main_bottombar_recommend">"Tell a friend"</string>
     <string name="menu_main_bottombar_shops">"Change shop"</string>
-    <string name="menu_main_bottombar_wishlist">"Create a wishlist"</string>
     <string name="articles_notification_channel_name">"Tips Notification Channel"</string>
     <string name="articles_notification_channel_description">"Tips Notification Channel for regular updates on new tip."</string>
     <string name="articles_notification_title">"New tip unlocked!"</string>
@@ -145,4 +144,5 @@ Baby-Safe Home AR also works offline without an internet connection.
 
 Why doesn’t the app recognise certain objects?
 Object detection and image classification is a research field that is constantly improved. Baby-Safe Home AR is using a state of the art object detection and image classification library and model. However, objects come in different shapes and variations – not all objects might be recognised. Also light conditions and camera quality can have an impact on the recognition process."</string>
+    <string name="menu_main_bottombar_wishlist">"Create a baby registry"</string>
 </resources>
