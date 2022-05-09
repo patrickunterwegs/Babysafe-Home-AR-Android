@@ -89,7 +89,7 @@ Remarque : En tant qu'affilié, nous gagnons de l'argent sur les achats admissib
     <string name="dialog_shop_select_country">"Pays"</string>
     <string name="dialog_shop_country_world">"Monde"</string>
     <string name="dialog_shop_select_shop">"Magasin"</string>
-    <string name="menu_main_bottombar_about">"À propos de"</string>
+    <string name="menu_main_bottombar_about">"Logiciel"</string>
     <string name="menu_main_bottombar_support">"Aide"</string>
     <string name="menu_main_bottombar_disclaimer">"Clause de non-responsabilité"</string>
     <string name="menu_main_bottombar_recommend">"Partager "</string>
@@ -148,4 +148,5 @@ Baby-Safe Home AR fonctionne également hors ligne sans connexion Internet.
 
 Pourquoi l'application ne reconnaît-elle pas certains objets ? 
 La détection d'objets et la classification d'images est un domaine de recherche en constante amélioration. Baby-Safe Home AR utilise une bibliothèque et un modèle de détection d'objets et de classification d'images à la pointe de la technologie. Cependant, les objets se présentent sous différentes formes et variations - tous les objets ne sont peut-être pas reconnus. Les conditions d'éclairage et la qualité de la caméra peuvent également avoir un impact sur le processus de reconnaissance."</string>
+    <string name="menu_main_bottombar_wishlist">"Créer une liste de naissance"</string>
 </resources>
