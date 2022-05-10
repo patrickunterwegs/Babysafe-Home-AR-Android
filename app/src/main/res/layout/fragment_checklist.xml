@@ -6,6 +6,20 @@
     android:layout_height="match_parent"
     tools:context=".ui.ChecklistFragment">
 
+    <ImageView
+        android:id="@+id/fragment_checklist_arrows"
+        android:layout_width="300dp"
+        android:layout_height="150dp"
+        android:layout_marginBottom="30dp"
+        android:alpha="0.5"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_arrows"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="?attr/colorPrimaryVariant"
+        tools:ignore="ContentDescription,ImageContrastCheck" />
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -97,19 +111,5 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
-
-    <ImageView
-        android:id="@+id/fragment_checklist_arrows"
-        android:layout_width="300dp"
-        android:layout_height="150dp"
-        android:layout_marginBottom="30dp"
-        android:alpha="0.5"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_arrows"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:tint="?attr/colorPrimaryVariant"
-        tools:ignore="ContentDescription,ImageContrastCheck" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
