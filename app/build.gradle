@@ -5,14 +5,15 @@ plugins {
 }
 
 android {
+    namespace 'at.techbee.babysafe'
     compileSdk 31
 
     defaultConfig {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 32
-        versionCode 1000501
-        versionName "1.0.5"
+        versionCode 1000601
+        versionName "1.0.6"
         buildConfigField "String", "versionCodename", "\"SK shops on Amazon!\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
