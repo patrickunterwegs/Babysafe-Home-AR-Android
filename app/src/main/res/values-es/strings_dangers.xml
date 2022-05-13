@@ -63,7 +63,7 @@
     <string name="danger_candle_title">"Evita las velas y los aceites perfumados"</string>
 
     <!-- Fuzzy -->
-    <string name="danger_candle_text">"Las velas y el fuego son, por supuesto, siempre un peligro. Ya que %1$ puede quemarse con esto, debes mantenerlo fuera de su alcance. Siempre hay que utilizar las velas y los aceites perfumados con los bebés con precaución, ya que sus pequeñas narices son muy sensibles. Si no quieres prescindir de ellos, elige aceites orgánicos o utiliza un aerosol ambiental orgánico en su lugar."</string>
+    <string name="danger_candle_text">"Las velas y el fuego son, por supuesto, siempre un peligro. Ya que %1$s puede quemarse con esto, debes mantenerlo fuera de su alcance. Siempre hay que utilizar las velas y los aceites perfumados con los bebés con precaución, ya que sus pequeñas narices son muy sensibles. Si no quieres prescindir de ellos, elige aceites orgánicos o utiliza un aerosol ambiental orgánico en su lugar."</string>
     <string name="danger_hair_title">"Evitar el Síndrome del Torniquete"</string>
     <string name="danger_hair_text">"Los pelos largos pueden envolver los dedos de las manos o de los pies del bebé y cortar el suministro de sangre, provocando la muerte de los dedos de las manos o de los pies. Esto se llama el síndrome del torniquete. Revisa constantemente los dedos de los pies y de las manos de tu bebé."</string>
     <string name="danger_railing_title">"Asegurar con plexiglás las barandillas con varillas"</string>
