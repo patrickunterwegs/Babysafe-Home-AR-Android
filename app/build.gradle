@@ -12,7 +12,7 @@ android {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 32
-        versionCode 1000601
+        versionCode 1000602
         versionName "1.0.6"
         buildConfigField "String", "versionCodename", "\"SK shops on Amazon!\""
 
