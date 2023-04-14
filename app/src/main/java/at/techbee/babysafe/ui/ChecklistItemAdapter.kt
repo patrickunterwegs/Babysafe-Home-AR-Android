@@ -100,7 +100,7 @@ class ChecklistItemAdapter(var context: Context, private var model: BabysafeMode
 
     class ListAdapterCallBack : DiffUtil.ItemCallback<BabyDanger>() {
         override fun areItemsTheSame(oldItem: BabyDanger, newItem: BabyDanger) = oldItem == newItem
-        override fun areContentsTheSame(oldItem: BabyDanger, newItem: BabyDanger) = oldItem == newItem && oldItem.isUnlocked == newItem.isUnlocked && oldItem.isBanned == newItem.isBanned && oldItem.isCurDetected == newItem.isCurDetected && oldItem.isNewInSession == newItem.isNewInSession
+        override fun areContentsTheSame(oldItem: BabyDanger, newItem: BabyDanger) = oldItem == newItem
     }
 
     private fun showFirstDangerBannedDialog() {

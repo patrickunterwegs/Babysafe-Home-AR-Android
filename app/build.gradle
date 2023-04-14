@@ -6,14 +6,14 @@ plugins {
 
 android {
     namespace 'at.techbee.babysafe'
-    compileSdk 31
+    compileSdk 33
 
     defaultConfig {
         applicationId "at.techbee.babysafe"
         minSdk 21
-        targetSdk 32
-        versionCode 1000602
-        versionName "1.0.6"
+        targetSdk 33
+        versionCode 1000700
+        versionName "1.0.7"
         buildConfigField "String", "versionCodename", "\"SK shops on Amazon!\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -55,12 +55,12 @@ android {
 
 dependencies {
     //support for java.time for older Android versions (<O)
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.5'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
 
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'androidx.appcompat:appcompat:1.4.1'
+    implementation 'androidx.core:core-ktx:1.10.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.6.0-beta01'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.3'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation "androidx.preference:preference-ktx:1.2.0"
 
     // Mainly for review
@@ -81,6 +81,6 @@ dependencies {
     implementation 'com.mikepenz:aboutlibraries:10.0.0-rc02'
 
     testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }

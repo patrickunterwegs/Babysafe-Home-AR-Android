@@ -49,15 +49,15 @@ class ChecklistFragment : Fragment() {
 
             // show UNLOCK button only if threshold is passed in if not all dangers are unlocked  // TODO: Define Threshold!
             when {
-                model.unlockedProgress.value?:0f in BabysafeModel.UNLOCK_ALL_THRESHOLD .. 0.99F -> {
+                (model.unlockedProgress.value ?: 0f) in BabysafeModel.UNLOCK_ALL_THRESHOLD..0.99F -> {
                     binding.fragmentChecklistButtonUnlock.visibility = View.VISIBLE
                     binding.fragmentChecklistToptext.setText(R.string.checklist_unlock_info)
                 }
-                model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0f < 1.0f -> {
+                (model.unlockedProgress.value ?: 0f) == 1.0f && (model.bannedProgress.value ?: 0f) < 1.0f -> {
                     binding.fragmentChecklistButtonUnlock.visibility = View.GONE
                     binding.fragmentChecklistToptext.setText(R.string.checklist_all_unlocked)
                 }
-                model.unlockedProgress.value?:0f == 1.0f && model.bannedProgress.value?:0f == 1.0f -> {
+                (model.unlockedProgress.value ?: 0f) == 1.0f && (model.bannedProgress.value ?: 0f) == 1.0f -> {
                     binding.fragmentChecklistButtonUnlock.visibility = View.GONE
                     binding.fragmentChecklistToptext.setText(R.string.checklist_all_banned)
                 }
