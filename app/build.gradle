@@ -2,6 +2,7 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     id 'com.mikepenz.aboutlibraries.plugin'
+    id 'kotlin-kapt'
 }
 
 android {
@@ -33,16 +34,14 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
 
         // Flag to enable support for the new language APIs, this is especially necessary to use java.time for versions < O
         // https://developer.android.com/studio/write/java8-support#library-desugaring
         coreLibraryDesugaringEnabled = true
     }
-    kotlinOptions {
-        jvmTarget = '1.8'
-    }
+
     buildFeatures {
         viewBinding true
         dataBinding true
@@ -77,8 +76,8 @@ dependencies {
     implementation 'com.google.mlkit:object-detection-custom:17.0.1'
 
     // about libraries
-    implementation 'com.mikepenz:aboutlibraries-core:10.0.0-rc02'
-    implementation 'com.mikepenz:aboutlibraries:10.0.0-rc02'
+    implementation 'com.mikepenz:aboutlibraries-core:11.2.2'
+    implementation 'com.mikepenz:aboutlibraries:11.2.2'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
