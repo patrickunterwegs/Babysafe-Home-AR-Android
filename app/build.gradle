@@ -12,9 +12,9 @@ android {
         applicationId "at.techbee.babysafe"
         minSdk 21
         targetSdk 34
-        versionCode 1000700
-        versionName "1.0.7"
-        buildConfigField "String", "versionCodename", "\"SK shops on Amazon!\""
+        versionCode 1010000
+        versionName "1.1.0"
+        buildConfigField "String", "versionCodename", "\"Baby-Safe to keep your baby safe!\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
