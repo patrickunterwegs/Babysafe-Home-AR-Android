@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace 'at.techbee.babysafe'
-    compileSdk 33
+    compileSdk 34
 
     defaultConfig {
         applicationId "at.techbee.babysafe"
         minSdk 21
-        targetSdk 33
+        targetSdk 34
         versionCode 1000700
         versionName "1.0.7"
         buildConfigField "String", "versionCodename", "\"SK shops on Amazon!\""
@@ -55,17 +55,17 @@ android {
 
 dependencies {
     //support for java.time for older Android versions (<O)
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
 
-    implementation 'androidx.core:core-ktx:1.10.0'
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.6.0-beta01'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation "androidx.preference:preference-ktx:1.2.0"
+    implementation "androidx.preference:preference-ktx:1.2.1"
 
     // Mainly for review
-    implementation("com.google.android.play:core:1.10.3")
-    implementation("com.google.android.play:core-ktx:1.8.1")
+    //implementation "com.google.android.play:core:1.10.3"
+    implementation "com.google.android.play:core-ktx:1.8.1"
 
     implementation 'com.airbnb.android:lottie:3.4.0'
 
@@ -74,13 +74,13 @@ dependencies {
 
     implementation 'com.google.mlkit:camera:16.0.0-beta3'
     implementation 'com.google.mlkit:object-detection-common:18.0.0'
-    implementation 'com.google.mlkit:object-detection-custom:17.0.0'
+    implementation 'com.google.mlkit:object-detection-custom:17.0.1'
 
     // about libraries
     implementation 'com.mikepenz:aboutlibraries-core:10.0.0-rc02'
     implementation 'com.mikepenz:aboutlibraries:10.0.0-rc02'
 
     testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 }

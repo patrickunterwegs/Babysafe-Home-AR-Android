@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.SharedPreferences
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
+import androidx.lifecycle.map
 import androidx.preference.PreferenceManager
 import at.techbee.babysafe.BuildConfig
 import at.techbee.babysafe.R
@@ -23,13 +23,13 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
     var babyDangers: MutableLiveData<MutableList<BabyDanger>> = MutableLiveData(BabyDanger.values().toMutableList())
     var safetyTips: MutableLiveData<MutableList<SafetyTip>> = MutableLiveData(SafetyTip.values().toMutableList())
 
-    var unlockedProgress = Transformations.map(babyDangers) { allDangers ->
+    var unlockedProgress = babyDangers.map { allDangers ->
         allDangers.filter { it.isUnlocked }.size.toFloat() / BabyDanger.values().size.toFloat()
     }
-    var bannedProgress = Transformations.map(babyDangers) { allDangers ->
+    var bannedProgress = babyDangers.map { allDangers ->
         allDangers.filter { it.isBanned }.size.toFloat() / BabyDanger.values().size.toFloat()
     }
-    var safetyTipsProgress = Transformations.map(safetyTips) { allSafetyTips ->
+    var safetyTipsProgress = safetyTips.map { allSafetyTips ->
         allSafetyTips.filter { it.isRead }.size.toFloat() / SafetyTip.values().size.toFloat()
     }
 
@@ -141,7 +141,7 @@ class BabysafeModel(application: Application) : AndroidViewModel(application) {
      * @return true if a new article was unlocked, else false
      */
     fun unlockArticleIfApplicable(): Boolean {
-        if (prefs.getLong(PREFS_SAFETYTIP_UNLOCK_TIME, 0L) < System.currentTimeMillis() && safetyTipsProgress.value?:0f < 1.0) {
+        if (prefs.getLong(PREFS_SAFETYTIP_UNLOCK_TIME, 0L) < System.currentTimeMillis() && (safetyTipsProgress.value?:0f) < 1.0) {
 
             val next = getNextSafetyTipToUnlock()
             if(next?.isUnlocked == false) {
