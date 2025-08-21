@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:paddingTop="64dp"
     tools:context=".ui.MainActivity">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -38,7 +39,7 @@
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
         app:layout_dodgeInsetEdges="all" />
 
-<!--
+    <!--
     <include
         layout="@layout/activity_main_navcontent"
         android:visibility="gone"
@@ -57,8 +58,8 @@
         android:id="@+id/main_fab_ar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:contentDescription="@string/start_ar_view"
         app:layout_anchor="@id/main_bottom_bar"
-        app:srcCompat="@drawable/ic_ar"
-        android:contentDescription="@string/start_ar_view" />
+        app:srcCompat="@drawable/ic_ar" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

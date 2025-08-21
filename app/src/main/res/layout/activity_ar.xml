@@ -4,7 +4,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:paddingTop="64dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -202,19 +203,19 @@
                     android:id="@+id/ar_ignore_unlocked"
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"
-                    android:text="@string/ar_ignore_unlocked"
                     android:layout_marginTop="16dp"
-                    app:layout_constraintStart_toStartOf="parent"
+                    android:text="@string/ar_ignore_unlocked"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/ar_checklist_recycler"/>
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ar_checklist_recycler" />
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/ar_ignore_banned"
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"
                     android:text="@string/ar_ignore_banned"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/ar_ignore_unlocked" />
 
                 <TextView
@@ -226,10 +227,10 @@
                     android:textAlignment="center"
                     android:textSize="11sp"
                     android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/ar_ignore_banned"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintTop_toBottomOf="@id/ar_ignore_banned" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>

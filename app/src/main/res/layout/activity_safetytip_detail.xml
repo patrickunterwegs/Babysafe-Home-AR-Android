@@ -4,7 +4,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:paddingTop="64dp">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/safetytip_detail_scrollview"
@@ -46,8 +47,8 @@
                 android:layout_margin="8dp"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
-                app:layout_constraintTop_toBottomOf="@id/safetytip_detail_feature_close"
-                android:transitionName="@string/transition_safety_tip">
+                android:transitionName="@string/transition_safety_tip"
+                app:layout_constraintTop_toBottomOf="@id/safetytip_detail_feature_close">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -66,13 +67,12 @@
                         tools:srcCompat="@drawable/ic_babyfeet_banner" />
 
 
-
                     <TextView
                         android:id="@+id/safetytip_detail_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
                         android:layout_marginStart="8dp"
+                        android:layout_marginTop="16dp"
                         android:layout_marginEnd="8dp"
                         android:textSize="20sp"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -86,27 +86,26 @@
                         android:layout_height="wrap_content"
                         android:layout_margin="8dp"
                         android:autoLink="all"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.0"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/safetytip_detail_title"
-                        app:layout_constraintBottom_toBottomOf="parent"
                         tools:text="@string/tip_electricity_text" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
 
-
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/safetytip_detail_shopping_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:layout_height="200dp"
                 android:layout_margin="8dp"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
-                app:layout_constraintTop_toBottomOf="@id/safetytip_detail_card">
+                app:layout_constraintTop_toBottomOf="@id/safetytip_detail_card"
+                tools:layout_height="200dp">
 
                 <LinearLayout
                     android:id="@+id/safetytip_detail_shopping_link_container"
