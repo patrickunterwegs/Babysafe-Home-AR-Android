@@ -8,7 +8,6 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import at.techbee.babysafe.R
 import at.techbee.babysafe.databinding.ActivityAboutBinding
 import com.google.android.material.tabs.TabLayoutMediator
-import com.mikepenz.aboutlibraries.LibsBuilder
 
 class AboutActivity : AppCompatActivity() {
 
@@ -35,12 +34,9 @@ class AboutActivity : AppCompatActivity() {
             override fun createFragment(position: Int): Fragment {
                 return when(position) {
                     TAB_INDEX_ABOUT -> AboutFragment()
-                    TAB_INDEX_LICENSES -> LibsBuilder()
-                        .withLicenseShown(true)
-                        .withVersionShown(true)
-                        .supportFragment()
-                    TAB_INDEX_ATTRIBUTIONS -> Fragment(R.layout.fragment_attributions)
-                    TAB_INDEX_THANKS -> Fragment(R.layout.fragment_thanks)
+                    TAB_INDEX_LICENSES -> LicensesFragment()
+                    TAB_INDEX_ATTRIBUTIONS -> AttributionsFragment()
+                    TAB_INDEX_THANKS -> ThanksFragment()
                     else -> AboutFragment()
                 }
             }
